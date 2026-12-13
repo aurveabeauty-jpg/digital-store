@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndiaStoreTech — E-Books & Digital Downloads</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #4f8cff;
+      --accent-hover: #3b76e8;
+      --border: #232d3f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 40px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
+    .tag { font-size: 0.85rem; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+    .hero { text-align: center; max-width: 680px; margin: 0 auto 52px; }
+    .hero h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; font-size: 0.75rem; color: #9ec0ff; background: rgba(79, 140, 255, 0.14); padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; width: fit-content; }
+    .card h2 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+    .price { font-size: 1.25rem; font-weight: 700; }
+    .btn { text-decoration: none; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; transition: 0.2s; }
+    .btn:hover { background: var(--accent-hover); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">IndiaStoreTech Digital</div>
+      <div class="tag">Instant Digital Delivery • E-Books & Resources</div>
+    </header>
+
+    <section class="hero">
+      <h1>E-Books & Practical Digital Products</h1>
+      <p>Downloadable guides, playbooks, and templates ready right after checkout. Built for fast access and zero shipping wait.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">E-Book (PDF)</span>
+          <h2>Starter E-Book Title</h2>
+          <p>Replace this text with a clear summary of what readers learn inside your e-book, key chapters, and who it helps.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">€9.99</span>
+          <a class="btn" href="https://gumroad.com" target="_blank" rel="noopener">Buy Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Template / Toolkit</span>
+          <h2>Digital Planner & Checklist</h2>
+          <p>Replace this with your second digital item—such as a spreadsheet tracker, prompt pack, or step-by-step action guide.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">€14.99</span>
+          <a class="btn" href="https://gumroad.com" target="_blank" rel="noopener">Buy Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Bundle</span>
+          <h2>Complete Digital Bundle</h2>
+          <p>Combine your e-book and extra digital templates into one value pack with a single instant download link.</p>
+        </div>
+        <div class="price-row">
+          <span class="price">€19.99</span>
+          <a class="btn" href="https://gumroad.com" target="_blank" rel="noopener">Buy Now</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      © 2026 IndiaStoreTech • All digital products delivered electronically after payment.
+    </footer>
+  </div>
+</body>
+</html>
