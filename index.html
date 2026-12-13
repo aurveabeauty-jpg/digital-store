@@ -1,93 +1,1585 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IndiaStoreTech — E-Books & Digital Downloads</title>
+  <title>IndiaStoreTech — E-Books, Playbooks & Digital Downloads</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --text: #f3f6fb;
-      --muted: #9aa7bd;
-      --accent: #4f8cff;
-      --accent-hover: #3b76e8;
-      --border: #232d3f;
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: #1f2937;
+      --border-soft: #2b384d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.16);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 40px 20px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
-    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
-    .tag { font-size: 0.85rem; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
-    .hero { text-align: center; max-width: 680px; margin: 0 auto 52px; }
-    .hero h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 1.05rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .badge { display: inline-block; font-size: 0.75rem; color: #9ec0ff; background: rgba(79, 140, 255, 0.14); padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; width: fit-content; }
-    .card h2 { font-size: 1.2rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
-    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
-    .price { font-size: 1.25rem; font-weight: 700; }
-    .btn { text-decoration: none; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; transition: 0.2s; }
-    .btn:hover { background: var(--accent-hover); }
-    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 18px 72px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .domain-pill {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inline-select {
+      background: var(--surface-2);
+      color: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-soft);
+    }
+
+    .btn-secondary:hover {
+      background: #222f47;
+    }
+
+    .btn-success {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #047857;
+    }
+
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-warn:hover {
+      background: rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    /* Single Unified Currency Box */
+    .currency-box {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .currency-box-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .currency-box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+
+    .currency-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .currency-pill {
+      background: var(--surface-2);
+      color: #e5e7eb;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .currency-pill:hover {
+      border-color: #60a5fa;
+      color: #fff;
+    }
+
+    .currency-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .bidi-code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 16px 0 32px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 20px;
+      font-size: 1rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .search-input {
+      background: var(--surface);
+      color: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      min-width: 220px;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-soft);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(37, 99, 235, 0.16);
+      color: #93c5fd;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-free {
+      background: var(--ok-soft);
+      color: #6ee7b7;
+    }
+
+    .gateway-tag {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .card h2, .card h3 {
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .price-block {
+      margin-bottom: 14px;
+    }
+
+    .price-main {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .price-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .blog-post {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .blog-meta {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .blog-post h3 {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .blog-post p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    /* Admin Panel */
+    .admin-locked-note {
+      display: none;
+    }
+
+    .admin-panel {
+      display: none;
+      margin-top: 44px;
+      background: #0d1424;
+      border: 1px solid #2563eb;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .admin-panel.unlocked {
+      display: block;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--surface);
+      color: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .log-box {
+      background: #070b13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 210px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .log-line {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.55);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 17, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      color: #fff;
+      font-size: 1.15rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      z-index: 1200;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.85rem;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="logo">IndiaStoreTech Digital</div>
-      <div class="tag">Instant Digital Delivery • E-Books & Resources</div>
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo">IS</div>
+        <div>
+          <div class="brand-name">IndiaStoreTech</div>
+        </div>
+        <span class="domain-pill">indiastoretech.com</span>
+      </div>
+
+      <div class="topbar-actions">
+        <select id="headerCurrencySelect" class="inline-select" aria-label="Header Currency Selector">
+          <option value="EUR">EUR (€)</option>
+          <option value="USD">USD ($)</option>
+          <option value="INR">INR (₹) • Razorpay</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="CAD">CAD (C$)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="JPY">JPY (¥)</option>
+          <option value="AED">AED (د.إ)</option>
+        </select>
+
+        <button id="adminToggleBtn" class="btn btn-warn" type="button">Admin Lock</button>
+        <button id="exportHtmlBtn" class="btn" type="button">Export HTML</button>
+      </div>
     </header>
 
-    <section class="hero">
-      <h1>E-Books & Practical Digital Products</h1>
-      <p>Downloadable guides, playbooks, and templates ready right after checkout. Built for fast access and zero shipping wait.</p>
+    <!-- Single Unified Active Currency Box -->
+    <section class="currency-box" aria-label="Active Currency Options">
+      <div class="currency-box-top">
+        <span class="currency-box-title">Active Currency Options (Click to Switch)</span>
+        <select id="boxCurrencySelect" class="inline-select" aria-label="Currency Box Selector">
+          <option value="EUR">EUR (€)</option>
+          <option value="USD">USD ($)</option>
+          <option value="INR">INR (₹) • Razorpay</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="CAD">CAD (C$)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="JPY">JPY (¥)</option>
+          <option value="AED">AED (د.إ)</option>
+        </select>
+      </div>
+
+      <div id="currencyPills" class="currency-pills">
+        <button type="button" class="currency-pill" data-curr="EUR">EUR (€)</button>
+        <button type="button" class="currency-pill" data-curr="USD">USD ($)</button>
+        <button type="button" class="currency-pill" data-curr="INR">INR (₹)</button>
+        <button type="button" class="currency-pill" data-curr="GBP">GBP (£)</button>
+        <button type="button" class="currency-pill" data-curr="CAD">CAD (C$)</button>
+        <button type="button" class="currency-pill" data-curr="AUD">AUD (A$)</button>
+        <button type="button" class="currency-pill" data-curr="JPY">JPY (¥)</button>
+        <button type="button" class="currency-pill" data-curr="AED">AED (<span class="bidi-code">د.إ</span>)</button>
+      </div>
     </section>
 
-    <section class="grid">
-      <article class="card">
-        <div>
-          <span class="badge">E-Book (PDF)</span>
-          <h2>Starter E-Book Title</h2>
-          <p>Replace this text with a clear summary of what readers learn inside your e-book, key chapters, and who it helps.</p>
-        </div>
-        <div class="price-row">
-          <span class="price">€9.99</span>
-          <a class="btn" href="https://gumroad.com" target="_blank" rel="noopener">Buy Now</a>
-        </div>
-      </article>
+    <!-- Hero -->
+    <section class="hero">
+      <h1>E-Books, Playbooks &amp; Practical Digital Products</h1>
+      <p>Instant digital downloads, free self-test sample kits, multi-currency checkout with Razorpay for INR &amp; Gumroad for global orders, book syndication channels, and an auto-blog engine.</p>
+      <div class="hero-cta-row">
+        <a href="#catalogSection" class="btn">Browse Products</a>
+        <button id="runSelfTestBtn" type="button" class="btn btn-success">Run Free Self-Test</button>
+        <a href="#channelsSection" class="btn btn-secondary">Other Book Websites</a>
+        <a href="#blogSection" class="btn btn-secondary">Auto-Blog</a>
+      </div>
+    </section>
 
-      <article class="card">
-        <div>
-          <span class="badge">Template / Toolkit</span>
-          <h2>Digital Planner & Checklist</h2>
-          <p>Replace this with your second digital item—such as a spreadsheet tracker, prompt pack, or step-by-step action guide.</p>
+    <!-- Catalog Section -->
+    <section id="catalogSection">
+      <div class="toolbar">
+        <div id="categoryPills" class="filter-pills">
+          <button type="button" class="filter-pill active" data-cat="All">All</button>
+          <button type="button" class="filter-pill" data-cat="Free Sample">Free Sample</button>
+          <button type="button" class="filter-pill" data-cat="Playbook">Playbook</button>
+          <button type="button" class="filter-pill" data-cat="E-Book">E-Book</button>
+          <button type="button" class="filter-pill" data-cat="Toolkit">Toolkit</button>
+          <button type="button" class="filter-pill" data-cat="Bundle">Bundle</button>
         </div>
-        <div class="price-row">
-          <span class="price">€14.99</span>
-          <a class="btn" href="https://gumroad.com" target="_blank" rel="noopener">Buy Now</a>
-        </div>
-      </article>
+        <input id="searchInput" type="search" class="search-input" placeholder="Search products..." />
+      </div>
 
-      <article class="card">
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <!-- Other Websites / Book Syndication -->
+    <section id="channelsSection" class="section">
+      <div class="section-header">
         <div>
-          <span class="badge">Bundle</span>
-          <h2>Complete Digital Bundle</h2>
-          <p>Combine your e-book and extra digital templates into one value pack with a single instant download link.</p>
+          <h2>Other Book Websites &amp; Syndication Channels</h2>
+          <p>External storefronts and book platforms where your editions are also listed.</p>
         </div>
-        <div class="price-row">
-          <span class="price">€19.99</span>
-          <a class="btn" href="https://gumroad.com" target="_blank" rel="noopener">Buy Now</a>
+      </div>
+      <div id="channelsGrid" class="grid"></div>
+    </section>
+
+    <!-- Auto-Blog Engine -->
+    <section id="blogSection" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Auto-Blog Engine</h2>
+          <p>Automatically generate and publish articles from your digital catalog topics.</p>
         </div>
-      </article>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <select id="blogTopicSelect" class="inline-select"></select>
+          <button id="generateBlogBtn" type="button" class="btn">Auto-Generate Post</button>
+        </div>
+      </div>
+      <div id="blogGrid" class="grid"></div>
+    </section>
+
+    <!-- Private PIN-Locked Admin & Backend Panel -->
+    <section id="adminPanel" class="admin-panel" aria-label="Admin and Backend Panel">
+      <div class="section-header">
+        <div>
+          <h2>Private Admin &amp; Backend Console</h2>
+          <p>Manage products, multi-currency conversion rates, Razorpay &amp; Gumroad gateway settings, external book links, and webhook/test logs.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="exportJsonBtn" type="button" class="btn btn-secondary btn-sm">Export JSON</button>
+          <button id="resetDemoBtn" type="button" class="btn btn-danger btn-sm">Reset Default Data</button>
+          <button id="lockAdminBtn" type="button" class="btn btn-warn btn-sm">Lock &amp; Hide Admin</button>
+        </div>
+      </div>
+
+      <!-- Add Product Form -->
+      <h3 style="color:#fff; margin-bottom:10px; font-size:1rem;">Add / Create Digital Product</h3>
+      <form id="addProductForm" class="admin-grid">
+        <div class="field">
+          <label for="prodTitle">Product Name</label>
+          <input id="prodTitle" type="text" required placeholder="e.g., AI Automation Blueprint" />
+        </div>
+        <div class="field">
+          <label for="prodCategory">Category</label>
+          <select id="prodCategory">
+            <option value="Playbook">Playbook</option>
+            <option value="E-Book">E-Book</option>
+            <option value="Toolkit">Toolkit</option>
+            <option value="Bundle">Bundle</option>
+            <option value="Free Sample">Free Sample</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prodPriceEur">Base Price in EUR (€)</label>
+          <input id="prodPriceEur" type="number" step="0.01" min="0" value="19" required />
+        </div>
+        <div class="field">
+          <label for="prodPriceInr">Direct INR Price (₹) (0 = Auto)</label>
+          <input id="prodPriceInr" type="number" step="1" min="0" value="0" />
+        </div>
+        <div class="field">
+          <label for="prodGumroad">Gumroad Checkout URL</label>
+          <input id="prodGumroad" type="url" placeholder="https://yourstore.gumroad.com/l/product" />
+        </div>
+        <div class="field">
+          <label for="prodRazorpay">Razorpay Payment Link / Order Ref</label>
+          <input id="prodRazorpay" type="text" placeholder="https://rzp.io/l/your-link" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="prodDesc">Description</label>
+          <textarea id="prodDesc" required placeholder="What buyers get inside this digital product..."></textarea>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn btn-success">Save Product to Catalog</button>
+        </div>
+      </form>
+
+      <!-- Products Table -->
+      <h3 style="color:#fff; margin-top:22px; margin-bottom:8px; font-size:1rem;">Catalog Manager</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>EUR (€)</th>
+              <th>INR (₹)</th>
+              <th>Gumroad</th>
+              <th>Razorpay</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Gateway, Currency & Security Settings -->
+      <h3 style="color:#fff; margin-top:24px; margin-bottom:10px; font-size:1rem;">Payment Gateway, Rates &amp; PIN Settings</h3>
+      <div class="admin-grid">
+        <div class="field">
+          <label for="cfgRazorpayKey">Razorpay Public Key ID (Test/Live)</label>
+          <input id="cfgRazorpayKey" type="text" placeholder="rzp_test_xxxxxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="cfgGumroadStore">Default Gumroad Base URL</label>
+          <input id="cfgGumroadStore" type="url" placeholder="https://gumroad.com" />
+        </div>
+        <div class="field">
+          <label for="cfgWebhookUrl">Backend Webhook Endpoint (Optional)</label>
+          <input id="cfgWebhookUrl" type="url" placeholder="https://api.indiastoretech.com/webhooks/payment" />
+        </div>
+        <div class="field">
+          <label for="cfgAdminPin">Admin PIN Passcode</label>
+          <input id="cfgAdminPin" type="text" maxlength="12" />
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="field">
+          <label for="rateUSD">USD Rate (per 1 EUR)</label>
+          <input id="rateUSD" type="number" step="0.01" />
+        </div>
+        <div class="field">
+          <label for="rateINR">INR Rate (per 1 EUR)</label>
+          <input id="rateINR" type="number" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="rateGBP">GBP Rate (per 1 EUR)</label>
+          <input id="rateGBP" type="number" step="0.01" />
+        </div>
+        <div class="field">
+          <label for="rateCAD">CAD Rate (per 1 EUR)</label>
+          <input id="rateCAD" type="number" step="0.01" />
+        </div>
+        <div class="field">
+          <label for="rateAUD">AUD Rate (per 1 EUR)</label>
+          <input id="rateAUD" type="number" step="0.01" />
+        </div>
+        <div class="field">
+          <label for="rateJPY">JPY Rate (per 1 EUR)</label>
+          <input id="rateJPY" type="number" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="rateAED">AED Rate (per 1 EUR)</label>
+          <input id="rateAED" type="number" step="0.01" />
+        </div>
+      </div>
+      <button id="saveSettingsBtn" type="button" class="btn">Save Backend &amp; Currency Settings</button>
+
+      <!-- Backend / Test Order Logs -->
+      <h3 style="color:#fff; margin-top:24px; margin-bottom:8px; font-size:1rem;">Backend &amp; Self-Test Event Log</h3>
+      <div id="eventLogBox" class="log-box"></div>
     </section>
 
     <footer>
-      © 2026 IndiaStoreTech • All digital products delivered electronically after payment.
+      © 2026 IndiaStoreTech (indiastoretech.com) • Digital products delivered electronically. Razorpay for INR &amp; Gumroad for global checkout.
     </footer>
   </div>
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="pinModalTitle">Enter Admin PIN</h3>
+        <button type="button" class="close-btn" data-close="pinModal">✕</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">
+        Enter your private Admin PIN to unlock product management, payment gateway config, and backend logs (Default PIN: <strong>1234</strong>).
+      </p>
+      <form id="pinForm" class="field">
+        <label for="pinInput">Admin Passcode</label>
+        <input id="pinInput" type="password" required placeholder="Enter PIN" />
+        <div style="margin-top:14px; display:flex; gap:10px;">
+          <button type="submit" class="btn">Unlock Admin</button>
+          <button type="button" class="btn btn-secondary" data-close="pinModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout / Free Self-Test Modal -->
+  <div id="checkoutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="checkoutModalTitle">Checkout &amp; Self-Test</h3>
+        <button type="button" class="close-btn" data-close="checkoutModal">✕</button>
+      </div>
+      <div id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="blogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="blogModalTitle">Article</h3>
+        <button type="button" class="close-btn" data-close="blogModal">✕</button>
+      </div>
+      <div id="blogModalBody" style="color:var(--text); font-size:0.94rem; line-height:1.65;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "indiastoretech_state_v1";
+
+    const CURRENCY_META = {
+      EUR: { symbol: "€", label: "EUR (€)", decimals: 2 },
+      USD: { symbol: "$", label: "USD ($)", decimals: 2 },
+      INR: { symbol: "₹", label: "INR (₹)", decimals: 0 },
+      GBP: { symbol: "£", label: "GBP (£)", decimals: 2 },
+      CAD: { symbol: "C$", label: "CAD (C$)", decimals: 2 },
+      AUD: { symbol: "A$", label: "AUD (A$)", decimals: 2 },
+      JPY: { symbol: "¥", label: "JPY (¥)", decimals: 0 },
+      AED: { symbol: "AED ", label: "AED (د.إ)", decimals: 2 }
+    };
+
+    function defaultState() {
+      return {
+        currency: "EUR",
+        category: "All",
+        search: "",
+        adminPin: "1234",
+        gateway: {
+          razorpayKeyId: "rzp_test_demo_key",
+          gumroadBaseUrl: "https://gumroad.com",
+          webhookUrl: ""
+        },
+        rates: {
+          EUR: 1,
+          USD: 1.09,
+          INR: 91,
+          GBP: 0.85,
+          CAD: 1.48,
+          AUD: 1.65,
+          JPY: 166,
+          AED: 4.0
+        },
+        products: [
+          {
+            id: "free-self-test-kit",
+            title: "Free Self-Test Sample Pack",
+            category: "Free Sample",
+            priceEur: 0,
+            priceInr: 0,
+            description: "Free sample guide, checklist, and self-test walkthrough so you can verify checkout, delivery, and currency behavior at zero cost.",
+            gumroadUrl: "https://gumroad.com",
+            razorpayUrl: ""
+          },
+          {
+            id: "solo-operator-ai-playbook",
+            title: "The Solo-Operator's AI Playbook",
+            category: "Playbook",
+            priceEur: 29,
+            priceInr: 2499,
+            description: "Playbook PDF, 60+ practical prompts, and workflow blueprints for solo operators, freelancers, and digital creators.",
+            gumroadUrl: "https://gumroad.com/l/solo-operators-ai-playbook",
+            razorpayUrl: "https://rzp.io/l/solo-ai-playbook"
+          },
+          {
+            id: "digital-execution-ebook",
+            title: "Digital Product Launch E-Book",
+            category: "E-Book",
+            priceEur: 14.99,
+            priceInr: 1299,
+            description: "Step-by-step handbook covering product positioning, pricing tiers, instant fulfillment, and multi-channel publishing.",
+            gumroadUrl: "https://gumroad.com/l/digital-launch-ebook",
+            razorpayUrl: "https://rzp.io/l/digital-launch-ebook"
+          },
+          {
+            id: "creator-systems-bundle",
+            title: "Complete Creator & Operator Bundle",
+            category: "Bundle",
+            priceEur: 39,
+            priceInr: 3299,
+            description: "All playbooks, e-books, planning templates, and workflow kits bundled together with instant digital access.",
+            gumroadUrl: "https://gumroad.com/l/creator-systems-bundle",
+            razorpayUrl: "https://rzp.io/l/creator-bundle"
+          }
+        ],
+        channels: [
+          {
+            name: "Gumroad Storefront",
+            tag: "Global Digital Checkout",
+            description: "Direct global checkout for e-books, playbooks, and bundles with instant file delivery.",
+            url: "https://gumroad.com"
+          },
+          {
+            name: "Amazon Kindle Direct (KDP)",
+            tag: "E-Book & Print Editions",
+            description: "Syndicate long-form e-books and paperback editions for worldwide Kindle and print readers.",
+            url: "https://kdp.amazon.com"
+          },
+          {
+            name: "Google Play Books",
+            tag: "Android & Web E-Books",
+            description: "Distribute digital books across Google Play Books with cloud reading sync.",
+            url: "https://play.google.com/books"
+          }
+        ],
+        posts: [
+          {
+            id: "post-1",
+            title: "How Solo Operators Systematize Weekly Workflows with AI",
+            topic: "The Solo-Operator's AI Playbook",
+            date: "2026-12-14",
+            body: "Solo operators save hours every week by standardizing recurring research, client onboarding, and content drafting into clear checklists and tested prompts. Always review generated outputs for accuracy and keep sensitive data out of public tools."
+          },
+          {
+            id: "post-2",
+            title: "Multi-Currency Digital Pricing: Pairing Razorpay for INR with Global Checkout",
+            topic: "Digital Product Launch E-Book",
+            date: "2026-12-14",
+            body: "Offering local currency clarity helps international and Indian buyers complete checkout smoothly. Use INR routes like Razorpay for Indian rupee payments and global checkout links for international currencies."
+          }
+        ],
+        logs: [
+          `[${new Date().toLocaleTimeString()}] Storefront initialized for indiastoretech.com with PIN lock enabled.`
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          gateway: { ...base.gateway, ...(parsed.gateway || {}) },
+          rates: { ...base.rates, ...(parsed.rates || {}) },
+          products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : base.products,
+          channels: Array.isArray(parsed.channels) && parsed.channels.length ? parsed.channels : base.channels,
+          posts: Array.isArray(parsed.posts) && parsed.posts.length ? parsed.posts : base.posts,
+          logs: Array.isArray(parsed.logs) ? parsed.logs : base.logs
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let isAdminUnlocked = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addLog(message) {
+      const stamp = new Date().toLocaleTimeString();
+      state.logs.unshift(`[${stamp}] ${message}`);
+      state.logs = state.logs.slice(0, 80);
+      saveState();
+      renderLogs();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function formatPrice(product, curr = state.currency) {
+      if (Number(product.priceEur) === 0 && (curr !== "INR" || Number(product.priceInr) === 0)) {
+        return curr === "INR" ? "₹0 (Free Test)" : `${CURRENCY_META[curr].symbol}0 (Free Test)`;
+      }
+      if (curr === "INR" && Number(product.priceInr) > 0) {
+        return `₹${Number(product.priceInr).toLocaleString("en-IN")}`;
+      }
+      const rate = Number(state.rates[curr] || 1);
+      const converted = Number(product.priceEur) * rate;
+      const meta = CURRENCY_META[curr] || CURRENCY_META.EUR;
+      if (meta.decimals === 0) {
+        return `${meta.symbol}${Math.round(converted).toLocaleString()}`;
+      }
+      return `${meta.symbol}${converted.toFixed(2)}`;
+    }
+
+    function setCurrency(curr) {
+      if (!CURRENCY_META[curr]) return;
+      state.currency = curr;
+      saveState();
+      syncCurrencyUI();
+      renderProducts();
+    }
+
+    function syncCurrencyUI() {
+      const curr = state.currency;
+      document.getElementById("headerCurrencySelect").value = curr;
+      document.getElementById("boxCurrencySelect").value = curr;
+      document.querySelectorAll("#currencyPills .currency-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.curr === curr);
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const query = state.search.trim().toLowerCase();
+
+      const filtered = state.products.filter((p) => {
+        const catMatch = state.category === "All" || p.category === state.category;
+        const textMatch =
+          !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return catMatch && textMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p style="margin:0;">No products matched your filter.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((p) => {
+          const isFree = Number(p.priceEur) === 0 && Number(p.priceInr) === 0;
+          const isInr = state.currency === "INR";
+          const routeLabel = isFree
+            ? "Free Self-Test Enabled"
+            : isInr
+            ? "INR Route: Razorpay"
+            : "Global Route: Gumroad";
+
+          const directUrl = isInr
+            ? p.razorpayUrl || state.gateway.razorpayKeyId || "https://razorpay.com"
+            : p.gumroadUrl || state.gateway.gumroadBaseUrl || "https://gumroad.com";
+
+          const hasDirectLink = /^https?:\/\//i.test(directUrl);
+
+          return `
+            <article class="card">
+              <div>
+                <div class="badge-row">
+                  <span class="badge ${isFree ? "badge-free" : ""}">${escapeHtml(p.category)}</span>
+                  <span class="gateway-tag">${escapeHtml(routeLabel)}</span>
+                </div>
+                <h2>${escapeHtml(p.title)}</h2>
+                <p>${escapeHtml(p.description)}</p>
+              </div>
+              <div>
+                <div class="price-block">
+                  <div class="price-main">${formatPrice(p, state.currency)}</div>
+                  <div class="price-sub">Base: €${Number(p.priceEur).toFixed(2)}${Number(p.priceInr) > 0 ? ` • INR: ₹${Number(p.priceInr)}` : ""}</div>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn ${isFree ? "btn-success" : ""}" onclick="openCheckout('${p.id}')">
+                    ${isFree ? "Free Self-Test" : isInr ? "Pay with Razorpay" : "Buy Now"}
+                  </button>
+                  ${
+                    !isFree && hasDirectLink
+                      ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(directUrl)}" target="_blank" rel="noopener noreferrer">Direct Link</a>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderChannels() {
+      const grid = document.getElementById("channelsGrid");
+      grid.innerHTML = state.channels
+        .map(
+          (ch) => `
+          <article class="card">
+            <div>
+              <div class="badge-row">
+                <span class="badge">${escapeHtml(ch.tag)}</span>
+              </div>
+              <h3>${escapeHtml(ch.name)}</h3>
+              <p>${escapeHtml(ch.description)}</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary" href="${escapeAttr(ch.url)}" target="_blank" rel="noopener noreferrer">Open Channel</a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderBlog() {
+      const select = document.getElementById("blogTopicSelect");
+      select.innerHTML = state.products
+        .map((p) => `<option value="${escapeAttr(p.title)}">${escapeHtml(p.title)}</option>`)
+        .join("");
+
+      const grid = document.getElementById("blogGrid");
+      grid.innerHTML = state.posts
+        .map(
+          (post) => `
+          <article class="blog-post">
+            <div class="blog-meta">${escapeHtml(post.date)} • Topic: ${escapeHtml(post.topic)}</div>
+            <h3>${escapeHtml(post.title)}</h3>
+            <p>${escapeHtml(post.body.slice(0, 140))}${post.body.length > 140 ? "..." : ""}</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openArticle('${post.id}')">Read Article</button>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function openArticle(id) {
+      const post = state.posts.find((item) => item.id === id);
+      if (!post) return;
+      document.getElementById("blogModalTitle").textContent = post.title;
+      document.getElementById("blogModalBody").innerHTML = `
+        <p style="color:var(--muted); font-size:0.84rem; margin-bottom:12px;">Published: ${escapeHtml(post.date)} • Topic: ${escapeHtml(post.topic)}</p>
+        <p>${escapeHtml(post.body)}</p>
+      `;
+      openModal("blogModal");
+    }
+
+    function openCheckout(productId) {
+      const p = state.products.find((item) => item.id === productId);
+      if (!p) return;
+
+      const isFree = Number(p.priceEur) === 0 && Number(p.priceInr) === 0;
+      const isInr = state.currency === "INR";
+      const displayPrice = formatPrice(p, state.currency);
+      const targetUrl = isInr
+        ? p.razorpayUrl || "https://razorpay.com"
+        : p.gumroadUrl || state.gateway.gumroadBaseUrl || "https://gumroad.com";
+
+      document.getElementById("checkoutModalTitle").textContent = isFree
+        ? `Free Self-Test: ${p.title}`
+        : `${p.title} (${displayPrice})`;
+
+      document.getElementById("checkoutBody").innerHTML = `
+        <p style="color:var(--muted); margin-bottom:14px;">${escapeHtml(p.description)}</p>
+        <div style="background:var(--surface-2); border:1px solid var(--border-soft); border-radius:10px; padding:12px; margin-bottom:16px; font-size:0.88rem;">
+          <div><strong>Selected Currency:</strong> ${escapeHtml(CURRENCY_META[state.currency].label)}</div>
+          <div><strong>Amount:</strong> ${escapeHtml(displayPrice)}</div>
+          <div><strong>Routing Mode:</strong> ${isFree ? "Zero-Cost Self-Test" : isInr ? "Razorpay (INR)" : "Gumroad (International)"}</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-success" onclick="completeTestOrder('${p.id}')">
+            ${isFree ? "Run Free Self-Test Now" : "Log Test Order & Download Sample"}
+          </button>
+          ${
+            !isFree
+              ? `<a class="btn" href="${escapeAttr(targetUrl)}" target="_blank" rel="noopener noreferrer" onclick="addLog('Opened external checkout for ${escapeJs(p.title)} (${state.currency})')">Proceed to ${isInr ? "Razorpay" : "Gumroad"}</a>`
+              : ""
+          }
+        </div>
+      `;
+
+      openModal("checkoutModal");
+    }
+
+    function completeTestOrder(productId) {
+      const p = state.products.find((item) => item.id === productId);
+      if (!p) return;
+      const priceText = formatPrice(p, state.currency);
+      addLog(`Test/Self-Test order recorded: "${p.title}" in ${state.currency} (${priceText}).`);
+
+      const sampleContent = [
+        `IndiaStoreTech (indiastoretech.com) - Digital Delivery / Self-Test Receipt`,
+        `Date: ${new Date().toISOString()}`,
+        `Product: ${p.title}`,
+        `Category: ${p.category}`,
+        `Currency: ${state.currency} (${priceText})`,
+        ``,
+        `Summary:`,
+        p.description
+      ].join("\n");
+
+      const blob = new Blob([sampleContent], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${p.id}-receipt.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      closeModal("checkoutModal");
+      showToast("Self-test logged & receipt downloaded.");
+    }
+
+    function renderAdmin() {
+      const panel = document.getElementById("adminPanel");
+      const lockBtn = document.getElementById("adminToggleBtn");
+
+      if (!isAdminUnlocked) {
+        panel.classList.remove("unlocked");
+        lockBtn.textContent = "Admin Lock";
+        return;
+      }
+
+      panel.classList.add("unlocked");
+      lockBtn.textContent = "Admin Unlocked";
+
+      const tbody = document.getElementById("adminProductsBody");
+      tbody.innerHTML = state.products
+        .map(
+          (p) => `
+          <tr>
+            <td><strong>${escapeHtml(p.title)}</strong></td>
+            <td>${escapeHtml(p.category)}</td>
+            <td>€${Number(p.priceEur).toFixed(2)}</td>
+            <td>${Number(p.priceInr) > 0 ? `₹${Number(p.priceInr)}` : "Auto"}</td>
+            <td>${p.gumroadUrl ? `<a href="${escapeAttr(p.gumroadUrl)}" target="_blank" style="color:#93c5fd;">Link</a>` : "-"}</td>
+            <td>${p.razorpayUrl ? `<a href="${escapeAttr(p.razorpayUrl)}" target="_blank" style="color:#93c5fd;">Link</a>` : "-"}</td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+
+      document.getElementById("cfgRazorpayKey").value = state.gateway.razorpayKeyId || "";
+      document.getElementById("cfgGumroadStore").value = state.gateway.gumroadBaseUrl || "";
+      document.getElementById("cfgWebhookUrl").value = state.gateway.webhookUrl || "";
+      document.getElementById("cfgAdminPin").value = state.adminPin || "1234";
+
+      document.getElementById("rateUSD").value = state.rates.USD;
+      document.getElementById("rateINR").value = state.rates.INR;
+      document.getElementById("rateGBP").value = state.rates.GBP;
+      document.getElementById("rateCAD").value = state.rates.CAD;
+      document.getElementById("rateAUD").value = state.rates.AUD;
+      document.getElementById("rateJPY").value = state.rates.JPY;
+      document.getElementById("rateAED").value = state.rates.AED;
+
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const box = document.getElementById("eventLogBox");
+      if (!box) return;
+      box.innerHTML = state.logs.map((line) => `<div class="log-line">${escapeHtml(line)}</div>`).join("");
+    }
+
+    function deleteProduct(id) {
+      if (state.products.length <= 1) {
+        showToast("Keep at least one product in catalog.");
+        return;
+      }
+      state.products = state.products.filter((p) => p.id !== id);
+      saveState();
+      renderProducts();
+      renderBlog();
+      renderAdmin();
+      addLog(`Deleted product ID: ${id}`);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function exportHtmlFile() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      addLog("Exported updated index.html file.");
+      showToast("index.html downloaded for GitHub upload.");
+    }
+
+    function exportJsonFile() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "indiastoretech-backend-state.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      addLog("Exported JSON backend state.");
+      showToast("JSON state exported.");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    // Event Listeners
+    document.getElementById("headerCurrencySelect").addEventListener("change", (e) => setCurrency(e.target.value));
+    document.getElementById("boxCurrencySelect").addEventListener("change", (e) => setCurrency(e.target.value));
+
+    document.querySelectorAll("#currencyPills .currency-pill").forEach((btn) => {
+      btn.addEventListener("click", () => setCurrency(btn.dataset.curr));
+    });
+
+    document.querySelectorAll("#categoryPills .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryPills .filter-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.category = btn.dataset.cat;
+        saveState();
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("runSelfTestBtn").addEventListener("click", () => {
+      const sample = state.products.find((p) => Number(p.priceEur) === 0) || state.products[0];
+      if (sample) openCheckout(sample.id);
+    });
+
+    document.getElementById("generateBlogBtn").addEventListener("click", () => {
+      const topic = document.getElementById("blogTopicSelect").value || "Digital Products";
+      const newPost = {
+        id: "post-" + Date.now(),
+        title: `Practical Guide: Getting Value from ${topic}`,
+        topic,
+        date: new Date().toISOString().slice(0, 10),
+        body: `This auto-generated article highlights practical ways to apply ${topic} to real workflows. Start with small repeatable steps, test outcomes carefully, and choose the checkout currency that fits your audience.`
+      };
+      state.posts.unshift(newPost);
+      saveState();
+      renderBlog();
+      addLog(`Auto-Blog published new post on "${topic}".`);
+      showToast("New auto-blog post generated.");
+    });
+
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        renderAdmin();
+        showToast("Admin panel locked.");
+      } else {
+        document.getElementById("pinInput").value = "";
+        openModal("pinModal");
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      isAdminUnlocked = false;
+      renderAdmin();
+      showToast("Admin panel locked & hidden.");
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === String(state.adminPin || "1234")) {
+        isAdminUnlocked = true;
+        closeModal("pinModal");
+        renderAdmin();
+        addLog("Admin console unlocked with PIN.");
+        showToast("Admin console unlocked.");
+      } else {
+        showToast("Incorrect Admin PIN.");
+      }
+    });
+
+    document.getElementById("addProductForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("prodTitle").value.trim();
+      const category = document.getElementById("prodCategory").value;
+      const priceEur = parseFloat(document.getElementById("prodPriceEur").value || "0");
+      const priceInr = parseFloat(document.getElementById("prodPriceInr").value || "0");
+      const gumroadUrl = document.getElementById("prodGumroad").value.trim();
+      const razorpayUrl = document.getElementById("prodRazorpay").value.trim();
+      const description = document.getElementById("prodDesc").value.trim();
+
+      if (!title || !description) return;
+
+      const newProduct = {
+        id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4),
+        title,
+        category,
+        priceEur: isNaN(priceEur) ? 0 : priceEur,
+        priceInr: isNaN(priceInr) ? 0 : priceInr,
+        description,
+        gumroadUrl,
+        razorpayUrl
+      };
+
+      state.products.unshift(newProduct);
+      saveState();
+      renderProducts();
+      renderBlog();
+      renderAdmin();
+      addLog(`Added new product: "${title}" (€${newProduct.priceEur}).`);
+      e.target.reset();
+      showToast("Product added to catalog.");
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      state.gateway.razorpayKeyId = document.getElementById("cfgRazorpayKey").value.trim();
+      state.gateway.gumroadBaseUrl = document.getElementById("cfgGumroadStore").value.trim() || "https://gumroad.com";
+      state.gateway.webhookUrl = document.getElementById("cfgWebhookUrl").value.trim();
+
+      const newPin = document.getElementById("cfgAdminPin").value.trim();
+      if (newPin) state.adminPin = newPin;
+
+      state.rates.USD = parseFloat(document.getElementById("rateUSD").value) || state.rates.USD;
+      state.rates.INR = parseFloat(document.getElementById("rateINR").value) || state.rates.INR;
+      state.rates.GBP = parseFloat(document.getElementById("rateGBP").value) || state.rates.GBP;
+      state.rates.CAD = parseFloat(document.getElementById("rateCAD").value) || state.rates.CAD;
+      state.rates.AUD = parseFloat(document.getElementById("rateAUD").value) || state.rates.AUD;
+      state.rates.JPY = parseFloat(document.getElementById("rateJPY").value) || state.rates.JPY;
+      state.rates.AED = parseFloat(document.getElementById("rateAED").value) || state.rates.AED;
+
+      saveState();
+      renderProducts();
+      renderAdmin();
+      addLog("Updated gateway settings, PIN, and currency conversion rates.");
+      showToast("Settings saved.");
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      state = defaultState();
+      saveState();
+      syncCurrencyUI();
+      renderProducts();
+      renderChannels();
+      renderBlog();
+      renderAdmin();
+      showToast("Reset to default demo data.");
+    });
+
+    document.getElementById("exportHtmlBtn").addEventListener("click", exportHtmlFile);
+    document.getElementById("exportJsonBtn").addEventListener("click", exportJsonFile);
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    // Initial Render
+    syncCurrencyUI();
+    renderProducts();
+    renderChannels();
+    renderBlog();
+    renderAdmin();
+  </script>
 </body>
 </html>
