@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — IndiaStoreTech</title>
+<meta name="description" content="Contact IndiaStoreTech for AstraMind AI testing, Google Play closed testing help, e-books and digital products.">
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b14;color:#f1f5f9;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 34px}
+  .logo{font-size:22px;font-weight:800}.logo span{color:#22d3ee}
+  .logo a{color:#f1f5f9;text-decoration:none}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:10px 0 14px}
+  .lead{font-size:18px;color:#cbd5e1}
+  .card{background:#121b2e;border:1px solid #26334d;border-radius:16px;padding:26px;margin-top:24px}
+  label{display:block;font-weight:700;margin:18px 0 6px}
+  input,select,textarea{width:100%;background:#0b1220;border:1px solid #334155;border-radius:10px;color:#f1f5f9;padding:13px 14px;font-size:16px;font-family:inherit}
+  textarea{min-height:150px;resize:vertical}
+  .btn{display:inline-block;background:#6366f1;color:#fff;border:0;cursor:pointer;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px;margin-top:22px;font-size:16px}
+  .btn.secondary{background:transparent;border:1px solid #475569;color:#e2e8f0;margin-left:8px}
+  .trust{color:#94a3b8}
+  a{color:#22d3ee}
+  footer{margin-top:48px;padding-top:24px;border-top:1px solid #26334d;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><a href="/">India<span>Store</span>Tech</a></div>
+    <a href="/">← Home</a>
+  </header>
+
+  <h1>Contact us</h1>
+  <p class="lead">AstraMind AI testing, Google Play closed testing help, e-books ya kisi bhi sawal ke liye message bhejo. Hum aam tor par 1–2 din mein jawab dete hain.</p>
+
+  <div class="card">
+    <form id="contactForm">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" required>
+
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic">
+        <option>AstraMind AI testing</option>
+        <option>My app closed testing help</option>
+        <option>Free checklist</option>
+        <option>E-book / Playbook</option>
+        <option>Other question</option>
+      </select>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Apna message yahan likho..." required></textarea>
+
+      <button class="btn" type="submit">Send message</button>
+      <a class="btn secondary" href="mailto:hello@indiastoretech.com">Email directly</a>
+      <p class="trust">Send dabane par tumhara email app khulega, message tayyar milega — bas wahan se bhej dena.</p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Direct contact</h2>
+    <p>Email: <a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></p>
+    <p><a href="https://www.facebook.com/people/Indiastoretech/61575054224923/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/indiastoretech/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="trust">Tester banna hai? Pehle <a href="https://groups.google.com/g/astramind-testers" target="_blank" rel="noopener">testers Google Group</a> join karo, phir <a href="https://play.google.com/apps/testing/com.ganga.astra" target="_blank" rel="noopener">Become a tester</a> dabao.</p>
+  </div>
+
+  <footer>
+    <p>IndiaStoreTech — indiastoretech.com</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var topic = document.getElementById('topic').value;
+    var message = document.getElementById('message').value.trim();
+    var subject = encodeURIComponent('[IndiaStoreTech] ' + topic + ' — ' + name);
+    var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + message);
+    window.location.href = 'mailto:hello@indiastoretech.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+</body>
+</html>
