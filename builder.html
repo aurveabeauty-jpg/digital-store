@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Builder — IndiaStoreTech</title>
+<meta name="description" content="Build your business website in minutes. Free builder by IndiaStoreTech, or let us build it for you.">
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0b1220;color:#e8eefc}
+.wrap{max-width:1000px;margin:auto;padding:24px}
+h1{font-size:2rem} .card{background:#131c30;border:1px solid #26355a;border-radius:14px;padding:20px;margin:16px 0}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:11px;border-radius:9px;border:1px solid #33477a;background:#0b1220;color:#fff;box-sizing:border-box}
+button,.btn{background:#22c55e;color:#04120a;border:0;padding:12px 20px;border-radius:10px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin:8px 8px 0 0}
+.btn2{background:#38bdf8;color:#04121f}
+#preview{background:#fff;color:#111;border-radius:12px;padding:0;overflow:hidden;min-height:200px}
+a{color:#7dd3fc}
+</style></head><body><div class="wrap">
+<p><a href="/">← IndiaStoreTech</a></p>
+<h1>🌐 Website Builder</h1>
+<p>Apni business website minutes mein banao — bilkul free try karo. Details bharo, preview dekho, phir website file download kar lo. Chaho to hum tumhare liye poori website bana kar live bhi kar denge.</p>
+
+<div class="card">
+<label>Business name</label><input id="name" value="My Business">
+<label>Tagline</label><input id="tag" value="Quality service you can trust">
+<label>About your business</label><textarea id="about" rows="3">We help our customers with fast, honest and quality service.</textarea>
+<label>Services (one per line)</label><textarea id="services" rows="4">Service One
+Service Two
+Service Three</textarea>
+<label>WhatsApp / Phone</label><input id="phone" placeholder="+358 ...">
+<label>Email</label><input id="email" placeholder="you@example.com">
+<label>Colour theme</label>
+<select id="color"><option value="#16a34a">Green</option><option value="#0284c7">Blue</option><option value="#7c3aed">Purple</option><option value="#dc2626">Red</option><option value="#111827">Black</option></select>
+<button onclick="build()">Preview banao</button>
+<button class="btn2" onclick="download()">Website download karo</button>
+</div>
+
+<div class="card"><h2>Preview</h2><div id="preview"></div></div>
+
+<div class="card">
+<h2>Hum se banwao — Done For You</h2>
+<p>Time nahi hai? Hum tumhari poori website bana kar live kar denge: design, pages, WhatsApp button, Google par dikhna — sab kuch.</p>
+<p><strong>Starter Website — $49</strong> · Business Website — $99 · Online Store — $149</p>
+<a class="btn" href="mailto:hello@indiastoretech.com?subject=Website%20banwani%20hai">Order karne ke liye email karo</a>
+<a class="btn btn2" href="/contact.html">Contact page</a>
+<p style="opacity:.8">Payment aur details email par confirm hongi. Koi hidden charge nahi.</p>
+</div>
+</div>
+<script>
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function siteHTML(){
+ const n=esc(name.value),t=esc(tag.value),a=esc(about.value),p=esc(phone.value),e=esc(email.value),c=color.value;
+ const sv=services.value.split('\n').filter(x=>x.trim()).map(x=>'<li>'+esc(x)+'</li>').join('');
+ return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${n}</title><style>body{font-family:Arial,sans-serif;margin:0;color:#111}header{background:${c};color:#fff;padding:50px 20px;text-align:center}section{max-width:800px;margin:auto;padding:30px 20px}li{margin:8px 0}.btn{background:${c};color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;display:inline-block}</style></head><body><header><h1>${n}</h1><p>${t}</p>${p?`<a class="btn" href="https://wa.me/${p.replace(/[^0-9]/g,'')}">WhatsApp karo</a>`:''}</header><section><h2>About</h2><p>${a}</p><h2>Services</h2><ul>${sv}</ul><h2>Contact</h2><p>${p}<br>${e}</p></section></body></html>`;
+}
+function build(){preview.innerHTML='<iframe style="width:100%;height:480px;border:0" srcdoc="'+siteHTML().replace(/"/g,'&quot;')+'"></iframe>'}
+function download(){const b=new Blob([siteHTML()],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-website.html';a.click()}
+build();
+</script></body></html>
