@@ -296,33 +296,33 @@
   </footer>
 </div>
 
-<button id="chatbtn" onclick="toggleChat()">💬 Chat karo</button>
+<button id="chatbtn" onclick="toggleChat()">💬 Chat with us</button>
 <div id="chatbox">
   <div id="chathead">IndiaStoreTech Assistant</div>
-  <div id="chatlog"><div class="msg bot">Namaste! Main IndiaStoreTech assistant hoon. Tester, ebook, product ya website — kya chahiye?</div></div>
+  <div id="chatlog"><div class="msg bot">Hello! I am the IndiaStoreTech assistant. Testers, ebooks, products or a website — what do you need?</div></div>
   <div class="quick">
-    <button onclick="ask('tester chahiye')">Tester chahiye</button>
+    <button onclick="ask('I need testers')">I need testers</button>
     <button onclick="ask('ebook price')">Ebook price</button>
     <button onclick="ask('savings bundle')">Savings bundle</button>
-    <button onclick="ask('website banana hai')">Website banana hai</button>
+    <button onclick="ask('I want a website')">I want a website</button>
     <button onclick="ask('kids book')">Kids book</button>
   </div>
-  <form id="chatform" onsubmit="return sendChat(event)"><input id="chatinput" placeholder="Apna sawal likho..." autocomplete="off"><button id="chatsend">➤</button></form>
+  <form id="chatform" onsubmit="return sendChat(event)"><input id="chatinput" placeholder="Type your question..." autocomplete="off"><button id="chatsend">➤</button></form>
 </div>
 <script>
 function toggleChat(){var b=document.getElementById('chatbox');b.style.display=b.style.display==='block'?'none':'block';}
 function addMsg(t,c){var l=document.getElementById('chatlog');var d=document.createElement('div');d.className='msg '+c;d.innerHTML=t;l.appendChild(d);l.scrollTop=l.scrollHeight;}
 function reply(q){q=q.toLowerCase();
- if(q.includes('tester')||q.includes('closed')||q.includes('play'))return 'Closed testing ke liye: pehle testers Google Group join karo, phir Play opt-in. AstraMind tester: <a href="https://groups.google.com/g/astramind-testers" target="_blank">Group join</a>. Apni app test karwani hai to hello@indiastoretech.com par app naam + opt-in link bhejo. Managed testing ₹999/$14.99 waitlist par hai.';
- if(q.includes('ebook')||q.includes('playbook')||q.includes('book price'))return 'Playbook $9, Complete Bundle $15. <a href="https://shipguides.gumroad.com/l/google-play-closed-testing-playbook" target="_blank">Playbook kharido</a> · <a href="https://shipguides.gumroad.com/l/closed-test-to-production-complete-bundle" target="_blank">Bundle kharido</a>. Free checklist ke liye email karo hello@indiastoretech.com';
- if(q.includes('saving')||q.includes('grandma')||q.includes('52'))return 'Grandma Dot ka Savings Bundle $4.99: 52-week, 100 envelope, $1,000/30 days. <a href="https://payhip.com/b/ePMfV" target="_blank">Yahan se lo</a>';
+ if(q.includes('tester')||q.includes('closed')||q.includes('play'))return 'For closed testing: join the testers Google Group first, then the Play opt-in link. AstraMind testers: <a href="https://groups.google.com/g/astramind-testers" target="_blank">Join the group</a>. To get your own app tested, email your app name and opt-in link to hello@indiastoretech.com. Managed testing is $14.99, currently waitlist only.';
+ if(q.includes('ebook')||q.includes('playbook')||q.includes('book price'))return 'Playbook $9, Complete Bundle $15. <a href="https://shipguides.gumroad.com/l/google-play-closed-testing-playbook" target="_blank">Buy the Playbook</a> · <a href="https://shipguides.gumroad.com/l/closed-test-to-production-complete-bundle" target="_blank">Buy the Bundle</a>. For the free checklist, email hello@indiastoretech.com';
+ if(q.includes('saving')||q.includes('grandma')||q.includes('52'))return 'Grandma Dot Savings Bundle $4.99: 52-week, 100 envelope and $1,000 in 30 days challenges. <a href="https://payhip.com/b/ePMfV" target="_blank">Get it here</a>';
  if(q.includes('adhd')||q.includes('planner'))return 'ADHD Planner $7.99 (51 pages, GoodNotes): <a href="https://payhip.com/b/2Cfcb" target="_blank">Buy</a>. 2027 Planner $7.99: <a href="https://shipguides.gumroad.com/l/heoev" target="_blank">Buy</a>';
- if(q.includes('kid')||q.includes('hindi'))return 'Kids Bundle $4.99 (71 pages): <a href="https://payhip.com/b/D3ufj" target="_blank">Buy</a>. Hindi-English Kids $5.99: <a href="https://payhip.com/b/vYmha" target="_blank">Buy</a>';
- if(q.includes('website')||q.includes('template')||q.includes('shop'))return 'Free <a href="/builder.html">Website Builder</a> try karo. Hum bana dein: Starter $49, Business $99, Store $149. Templates pack $19: <a href="https://shipguides.gumroad.com/l/nazcpu" target="_blank">Buy</a>';
- if(q.includes('price')||q.includes('cost')||q.includes('kitna'))return 'Playbook $9 · Bundle $15 · Savings $4.99 · ADHD Planner $7.99 · Kids $4.99 · Hindi Kids $5.99 · Planner $7.99 · Habit $4.99 · 369 Journal $6.99 · Templates $19 · Shop Themes $24';
- if(q.includes('refund')||q.includes('download')||q.includes('problem'))return 'Download problem ho to order email ke saath hello@indiastoretech.com par likho, hum madad karenge.';
- if(q.includes('hello')||q.includes('hi')||q.includes('namaste'))return 'Namaste! Tester, ebook, savings, kids ya website — batao kya chahiye?';
- return 'Samajh gaya. Iska jawab hum email par denge — <a href="mailto:hello@indiastoretech.com?subject=Website%20chat%20sawal&body='+encodeURIComponent(q)+'">yahan click karke sawal bhejo</a>, ya hello@indiastoretech.com par likho. Hum roz reply karte hain.';
+ if(q.includes('kid')||q.includes('hindi'))return 'Kids Learning Bundle $4.99 (71 pages): <a href="https://payhip.com/b/D3ufj" target="_blank">Buy</a>. Hindi-English Kids Bundle $5.99: <a href="https://payhip.com/b/vYmha" target="_blank">Buy</a>';
+ if(q.includes('website')||q.includes('template')||q.includes('shop'))return 'Try the free <a href="/builder.html">Website Builder</a>. Or we build it for you: Starter $49, Business $99, Online Store $149. Templates pack $19: <a href="https://shipguides.gumroad.com/l/nazcpu" target="_blank">Buy</a>';
+ if(q.includes('price')||q.includes('cost')||q.includes('how much'))return 'Playbook $9 · Bundle $15 · Savings Bundle $4.99 · ADHD Planner $7.99 · Kids $4.99 · Hindi Kids $5.99 · 2027 Planner $7.99 · Habit Tracker $4.99 · 369 Journal $6.99 · Templates $19 · Shop Themes $24';
+ if(q.includes('refund')||q.includes('download')||q.includes('problem'))return 'If you have a download problem, email hello@indiastoretech.com with your order email and we will help.';
+ if(q.includes('hello')||q.includes('hi'))return 'Hello! Testers, ebooks, savings, kids books or a website — tell me what you need.';
+ return 'Got it. We will reply by email — <a href="mailto:hello@indiastoretech.com?subject=Website%20chat%20question&body='+encodeURIComponent(q)+'">click here to send your question</a>, or write to hello@indiastoretech.com. We reply every day.';
 }
 function ask(q){addMsg(q,'me');setTimeout(function(){addMsg(reply(q),'bot')},350);}
 function sendChat(e){e.preventDefault();var i=document.getElementById('chatinput');if(!i.value.trim())return false;ask(i.value);i.value='';return false;}
