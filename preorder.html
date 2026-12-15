@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preorder Page Builder — Test Your Idea Before You Build | IndiaStoreTech</title>
+<meta name="description" content="Creators: make a free preorder page in minutes. Test if people will pay before you build your course, ebook or product.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b1020;color:#eef2ff}header{text-align:center;padding:48px 20px 20px}h1{font-size:40px;margin:0}h1 span{color:#facc15}.wrap{max-width:900px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:700px){.wrap{grid-template-columns:1fr}}input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff}.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:22px}.btn{background:#facc15;color:#111;border:0;padding:13px 20px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin:6px 0}.price{font-size:36px;color:#4ade80;font-weight:800}small{color:#94a3b8}</style></head><body>
+<header><h1>💡 Preorder<span>Page</span></h1><p>Test your idea before you build it. Make a preorder page free, share the link, see if people want to pay.</p></header>
+<div class="wrap"><div class="card"><h2>Make your page</h2>
+<input id="title" placeholder="Product name (e.g. My Yoga Course)" oninput="render()">
+<textarea id="desc" rows="3" placeholder="What will people get?" oninput="render()"></textarea>
+<input id="price" placeholder="Price (e.g. $19)" oninput="render()">
+<input id="goal" placeholder="Goal (e.g. 50 preorders)" oninput="render()">
+<input id="contact" placeholder="Your WhatsApp number or email" oninput="render()">
+<button class="btn" onclick="copyLink()">📋 Copy my preorder link</button>
+<button class="btn" onclick="downloadPage()">⬇️ Download page</button>
+<p><small>Free forever. Pro $9/month coming soon: payments, email list, analytics.</small></p></div>
+<div class="card" id="preview"></div></div>
+<p style="text-align:center"><a href="/launch.html" style="color:#7dd3fc">🚀 List it free on LaunchBoard</a> · <a href="/" style="color:#7dd3fc">IndiaStoreTech</a></p>
+<script>
+const g=id=>document.getElementById(id).value;
+function data(){return{title:g('title')||'My New Product',desc:g('desc')||'Something amazing is coming.',price:g('price')||'$19',goal:g('goal')||'50 preorders',contact:g('contact')}}
+function render(){const d=data();document.getElementById('preview').innerHTML=`<small>PREORDER NOW</small><h2>${d.title}</h2><p>${d.desc}</p><div class="price">${d.price}</div><p>🎯 Goal: ${d.goal}</p><button class="btn" onclick="preorder()">I want this →</button><p><small>Pay only when it launches. No risk.</small></p>`}
+function preorder(){const d=data();if(d.contact.includes('@'))location.href='mailto:'+d.contact+'?subject='+encodeURIComponent('Preorder: '+d.title);else if(d.contact)window.open('https://wa.me/'+d.contact.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('I want to preorder '+d.title+' for '+d.price));else alert('Creator: add WhatsApp or email first')}
+function copyLink(){const d=data();const link=location.origin+location.pathname+'#'+btoa(unescape(encodeURIComponent(JSON.stringify(d))));navigator.clipboard.writeText(link);alert('Link copied! Share it everywhere.')}
+function downloadPage(){const d=data();const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${d.title} - Preorder</title></head><body style="font-family:system-ui;text-align:center;padding:60px"><h1>${d.title}</h1><p>${d.desc}</p><h2>${d.price}</h2><p>Goal: ${d.goal}</p><p>Contact: ${d.contact}</p></body></html>`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='preorder.html';a.click()}
+if(location.hash.length>1){try{const d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));title.value=d.title;desc.value=d.desc;price.value=d.price;goal.value=d.goal;contact.value=d.contact}catch(e){}}
+render();
+</script></body></html>
