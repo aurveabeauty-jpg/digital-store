@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142035">
+  <meta name="description" content="A free, private inventory and stock manager for Indian businesses. Manage products, track stock, and export your inventory without an account.">
+  <title>Inventory & Stock Manager · IndiaStoreTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@500;600;650;700;750;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #142035;
+      --navy-light: #1e2c43;
+      --orange: #ee7b36;
+      --orange-dark: #d96827;
+      --orange-soft: #fff2e8;
+      --background: #f7f8fa;
+      --white: #fff;
+      --text: #202c40;
+      --muted: #85909f;
+      --secondary: #697587;
+      --line: #e9edf2;
+      --green: #3a8b69;
+      --green-soft: #edf7f1;
+      --radius: 12px;
+      --sidebar-width: 232px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--background); color: var(--text); font-family: "DM Sans", sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button { color: inherit; }
+    button:disabled { cursor: not-allowed; }
+    a { color: inherit; }
+    button, input, select { outline: none; }
+    :focus-visible { outline: 3px solid #ee7b3680; outline-offset: 3px; }
+    input:focus-visible, select:focus-visible { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px #ee7b3614; }
+    button { transition: background .18s, color .18s, border-color .18s, transform .18s, box-shadow .18s; }
+    button:disabled { opacity: .4; }
+    [hidden] { display: none !important; }
+    .icon { display: inline-block; width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+    .icon-sm { width: 16px; height: 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .skip-link { position: fixed; left: 20px; top: -60px; z-index: 200; padding: 12px 20px; background: var(--white); border-radius: 8px; text-decoration: none; box-shadow: 0 4px 20px #14203520; }
+    .skip-link:focus { top: 12px; }
+
+    /* Workspace navigation */
+    .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 50; width: var(--sidebar-width); display: flex; flex-direction: column; background: var(--navy); color: #a8b2c4; padding: 30px 18px 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 9px; color: white; }
+    .brand-mark { width: 36px; height: 39px; display: grid; place-items: center; background: linear-gradient(145deg, #ffa351, #ed7734); border-radius: 10px; box-shadow: 0 3px 10px #00000014; transform: rotate(-3deg); }
+    .brand-mark .icon { width: 25px; height: 25px; stroke-width: 1.65; }
+    .brand-name { font-family: "Manrope", sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -.7px; white-space: nowrap; }
+    .brand-tagline { margin-top: 5px; font-size: 8px; color: #8f9bb1; letter-spacing: 1.8px; font-weight: 600; }
+    .app-label { display: flex; align-items: center; justify-content: space-between; margin: 30px 10px 30px; padding: 11px 0; border-top: 1px solid #ffffff0d; border-bottom: 1px solid #ffffff0d; font-size: 11px; color: #8492aa; }
+    .app-label strong { color: #b8c3d4; font-size: 10px; font-weight: 500; }
+    .app-dots { display: flex; gap: 4px; }
+    .app-dots i { height: 4px; width: 13px; border-radius: 3px; background: #354158; }
+    .app-dots i:nth-child(4) { background: var(--orange); width: 20px; }
+    .nav-label { margin: 0 13px 12px; font-size: 9px; letter-spacing: 1.7px; font-weight: 600; color: #70809b; }
+    .nav-group { display: flex; flex-direction: column; gap: 6px; }
+    .nav-item { width: 100%; border: 1px solid transparent; background: transparent; display: flex; align-items: center; gap: 11px; text-align: left; padding: 12px 13px; font-size: 12px; color: #a8b4c8; border-radius: 7px; }
+    .nav-item:hover { background: #ffffff08; color: #fff; }
+    .nav-item.active { color: #ff9c5c; background: linear-gradient(90deg, #f28a3c20, #f28a3c0b); border-color: #ed8a4220; position: relative; font-weight: 600; }
+    .nav-item.active::before { content: ""; position: absolute; width: 3px; height: 17px; background: var(--orange); border-radius: 3px; left: -1px; }
+    .nav-item .icon { width: 18px; height: 18px; }
+    .nav-counter { margin-left: auto; font-size: 10px; background: #ffffff0c; color: #b8c3d4; min-width: 23px; height: 20px; display: grid; place-items: center; border-radius: 5px; }
+    .active .nav-counter { background: #ee7b361f; color: #ffa465; }
+    .nav-counter.alert-count { color: #efb681; background: #ee7b3614; }
+    .tools-label { margin-top: 35px; }
+    .sidebar-bottom { margin-top: auto; padding-top: 48px; }
+    .storage-card { border: 1px solid #ffffff0b; background: #ffffff03; border-radius: 9px; padding: 15px 13px; }
+    .storage-card-top { display: flex; gap: 8px; align-items: center; color: #d0d8e5; font-size: 11px; font-weight: 500; }
+    .storage-dot { width: 6px; height: 6px; border-radius: 50%; background: #70bd96; box-shadow: 0 0 0 3px #70bd960c; flex-shrink: 0; }
+    .storage-dot.warning { background: #f4a562; }
+    .storage-card p { font-size: 10px; line-height: 1.8; color: #7888a1; margin: 8px 0 0 14px; }
+    .sidebar-footer { display: flex; align-items: center; justify-content: space-between; padding: 18px 9px 0; font-size: 10px; color: #75859e; }
+    .free-tag { font-size: 8px; letter-spacing: .7px; color: #a9b8ce; border: 1px solid #ffffff13; border-radius: 4px; padding: 3px 6px; }
+    .mobile-close, .mobile-menu, .sidebar-overlay { display: none; }
+
+    /* Main canvas */
+    .main-shell { margin-left: var(--sidebar-width); min-height: 100vh; }
+    .topbar { height: 73px; padding: 0 34px; display: flex; align-items: center; justify-content: space-between; gap: 15px; background: #ffffffed; border-bottom: 1px solid var(--line); }
+    .topbar-left { display: flex; align-items: center; gap: 15px; min-width: 0; }
+    .breadcrumb { display: flex; align-items: center; gap: 13px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .breadcrumb > .icon { width: 12px; height: 12px; color: #b6bdc8; }
+    .breadcrumb strong { font-weight: 500; color: #475468; }
+    .topbar-actions { display: flex; align-items: center; gap: 19px; }
+    .local-badge { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #688372; }
+    .local-badge i { width: 5px; height: 5px; border-radius: 50%; background: #58a27d; }
+    .guide-button { border: 0; padding: 5px 0; background: transparent; display: flex; gap: 6px; align-items: center; color: var(--secondary); font-size: 11px; }
+    .guide-button:hover { color: var(--orange-dark); }
+    .guide-button .icon { width: 16px; height: 16px; }
+    .topbar-divider { height: 23px; width: 1px; background: var(--line); }
+    .bell-button { background: none; border: 0; padding: 5px; position: relative; color: #7c8799; }
+    .bell-button .bell-dot { position: absolute; right: 2px; top: 0; background: var(--orange); color: white; font-size: 8px; border: 2px solid white; height: 15px; min-width: 15px; border-radius: 8px; display: grid; place-items: center; }
+    .workspace-avatar { width: 31px; height: 31px; display: grid; place-items: center; background: #f9eee5; border: 2px solid #fff; box-shadow: 0 0 0 1px #f3e8df; color: #b77647; font-size: 10px; font-weight: 700; border-radius: 50%; }
+    .page-content { max-width: 1540px; margin: 0 auto; padding: 30px 34px 18px; }
+    .page-header { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 25px; }
+    .eyebrow { color: #9b806b; font-size: 9px; letter-spacing: 1.6px; font-weight: 650; margin-bottom: 8px; }
+    h1 { font-family: "Manrope", sans-serif; font-size: 29px; line-height: 1.3; letter-spacing: -1.1px; font-weight: 800; margin: 0; color: #1c2a40; }
+    .page-subtitle { margin: 9px 0 0; color: var(--secondary); font-size: 12px; line-height: 1.6; }
+    .header-buttons { display: flex; align-items: center; gap: 10px; flex-shrink: 0; padding-top: 12px; }
+    .button { min-height: 39px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 7px; padding: 10px 14px; font-size: 11px; font-weight: 600; border: 1px solid #dfe4eb; background: white; white-space: nowrap; line-height: 1.5; }
+    .button .icon { width: 16px; height: 16px; }
+    .button:hover { background: #f9fafc; border-color: #cdd5e0; }
+    .button-primary { background: var(--orange); border-color: var(--orange); color: white; box-shadow: 0 3px 7px #ee7b3619; }
+    .button-primary:hover { background: var(--orange-dark); border-color: var(--orange-dark); box-shadow: 0 4px 10px #ee7b362a; }
+    .button-danger { background: #d96055; color: white; border-color: #d96055; }
+    .button-danger:hover { background: #c54b40; border-color: #c54b40; }
+    .button-small { padding: 7px 11px; min-height: 32px; font-size: 10px; }
+    .text-button { border: 0; background: none; padding: 3px; font-size: 11px; font-weight: 500; color: var(--orange-dark); display: inline-flex; gap: 6px; align-items: center; }
+    .text-button:hover { color: #a64a16; }
+    .text-button .icon { width: 14px; height: 14px; }
+
+    /* At-a-glance */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    .stat-card { text-align: left; background: white; border: 1px solid #e6eaf0; border-radius: var(--radius); padding: 16px 18px 15px; box-shadow: 0 2px 4px #19253a02; min-width: 0; }
+    button.stat-card { display: block; width: 100%; }
+    button.stat-card:hover { border-color: #efd2b8; box-shadow: 0 4px 14px #19253a05; }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .stat-label { font-size: 11px; color: #738094; font-weight: 500; }
+    .stat-icon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #eef1f7; color: #6b7e9a; }
+    .stat-icon .icon { width: 16px; height: 16px; }
+    .stat-icon.orange { color: #dc8a4b; background: #fdf1e7; }
+    .stat-icon.green { color: #639d81; background: #edf6f1; }
+    .stat-icon.amber { color: #d49a42; background: #fdf5e6; }
+    .stat-value { font-family: "Manrope", sans-serif; font-size: 29px; line-height: 1.3; font-weight: 800; letter-spacing: -.9px; margin: 5px 0 7px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-value.money { font-size: 26px; padding-top: 3px; }
+    .stat-value.attention { color: #ce8b30; }
+    .stat-detail { color: #94a0af; font-size: 10px; display: flex; align-items: center; gap: 4px; min-height: 15px; }
+    .stat-detail strong { font-weight: 500; color: #6e7d91; }
+    .stat-detail .icon { margin-left: auto; width: 13px; height: 13px; color: #c7975a; }
+    .stock-banner { background: #fffbf4; border: 1px solid #f4e4cb; border-radius: 9px; padding: 13px 17px; margin: 21px 0; display: flex; align-items: center; gap: 12px; }
+    .banner-icon { width: 31px; height: 31px; flex-shrink: 0; display: grid; place-items: center; background: #fbefd9; color: #ce923c; border-radius: 8px; }
+    .banner-icon .icon { width: 17px; height: 17px; }
+    .banner-copy { flex: 1; }
+    .banner-title { font-size: 11px; font-weight: 650; color: #8b682f; margin: 0 0 4px; }
+    .banner-description { font-size: 10px; line-height: 1.5; color: #ae9774; margin: 0; }
+    .banner-button { color: #a16d29; font-size: 10px; background: transparent; border: 0; display: flex; align-items: center; gap: 9px; font-weight: 600; white-space: nowrap; padding: 8px 0 8px 10px; }
+    .banner-button:hover { color: #6e4616; }
+    .banner-button .icon { width: 15px; height: 15px; }
+    .stock-banner.healthy { background: #f2f9f5; border-color: #deeee5; }
+    .healthy .banner-icon { color: var(--green); background: #e3f1e9; }
+    .healthy .banner-title, .healthy .banner-button { color: #4a7c61; }
+    .healthy .banner-description { color: #7a9b88; }
+
+    /* Product inventory */
+    .inventory-panel { background: white; border: 1px solid #e5e9ef; border-radius: var(--radius); box-shadow: 0 3px 8px #18253a02; overflow: hidden; scroll-margin-top: 20px; }
+    .panel-heading { padding: 20px 21px 17px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .panel-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    h2 { font-family: "Manrope", sans-serif; font-size: 15px; letter-spacing: -.3px; font-weight: 750; margin: 0; }
+    .count-pill { font-size: 9px; color: #8190a2; padding: 4px 8px; border-radius: 5px; background: #f2f4f7; white-space: nowrap; }
+    .clear-filter { font-size: 10px; margin-left: 4px; }
+    .status-select { font-size: 10px; color: var(--secondary); border: 0; padding: 5px 23px 5px 7px; background-color: transparent; max-width: 150px; }
+    select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238592a3' stroke-width='1.5'%3E%3Cpath d='m5 6 3 3 3-3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; }
+    .toolbar { display: flex; gap: 11px; padding: 0 21px 19px; }
+    .search-field { position: relative; flex: 1; min-width: 150px; }
+    .search-field > .icon { width: 16px; height: 16px; position: absolute; left: 12px; top: 12px; color: #9ba5b4; pointer-events: none; }
+    .search-field input { width: 100%; height: 40px; background: #fbfcfd; border: 1px solid #e4e9ef; border-radius: 6px; padding: 10px 38px 10px 36px; color: #46556c; font-size: 11px; }
+    .search-field input::placeholder { color: #9ba5b3; }
+    .search-field kbd { position: absolute; right: 12px; top: 11px; border: 1px solid #e4e8ef; color: #a0aabb; border-radius: 3px; font: 10px "DM Sans", sans-serif; height: 18px; width: 17px; display: grid; place-items: center; pointer-events: none; background: white; }
+    .select-field { position: relative; width: 160px; flex-shrink: 0; }
+    .select-field.sort-field { width: 174px; }
+    .select-field > .icon { position: absolute; left: 11px; top: 13px; width: 14px; height: 14px; color: #8996a8; pointer-events: none; }
+    .select-field select { height: 40px; width: 100%; background-color: white; border: 1px solid #e4e9ef; border-radius: 6px; font-size: 10px; color: #657388; padding: 9px 26px 9px 33px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; table-layout: auto; min-width: 830px; }
+    thead { background: #fafbfc; }
+    th { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 12px; font-size: 8px; font-weight: 600; letter-spacing: .85px; text-align: left; color: #8b95a5; white-space: nowrap; }
+    th:first-child, td:first-child { padding-left: 21px; }
+    th:last-child, td:last-child { padding-right: 21px; }
+    th:first-child { width: 29%; }
+    th:nth-child(2) { width: 13%; }
+    th:nth-child(3) { width: 13%; text-align: right; }
+    th:nth-child(4) { width: 14%; text-align: center; }
+    th:nth-child(5) { width: 10%; text-align: center; }
+    th:nth-child(6) { width: 13%; }
+    th:nth-child(7) { width: 8%; text-align: right; }
+    .sort-heading { border: 0; padding: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; }
+    .sort-heading .icon { width: 11px; height: 11px; }
+    th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--orange-dark); }
+    tbody tr { transition: background .15s; }
+    tbody tr:hover { background: #fcfdfe; }
+    td { border-bottom: 1px solid #eef1f5; padding: 14px 12px; font-size: 11px; color: #65738a; height: 71px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .product-cell { display: flex; align-items: center; gap: 12px; min-width: 205px; }
+    .product-art { height: 38px; width: 38px; border-radius: 8px; background: #f0f3f7; color: #65758e; flex-shrink: 0; display: grid; place-items: center; border: 1px solid #00000003; }
+    .product-art .icon { width: 24px; height: 24px; stroke-width: 1.4; }
+    .art-phone { color: #6e80a8; background: linear-gradient(140deg, #f1f4fa, #e8edf7); }
+    .art-earbuds { color: #8c7b6c; background: linear-gradient(140deg, #f6f3ef, #eee8df); }
+    .art-headphones { color: #737088; background: linear-gradient(140deg, #f3f1f7, #e9e6ef); }
+    .art-laptop { color: #71858b; background: linear-gradient(140deg, #f0f5f5, #e6eef0); }
+    .art-watch { color: #9e8082; background: linear-gradient(140deg, #faf3f3, #f3e9eb); }
+    .art-mouse, .art-charger { color: #7c8590; background: linear-gradient(140deg, #f4f5f7, #e9ecf1); }
+    .art-storage { color: #81927a; background: linear-gradient(140deg, #f3f6f0, #eaf0e5); }
+    .product-name { font-size: 11px; font-weight: 600; color: #354158; line-height: 1.5; max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product-sku { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 9px; color: #9ba5b4; letter-spacing: .35px; margin-top: 4px; }
+    .category-text { white-space: nowrap; font-size: 10px; color: #8390a2; }
+    .price-cell { text-align: right; color: #4b586e; font-size: 11px; font-weight: 550; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .stock-cell, .reorder-cell { text-align: center; }
+    .reorder-cell { color: #8d98a8; font-size: 10px; font-variant-numeric: tabular-nums; }
+    .reorder-cell span { font-size: 9px; color: #a4acb9; margin-left: 3px; }
+    .stock-stepper { display: inline-flex; gap: 2px; align-items: center; }
+    .step-button { display: grid; place-items: center; width: 22px; height: 23px; padding: 0; border: 1px solid #e9edf3; border-radius: 5px; color: #8996a9; background: white; }
+    .step-button .icon { width: 11px; height: 11px; }
+    .step-button:hover:not(:disabled) { color: var(--orange-dark); background: #fff5ed; border-color: #f0d6c1; }
+    .stock-number { min-width: 32px; text-align: center; font-size: 11px; color: #4f5f76; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .stock-number.low { color: #b28a45; }
+    .stock-number.out { color: #cd7a6c; }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 5px; padding: 5px 7px; font-size: 8px; font-weight: 500; white-space: nowrap; }
+    .status-badge::before { content: ""; width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
+    .status-badge.in { color: #5b9a79; background: #edf7f0; }
+    .status-badge.low { color: #b18a3e; background: #fff6e5; }
+    .status-badge.out { color: #cc8174; background: #fff0ed; }
+    .row-actions { display: flex; gap: 5px; align-items: center; justify-content: flex-end; }
+    .icon-button { width: 27px; height: 27px; padding: 5px; border: 0; border-radius: 5px; color: #9aa5b5; background: transparent; display: grid; place-items: center; }
+    .icon-button .icon { width: 14px; height: 14px; }
+    .icon-button:hover { color: #657995; background: #edf1f6; }
+    .icon-button.delete:hover { color: #cd6b61; background: #fff1ee; }
+    .table-footer { border-top: 1px solid var(--line); padding: 14px 21px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .results-info { font-size: 10px; color: #96a0b0; }
+    .results-info strong { font-weight: 500; color: #66758a; }
+    .footer-controls { display: flex; align-items: center; gap: 16px; }
+    .page-size-label { display: flex; align-items: center; gap: 6px; font-size: 9px; color: #919daf; }
+    .page-size-label select { background-color: white; height: 27px; min-width: 45px; padding: 4px 20px 4px 7px; border: 1px solid #e7ecf1; border-radius: 4px; color: #6c7a8f; font-size: 9px; background-position: right 2px center; }
+    .pagination { display: flex; align-items: center; gap: 5px; }
+    .page-button { border: 1px solid #e7ecf1; min-width: 27px; height: 27px; border-radius: 5px; padding: 4px; color: #8f9bad; background: white; font-size: 10px; display: grid; place-items: center; }
+    .page-button .icon { width: 12px; height: 12px; }
+    .page-button:hover:not(:disabled) { background: #f7f8fa; }
+    .page-button.current { background: #fff3e9; border-color: #f4d9c2; color: #dc8b4e; font-weight: 600; }
+    .page-ellipsis { color: #97a2b3; font-size: 10px; padding: 0 3px; }
+    .swipe-hint { display: none; }
+    .empty-state { text-align: center; padding: 45px 20px; height: 250px; }
+    .empty-state > .icon { width: 30px; height: 30px; color: #bbc4d1; margin-bottom: 12px; }
+    .empty-state h3 { font-size: 14px; color: #53627a; margin: 0 0 7px; }
+    .empty-state p { font-size: 12px; margin: 0 0 17px; color: #8b98aa; }
+    .page-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 1px 5px; color: #9aa5b3; font-size: 9px; }
+    .footer-made { display: flex; align-items: center; gap: 7px; }
+    .india-flag { width: 14px; height: 10px; overflow: hidden; border-radius: 2px; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #00000004; }
+    .india-flag i { width: 100%; flex: 1; background: #eea66b; }
+    .india-flag i:nth-child(2) { background: white; position: relative; }
+    .india-flag i:nth-child(2)::after { content: ""; position: absolute; height: 3px; width: 3px; top: 0; left: 5.5px; background: #6c80a5; border-radius: 50%; }
+    .india-flag i:last-child { background: #83b391; }
+    .footer-save { display: flex; align-items: center; gap: 5px; }
+    .footer-save .icon { width: 12px; height: 12px; color: #9dacb7; }
+
+    /* Dialogs */
+    dialog { border: 1px solid #e7ebf0; padding: 0; border-radius: 15px; color: var(--text); background: white; width: min(540px, calc(100% - 32px)); max-height: calc(100dvh - 42px); overflow-y: auto; box-shadow: 0 24px 90px #0c192c30; }
+    dialog[open] { animation: dialog-enter .2s ease-out; }
+    dialog::backdrop { background: #101c3359; backdrop-filter: blur(4px); }
+    body:has(dialog[open]) { overflow: hidden; }
+    .dialog-header { padding: 25px 27px 19px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .dialog-header h2 { font-size: 21px; font-weight: 800; letter-spacing: -.7px; }
+    .dialog-header p { font-size: 11px; line-height: 1.7; color: var(--secondary); margin: 7px 0 0; }
+    .dialog-header .icon-button { flex-shrink: 0; margin-top: 1px; width: 28px; height: 28px; }
+    .dialog-header .icon-button .icon { width: 18px; height: 18px; }
+    .dialog-body { padding: 0 27px 25px; }
+    .dialog-footer { padding: 17px 27px; border-top: 1px solid var(--line); background: #fafbfc; display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 17px; }
+    .form-group { min-width: 0; }
+    .form-group.full-width { grid-column: 1 / -1; }
+    .form-group label { display: block; color: #536177; font-size: 11px; font-weight: 600; margin-bottom: 7px; }
+    .form-group label span { color: #df9967; }
+    .form-group input { width: 100%; height: 41px; border: 1px solid #dfe5ed; border-radius: 6px; background: white; padding: 10px 12px; font-size: 12px; color: #34445c; }
+    .form-group input::placeholder { color: #a7afbd; }
+    .form-group p { color: #96a0b0; font-size: 10px; line-height: 1.5; margin: 7px 0 0; }
+    .money-input { position: relative; }
+    .money-input > span { position: absolute; top: 11px; left: 12px; color: #919cad; font-size: 13px; }
+    .money-input input { padding-left: 29px; }
+    .form-note { display: flex; gap: 8px; padding: 12px; background: #f7f9fc; border: 1px solid #edf0f5; border-radius: 6px; margin-top: 22px; font-size: 10px; color: #8592a4; line-height: 1.6; }
+    .form-note .icon { width: 15px; height: 15px; margin-top: 1px; color: #a1aebe; }
+    .form-error { color: #bd5e55; background: #fff2ef; padding: 11px 13px; font-size: 11px; border-radius: 6px; margin-bottom: 18px; line-height: 1.6; }
+    .confirm-dialog { width: min(420px, calc(100% - 32px)); }
+    .confirm-body { padding: 29px 27px 25px; }
+    .confirm-symbol { height: 43px; width: 43px; border-radius: 11px; background: #fff1ed; color: #d27668; display: grid; place-items: center; margin-bottom: 18px; }
+    .confirm-symbol.reset { background: var(--orange-soft); color: var(--orange-dark); }
+    .confirm-body h2 { font-size: 21px; letter-spacing: -.7px; }
+    .confirm-body p { color: var(--secondary); font-size: 12px; line-height: 1.8; margin: 11px 0 0; }
+    .alert-list { display: flex; flex-direction: column; gap: 10px; }
+    .alert-item { display: flex; align-items: center; gap: 10px; border: 1px solid #e9edf2; border-radius: 8px; padding: 12px; }
+    .alert-item-info { flex: 1; min-width: 0; }
+    .alert-item-name { font-size: 11px; font-weight: 600; color: #435169; line-height: 1.6; }
+    .alert-item-detail { font-size: 10px; color: #96a0af; margin-top: 3px; }
+    .alert-item .button { color: #c87c3e; border-color: #f1dcca; background: #fff9f3; min-width: 83px; flex-shrink: 0; }
+    .alert-item .button:hover { background: #fff0e3; }
+    .alert-note { margin: 15px 0 0; font-size: 10px; line-height: 1.7; color: #98a2b1; }
+    .alert-empty { padding: 25px 10px; text-align: center; }
+    .alert-empty > .icon { width: 38px; height: 38px; color: #74a78b; margin-bottom: 15px; }
+    .alert-empty h3 { font-size: 15px; margin: 0 0 8px; }
+    .alert-empty p { font-size: 12px; color: var(--secondary); }
+    .category-list { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .category-card { border: 1px solid var(--line); border-radius: 9px; padding: 14px; background: white; text-align: left; }
+    .category-card:hover { border-color: #f0cfb4; background: #fffdfb; }
+    .category-card .product-art { margin-bottom: 12px; width: 32px; height: 32px; }
+    .category-card .product-art .icon { width: 20px; height: 20px; }
+    .category-card strong { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; overflow-wrap: anywhere; }
+    .category-card small { color: #929dad; font-size: 10px; }
+    .guide-steps { display: flex; flex-direction: column; gap: 23px; margin: 4px 0 25px; }
+    .guide-step { display: flex; align-items: flex-start; gap: 14px; }
+    .guide-step-number { color: #d58a4e; background: #fff3e9; width: 28px; height: 28px; display: grid; place-items: center; flex-shrink: 0; border-radius: 7px; font-size: 11px; font-weight: 600; }
+    .guide-step h3 { font-size: 12px; margin: 2px 0 6px; font-weight: 600; }
+    .guide-step p { font-size: 11px; color: var(--secondary); margin: 0; line-height: 1.8; }
+    .guide-privacy { border-radius: 8px; padding: 15px; background: #f5f7fa; font-size: 10px; color: #7c899c; line-height: 1.9; }
+    .guide-privacy strong { display: block; color: #5f7189; margin-bottom: 4px; font-weight: 600; }
+    .toast { position: fixed; bottom: 24px; right: 25px; z-index: 150; width: max-content; max-width: min(440px, calc(100vw - 32px)); display: flex; align-items: center; gap: 10px; padding: 13px 14px; background: white; border: 1px solid #e5ebe7; border-radius: 9px; box-shadow: 0 7px 32px #162c3e1a; opacity: 0; transform: translateY(15px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .toast.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast-symbol { color: #62a282; display: flex; }
+    .toast.warning .toast-symbol { color: #d59c50; }
+    .toast-message { font-size: 11px; color: #56667c; line-height: 1.6; }
+    .toast .icon-button { width: 23px; height: 23px; margin-left: 5px; flex-shrink: 0; }
+    @keyframes dialog-enter { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @media (min-width: 1600px) {
+      .page-content { padding-top: 40px; }
+      .page-header { margin-bottom: 30px; }
+      .stat-card { padding: 20px 23px; }
+      td { height: 78px; }
+    }
+    @media (max-width: 1200px) {
+      :root { --sidebar-width: 210px; }
+      .sidebar { padding-left: 13px; padding-right: 13px; }
+      .brand { gap: 8px; padding: 0 6px; }
+      .brand-name { font-size: 15px; }
+      .brand-mark { width: 33px; height: 36px; }
+      .brand-tagline { font-size: 7px; letter-spacing: 1.5px; }
+      .topbar { padding: 0 25px; }
+      .page-content { padding: 27px 25px 18px; }
+      .stats-grid { gap: 11px; }
+      .stat-card { padding: 14px; }
+      .stat-value.money { font-size: 22px; padding-top: 7px; }
+      h1 { font-size: 27px; }
+      .page-subtitle { font-size: 11px; }
+      .header-buttons .button { font-size: 10px; padding: 9px 11px; }
+      .topbar-actions { gap: 14px; }
+      .stat-label { font-size: 10px; }
+      .stat-icon { width: 27px; height: 27px; }
+    }
+    @media (max-width: 960px) {
+      :root { --sidebar-width: 232px; }
+      .sidebar { transform: translateX(-100%); transition: transform .23s ease; padding: 30px 18px 20px; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay { position: fixed; inset: 0; z-index: 45; background: #14203566; backdrop-filter: blur(2px); }
+      .sidebar-overlay.open { display: block; }
+      .mobile-close { display: grid; position: absolute; top: 8px; right: 8px; color: #8392aa; }
+      .mobile-menu { display: grid; width: 29px; height: 30px; }
+      .mobile-menu .icon { width: 20px; height: 20px; }
+      body.menu-open { overflow: hidden; }
+      .main-shell { margin-left: 0; }
+      .topbar { position: sticky; top: 0; z-index: 20; height: 65px; backdrop-filter: blur(12px); }
+      .brand-name { font-size: 16px; }
+      .brand-tagline { font-size: 8px; letter-spacing: 1.8px; }
+      .page-content { padding-top: 27px; }
+      .stat-value.money { font-size: 25px; padding-top: 3px; }
+      .inventory-panel { scroll-margin-top: 82px; }
+    }
+    @media (max-width: 700px) {
+      .topbar { padding: 0 18px; gap: 8px; }
+      .topbar-left { gap: 9px; }
+      .breadcrumb { gap: 7px; font-size: 10px; }
+      .breadcrumb > span, .breadcrumb > .icon { display: none; }
+      .topbar-actions { gap: 12px; }
+      .local-badge, .topbar-divider { display: none; }
+      .guide-button span { display: none; }
+      .page-content { padding: 23px 18px 16px; }
+      .page-header { flex-wrap: wrap; margin-bottom: 21px; gap: 15px; }
+      h1 { font-size: 27px; }
+      .page-subtitle { font-size: 11px; max-width: 340px; }
+      .header-buttons { padding: 0; }
+      .header-buttons .button { min-height: 37px; font-size: 11px; padding: 8px 14px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .stat-card { padding: 14px 16px; }
+      .stat-label { font-size: 11px; }
+      .stat-value { font-size: 28px; }
+      .stat-value.money { font-size: 24px; padding-top: 4px; }
+      .stock-banner { margin: 17px 0; padding: 13px; flex-wrap: wrap; gap: 10px; }
+      .banner-copy { min-width: 210px; }
+      .banner-button { margin-left: 41px; padding: 0; margin-top: -2px; }
+      .panel-heading { padding: 18px 16px 15px; }
+      .panel-title-group { gap: 7px; }
+      .panel-heading h2 { font-size: 14px; }
+      .count-pill { font-size: 8px; padding: 4px 6px; }
+      .status-select { max-width: 132px; font-size: 9px; }
+      .toolbar { flex-wrap: wrap; padding: 0 16px 15px; gap: 9px; }
+      .search-field { flex-basis: 100%; }
+      .select-field, .select-field.sort-field { width: auto; flex: 1; }
+      .select-field select { font-size: 10px; }
+      .swipe-hint { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 16px 10px; font-size: 8px; color: #a0aaba; }
+      .swipe-hint .icon { height: 11px; width: 11px; }
+      .table-footer { padding: 13px 15px; flex-wrap: wrap; }
+      .footer-controls { gap: 12px; }
+      .results-info { font-size: 9px; }
+      .page-size-label { font-size: 8px; }
+      .page-footer { font-size: 8px; align-items: flex-start; gap: 10px; line-height: 1.7; }
+      .footer-save { text-align: right; }
+      .footer-price-note { display: none; }
+      .toast { bottom: 16px; right: 16px; }
+    }
+    @media (max-width: 390px) {
+      .workspace-avatar { display: none; }
+      .page-content { padding-left: 13px; padding-right: 13px; }
+      .stat-card { padding: 13px; }
+      .stat-label { font-size: 10px; }
+      .stat-value.money { font-size: 21px; padding-top: 8px; }
+      .stat-detail { font-size: 9px; }
+      .panel-heading { align-items: flex-start; }
+      .panel-title-group { max-width: 170px; }
+      .status-select { max-width: 115px; }
+      .footer-controls { width: 100%; justify-content: space-between; }
+      .dialog-header { padding: 22px 20px 18px; }
+      .dialog-body { padding: 0 20px 22px; }
+      .dialog-footer { padding: 15px 20px; }
+      .form-grid { gap: 16px 12px; }
+      .alert-item { padding: 10px; }
+      .alert-item .product-art { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script></head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9M8 5.25l8 4.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 4.2-8 14a1.8 1.8 0 0 0 1.6 2.7h16.2a1.8 1.8 0 0 0 1.6-2.7l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17h.01"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 7a7 7 0 0 1 11.4-2L20 8M4 16l2.8 3A7 7 0 0 0 18.2 17"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 4v16m-4-4 4 4 4-4M16 20V4m-4 4 4-4 4 4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M6 4h12M6 8h12M10 4c8 0 8 9 0 9H7l9 8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="currentColor" fill-opacity=".08"/><path d="M10 5h4M11 19h2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="1.5" fill="currentColor" fill-opacity=".08"/><path d="M4 16 2 20h20l-2-4M10 18h4"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 16v-5a8 8 0 0 1 16 0v5"/><rect x="3" y="12" width="4" height="9" rx="2" fill="currentColor" fill-opacity=".1"/><rect x="17" y="12" width="4" height="9" rx="2" fill="currentColor" fill-opacity=".1"/><path d="M7 8a5 5 0 0 1 10 0"/></symbol>
+    <symbol id="i-earbuds" viewBox="0 0 24 24"><path d="M5 3a3 3 0 0 0-1 5.8V14a1.5 1.5 0 0 0 3 0V6a3 3 0 0 0-2-3ZM19 3a3 3 0 0 1 1 5.8V14a1.5 1.5 0 0 1-3 0V6a3 3 0 0 1 2-3Z"/><path d="M7 18H5v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2h-2M9 18h6"/></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><path d="m8 7 1-5h6l1 5M8 17l1 5h6l1-5"/><rect x="6" y="7" width="12" height="10" rx="3" fill="currentColor" fill-opacity=".12"/><path d="M12 9v3l2 1M20 10v3"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6" fill="currentColor" fill-opacity=".09"/><path d="M12 2v7M6 10h12M12 5v2"/></symbol>
+    <symbol id="i-charger" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="12" rx="3" fill="currentColor" fill-opacity=".08"/><path d="M9 8V3M15 8V3m-2 8-3 4h4l-2 3"/></symbol>
+    <symbol id="i-storage" viewBox="0 0 24 24"><path d="M7 2h9l3 4v15H5V4a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity=".08"/><path d="M8 3v5M11 3v5M14 3v5M8 15h8M8 18h5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#mainContent">Skip to inventory dashboard</a>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <button class="icon-button mobile-close" id="closeMenu" aria-label="Close navigation"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="brand">
+      <div class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></div>
+      <div>
+        <div class="brand-name">IndiaStoreTech</div>
+        <div class="brand-tagline">THE SELLER TOOLKIT</div>
+      </div>
+    </div>
+    <div class="app-label">
+      <strong>APP 04 OF 05</strong>
+      <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <nav>
+      <p class="nav-label">MANAGE YOUR STORE</p>
+      <div class="nav-group">
+        <button class="nav-item active" id="navInventory" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+          <span>Inventory</span><span class="nav-counter" id="navProductCount">12</span>
+        </button>
+        <button class="nav-item" id="navAlerts">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <span>Stock alerts</span><span class="nav-counter alert-count" id="navAlertCount">4</span>
+        </button>
+        <button class="nav-item" id="navCategories">
+          <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+          <span>Categories</span>
+        </button>
+      </div>
+      <p class="nav-label tools-label">WORKSPACE TOOLS</p>
+      <div class="nav-group">
+        <button class="nav-item" id="navExport">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Export inventory</span>
+        </button>
+        <button class="nav-item" id="navReset">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          <span>Reset demo data</span>
+        </button>
+      </div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="storage-card">
+        <div class="storage-card-top"><span class="storage-dot" id="storageDot"></span><span id="storageTitle">Changes saved locally</span></div>
+        <p id="storageDescription">Your data stays in this browser.<br>No account. No subscriptions.</p>
+      </div>
+      <div class="sidebar-footer"><span>A little tech. A lot of growth.</span><span class="free-tag">FREE</span></div>
+    </div>
+  </aside>
+
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button mobile-menu" id="openMenu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <div class="breadcrumb"><span>Workspace</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><strong>Inventory &amp; stock</strong></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="local-badge" title="No login or cloud account required"><i></i>Local workspace</div>
+        <button class="guide-button" id="quickGuide"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span>Quick guide</span></button>
+        <div class="topbar-divider"></div>
+        <button class="bell-button" id="alertsButton" aria-label="Open stock alerts"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-dot" id="alertBellCount">4</span></button>
+        <div class="workspace-avatar" title="IndiaStoreTech workspace">IS</div>
+      </div>
+    </header>
+
+    <main class="page-content" id="mainContent">
+      <section class="page-header" aria-labelledby="pageTitle">
+        <div>
+          <div class="eyebrow">STOCK SMART. SELL BETTER.</div>
+          <h1 id="pageTitle">Inventory overview</h1>
+          <p class="page-subtitle">Track your products, stay stocked, and keep business moving.</p>
+        </div>
+        <div class="header-buttons">
+          <button class="button" id="exportButton"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export CSV</button>
+          <button class="button button-primary" id="addProductButton"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add product</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Inventory statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Total SKUs</span><span class="stat-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span></div>
+          <div class="stat-value" id="statSkus">12</div>
+          <div class="stat-detail">Across <strong id="statCategories">6 categories</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Units in stock</span><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span></div>
+          <div class="stat-value" id="statUnits">232</div>
+          <div class="stat-detail">Ready for your next order</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Stock value</span><span class="stat-icon green"><svg class="icon" aria-hidden="true"><use href="#i-dollar"/></svg></span></div>
+          <div class="stat-value money" id="statValue">$3,645,617</div>
+          <div class="stat-detail">At current selling prices · USD</div>
+        </article>
+        <button class="stat-card" id="lowStockCard" aria-label="Review products that need restocking">
+          <div class="stat-top"><span class="stat-label">Low-stock items</span><span class="stat-icon amber"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span></div>
+          <div class="stat-value attention" id="statLow">4</div>
+          <div class="stat-detail"><span id="statLowDetail">3 low · 1 out of stock</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></div>
+        </button>
+      </section>
+
+      <section class="stock-banner" id="stockBanner" aria-label="Stock health">
+        <div class="banner-icon" id="stockBannerIcon"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></div>
+        <div class="banner-copy">
+          <p class="banner-title" id="stockBannerTitle">4 products need your attention</p>
+          <p class="banner-description" id="stockBannerDescription">A quick restock today keeps tomorrow’s orders moving.</p>
+        </div>
+        <button class="banner-button" id="reviewStockButton"><span id="reviewStockLabel">Review stock</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </section>
+
+      <section class="inventory-panel" id="inventoryPanel" aria-labelledby="inventoryTitle">
+        <div class="panel-heading">
+          <div class="panel-title-group">
+            <h2 id="inventoryTitle">Product inventory</h2>
+            <span class="count-pill" id="productCount">12 products</span>
+            <button class="text-button clear-filter" id="clearFilters" hidden>Clear filters</button>
+          </div>
+          <label class="sr-only" for="statusFilter">Filter by stock status</label>
+          <select class="status-select" id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="in">In stock</option>
+            <option value="attention">Needs attention</option>
+            <option value="low">Low stock only</option>
+            <option value="out">Out of stock</option>
+          </select>
+        </div>
+        <div class="toolbar">
+          <div class="search-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label class="sr-only" for="searchInput">Search products by name or SKU</label>
+            <input type="search" id="searchInput" placeholder="Search products by name or SKU..." autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <div class="select-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>
+            <label class="sr-only" for="categoryFilter">Filter by category</label>
+            <select id="categoryFilter"><option value="">All categories</option></select>
+          </div>
+          <div class="select-field sort-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg>
+            <label class="sr-only" for="sortSelect">Sort inventory</label>
+            <select id="sortSelect">
+              <option value="default">Default order</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="stock-asc">Stock: low to high</option>
+              <option value="stock-desc">Stock: high to low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="swipe-hint">Swipe to see all columns <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Products table. Scroll horizontally on small screens.">
+          <table>
+            <caption class="sr-only">Products, prices in Indian dollars, current stock, reorder levels, and stock actions</caption>
+            <thead>
+              <tr>
+                <th scope="col">PRODUCT / SKU</th>
+                <th scope="col">CATEGORY</th>
+                <th scope="col" id="priceHeading" aria-sort="none"><button class="sort-heading" id="priceSort">UNIT PRICE<svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                <th scope="col" id="stockHeading" aria-sort="none"><button class="sort-heading" id="stockSort">STOCK<svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                <th scope="col">REORDER AT</th>
+                <th scope="col">STATUS</th>
+                <th scope="col">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span class="results-info" id="resultsInfo" aria-live="polite"></span>
+          <div class="footer-controls">
+            <label class="page-size-label" for="pageSize">Rows per page
+              <select id="pageSize"><option value="6">6</option><option value="12">12</option><option value="24">24</option></select>
+            </label>
+            <nav class="pagination" id="pagination" aria-label="Product pages"></nav>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <div class="footer-made"><span class="india-flag" aria-hidden="true"><i></i><i></i><i></i></span>Made for Indian businesses.<span class="footer-price-note">&nbsp; All prices in USD.</span></div>
+        <div class="footer-save"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span id="savedTime">Your inventory. On your device.</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="productDialog" aria-labelledby="productDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <div class="eyebrow" id="productDialogEyebrow">GROW YOUR CATALOG</div>
+        <h2 id="productDialogTitle">Add a product</h2>
+        <p>A few details now. A clearer inventory ahead.</p>
+      </div>
+      <button class="icon-button" type="button" data-close aria-label="Close product form"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <form id="productForm">
+      <div class="dialog-body">
+        <div class="form-error" id="formError" role="alert" hidden></div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="productName">Product name <span>*</span></label>
+            <input id="productName" name="name" placeholder="e.g. Apple iPhone 15" maxlength="80" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="productSku">SKU <span>*</span></label>
+            <input id="productSku" name="sku" placeholder="IST-013" maxlength="24" required autocomplete="off" spellcheck="false">
+            <p>A unique code for this product.</p>
+          </div>
+          <div class="form-group">
+            <label for="productCategory">Category <span>*</span></label>
+            <input id="productCategory" name="category" list="categoryOptions" placeholder="Select or type a category" maxlength="40" required autocomplete="off">
+            <datalist id="categoryOptions"></datalist>
+          </div>
+          <div class="form-group full-width">
+            <label for="productPrice">Unit price <span>*</span></label>
+            <div class="money-input"><span aria-hidden="true">$</span><input id="productPrice" name="price" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="0.00" required aria-label="Unit price in Indian dollars"></div>
+          </div>
+          <div class="form-group">
+            <label for="productStock">Stock on hand <span>*</span></label>
+            <input id="productStock" name="stock" type="number" inputmode="numeric" min="0" max="1000000" step="1" required>
+            <p>Units currently available to sell.</p>
+          </div>
+          <div class="form-group">
+            <label for="productReorder">Reorder level <span>*</span></label>
+            <input id="productReorder" name="reorder" type="number" inputmode="numeric" min="0" max="999999" step="1" required>
+            <p>Get an alert at or below this level.</p>
+          </div>
+        </div>
+        <div class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Your changes are automatically saved in this browser. Export a CSV whenever you need a backup.</div>
+      </div>
+      <div class="dialog-footer">
+        <button class="button" type="button" data-close>Cancel</button>
+        <button class="button button-primary" type="submit" id="saveProductButton">Add product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmDescription">
+    <div class="confirm-body">
+      <div class="confirm-symbol" id="confirmIcon"></div>
+      <h2 id="confirmTitle">Delete product?</h2>
+      <p id="confirmDescription"></p>
+    </div>
+    <div class="dialog-footer">
+      <button class="button" type="button" data-close autofocus>Cancel</button>
+      <button class="button button-danger" id="confirmButton">Delete product</button>
+    </div>
+  </dialog>
+
+  <dialog id="alertsDialog" aria-labelledby="alertsTitle">
+    <div class="dialog-header">
+      <div><div class="eyebrow">A LITTLE STOCK CHECK</div><h2 id="alertsTitle">Your restock list</h2><p id="alertsSummary"></p></div>
+      <button class="icon-button" data-close aria-label="Close stock alerts"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="alert-list" id="alertsList"></div>
+      <p class="alert-note" id="alertsNote">Quick restock adds enough units to bring a product one unit above its reorder level. Only restock items you’ve actually received.</p>
+    </div>
+    <div class="dialog-footer"><button class="button" data-close>Close</button><button class="button button-primary" id="viewAlertsButton">View in inventory<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </dialog>
+
+  <dialog id="categoriesDialog" aria-labelledby="categoriesTitle">
+    <div class="dialog-header">
+      <div><div class="eyebrow">EVERYTHING IN ITS PLACE</div><h2 id="categoriesTitle">Browse categories</h2><p>Choose a category to see its products in your inventory.</p></div>
+      <button class="icon-button" data-close aria-label="Close categories"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-body"><div class="category-list" id="categoryList"></div></div>
+    <div class="dialog-footer"><button class="button" data-close>Done</button></div>
+  </dialog>
+
+  <dialog id="guideDialog" aria-labelledby="guideTitle">
+    <div class="dialog-header">
+      <div><div class="eyebrow">WELCOME TO APP 04 OF 05</div><h2 id="guideTitle">Good stock. Great business.</h2><p>Your simple, free inventory companion. No login needed.</p></div>
+      <button class="icon-button" data-close aria-label="Close quick guide"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="guide-steps">
+        <div class="guide-step"><span class="guide-step-number">01</span><div><h3>Make the catalog yours</h3><p>Start with 12 demo products. Add your own, edit with the pencil, or remove an item with the bin. Each SKU must be unique.</p></div></div>
+        <div class="guide-step"><span class="guide-step-number">02</span><div><h3>Keep your stock moving</h3><p>Use + and − to adjust units, or edit a product for larger changes. An item needs attention when its stock is at or below its reorder level. Zero units means out of stock.</p></div></div>
+        <div class="guide-step"><span class="guide-step-number">03</span><div><h3>Find it. Sort it. Take it with you.</h3><p>Search by product or SKU, filter categories and statuses, and sort by price or stock. Export CSV downloads your entire inventory, not just the filtered view.</p></div></div>
+      </div>
+      <div class="guide-privacy"><strong>Your data stays yours.</strong>Inventory is saved to this browser’s local storage, not to a server. Clearing browser data or using a different device won’t preserve your changes. Export regularly for a backup. Stock value is units × selling price, not accounting cost. Reset demo data replaces all products with the original sample inventory.</div>
+    </div>
+    <div class="dialog-footer"><button class="button button-primary" data-close>Got it. Let’s get stocked.<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-symbol" id="toastIcon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+    <span class="toast-message" id="toastMessage"></span>
+    <button class="icon-button" id="closeToast" aria-label="Dismiss notification"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'indiastoretech.inventory.v1';
+      const MAX_STOCK = 1000000;
+      const BASE_CATEGORIES = ['Accessories', 'Audio', 'Gaming', 'Laptops', 'Networking', 'Smartphones', 'Storage', 'Tablets', 'Wearables'];
+      const DEMO_PRODUCTS = [
+        { id: 'demo-01', sku: 'IST-001', name: 'Apple iPhone 15', category: 'Smartphones', price: 69900, stock: 18, reorder: 5 },
+        { id: 'demo-02', sku: 'IST-002', name: 'boAt Airdopes 141', category: 'Audio', price: 1299, stock: 42, reorder: 10 },
+        { id: 'demo-03', sku: 'IST-003', name: 'Samsung Galaxy S24', category: 'Smartphones', price: 74999, stock: 8, reorder: 10 },
+        { id: 'demo-04', sku: 'IST-004', name: 'HP Pavilion 15', category: 'Laptops', price: 62990, stock: 3, reorder: 5 },
+        { id: 'demo-05', sku: 'IST-005', name: 'Noise ColorFit Pro 5', category: 'Wearables', price: 3499, stock: 0, reorder: 8 },
+        { id: 'demo-06', sku: 'IST-006', name: 'OnePlus Nord CE 4', category: 'Smartphones', price: 24999, stock: 24, reorder: 8 },
+        { id: 'demo-07', sku: 'IST-007', name: 'Apple MacBook Air M2', category: 'Laptops', price: 89900, stock: 6, reorder: 5 },
+        { id: 'demo-08', sku: 'IST-008', name: 'boAt Rockerz 450', category: 'Audio', price: 1499, stock: 35, reorder: 10 },
+        { id: 'demo-09', sku: 'IST-009', name: 'Logitech MX Master 3S', category: 'Accessories', price: 8995, stock: 12, reorder: 5 },
+        { id: 'demo-10', sku: 'IST-010', name: 'Samsung 25W Charger', category: 'Accessories', price: 1299, stock: 7, reorder: 10 },
+        { id: 'demo-11', sku: 'IST-011', name: 'realme Watch 3', category: 'Wearables', price: 3499, stock: 21, reorder: 8 },
+        { id: 'demo-12', sku: 'IST-012', name: 'SanDisk Ultra 128GB', category: 'Storage', price: 1099, stock: 56, reorder: 15 }
+      ];
+      const STATUS_LABELS = { in: 'In stock', low: 'Low stock', out: 'Out of stock' };
+      const defaultUI = () => ({ search: '', category: '', status: 'all', sort: 'default', page: 1, pageSize: 6 });
+      let products = [];
+      let ui = defaultUI();
+      let editingId = null;
+      let confirmAction = null;
+      let storageAvailable = true;
+      let lastSaved = null;
+      let toastTimer;
+      let sidebarOpen = false;
+      let loadNotice = '';
+
+      const $ = id => document.getElementById(id);
+      const numberFormat = new Intl.NumberFormat('en-US');
+      const currencyFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      const number = n => numberFormat.format(n);
+      const money = n => currencyFormat.format(n);
+      const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+      const icon = (name, extraClass = '') => `<svg class="icon ${extraClass}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+      const status = p => p.stock === 0 ? 'out' : p.stock <= p.reorder ? 'low' : 'in';
+      const attentionProducts = () => products.filter(p => p.stock <= p.reorder);
+      const categories = () => [...new Set(products.map(p => p.category))].sort((a, b) => a.localeCompare(b, 'en-US'));
+      const demo = () => DEMO_PRODUCTS.map(p => ({ ...p }));
+      const plural = (n, singular, pluralWord = singular + 's') => `${number(n)} ${n === 1 ? singular : pluralWord}`;
+
+      function productIcon(p) {
+        const name = p.name.toLowerCase();
+        const category = p.category.toLowerCase();
+        if (name.includes('airdopes') || name.includes('earbud')) return 'earbuds';
+        if (name.includes('charger')) return 'charger';
+        if (name.includes('mx master') || name.includes('mouse')) return 'mouse';
+        return ({ smartphones: 'phone', tablets: 'phone', laptops: 'laptop', audio: 'headphones', wearables: 'watch', accessories: 'mouse', storage: 'storage' })[category] || 'box';
+      }
+
+      function art(p) {
+        const type = productIcon(p);
+        return `<div class="product-art art-${type}">${icon(type)}</div>`;
+      }
+
+      function decodeState(raw) {
+        const parsed = JSON.parse(raw);
+        if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.products) || parsed.products.length > 20000) throw new Error('Invalid inventory');
+        const ids = new Set();
+        const skus = new Set();
+        for (const p of parsed.products) {
+          if (!p || typeof p.id !== 'string' || !p.id || p.id.length > 100 ||
+            typeof p.name !== 'string' || !p.name.trim() || p.name.length > 80 ||
+            typeof p.sku !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,23}$/i.test(p.sku) ||
+            typeof p.category !== 'string' || !p.category.trim() || p.category.length > 40 ||
+            typeof p.price !== 'number' || !Number.isFinite(p.price) || p.price < 0 || p.price > 10000000 ||
+            !Number.isInteger(p.stock) || p.stock < 0 || p.stock > MAX_STOCK ||
+            !Number.isInteger(p.reorder) || p.reorder < 0 || p.reorder >= MAX_STOCK ||
+            ids.has(p.id) || skus.has(p.sku.toUpperCase())) throw new Error('Invalid product');
+          ids.add(p.id);
+          skus.add(p.sku.toUpperCase());
+        }
+        return {
+          products: parsed.products.map(p => ({ id: p.id, name: p.name, sku: p.sku, category: p.category, price: p.price, stock: p.stock, reorder: p.reorder })),
+          updatedAt: Number.isFinite(Date.parse(parsed.updatedAt)) ? parsed.updatedAt : null
+        };
+      }
+
+      function loadProducts() {
+        let raw;
+        try {
+          raw = localStorage.getItem(STORAGE_KEY);
+        } catch (error) {
+          storageAvailable = false;
+          loadNotice = 'Browser storage is unavailable. Your inventory works for this session; export a CSV to keep a copy.';
+        }
+        if (raw) {
+          try {
+            const saved = decodeState(raw);
+            products = saved.products;
+            lastSaved = saved.updatedAt;
+            return;
+          } catch (error) {
+            loadNotice = 'The saved inventory could not be read. The original demo has been loaded.';
+          }
+        }
+        products = demo();
+        persist();
+      }
+
+      function persist() {
+        const updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, products, updatedAt }));
+          storageAvailable = true;
+          lastSaved = updatedAt;
+        } catch (error) {
+          storageAvailable = false;
+          lastSaved = null;
+        }
+      }
+
+      function renderStorage() {
+        $('storageDot').classList.toggle('warning', !storageAvailable);
+        $('storageTitle').textContent = storageAvailable ? 'Changes saved locally' : 'Session-only storage';
+        $('storageDescription').innerHTML = storageAvailable
+          ? 'Your data stays in this browser.<br>No account. No subscriptions.'
+          : 'Browser storage is unavailable.<br>Export a CSV to keep your data.';
+        $('savedTime').textContent = storageAvailable
+          ? (lastSaved ? 'Saved on this device · ' + new Date(lastSaved).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : 'Your inventory. On your device.')
+          : 'Session only · export to keep a copy';
+      }
+
+      function renderStats() {
+        const low = products.filter(p => status(p) === 'low').length;
+        const out = products.filter(p => p.stock === 0).length;
+        const attention = low + out;
+        const units = products.reduce((sum, p) => sum + p.stock, 0);
+        const value = products.reduce((sum, p) => sum + p.price * p.stock, 0);
+        $('statSkus').textContent = number(products.length);
+        $('statCategories').textContent = plural(categories().length, 'category', 'categories');
+        $('statUnits').textContent = number(units);
+        $('statValue').textContent = money(value);
+        $('statValue').title = money(value);
+        $('statLow').textContent = number(attention);
+        $('statLowDetail').textContent = attention ? `${number(low)} low · ${number(out)} out of stock` : 'Everything is looking healthy';
+        $('navProductCount').textContent = number(products.length);
+        $('navAlertCount').textContent = number(attention);
+        $('alertBellCount').textContent = attention > 99 ? '99+' : attention;
+        $('alertBellCount').hidden = attention === 0;
+        $('alertsButton').setAttribute('aria-label', `Open stock alerts, ${attention} products need attention`);
+        $('productCount').textContent = plural(products.length, 'product');
+        $('stockBanner').classList.toggle('healthy', attention === 0);
+        $('stockBannerIcon').innerHTML = icon(attention ? 'alert' : 'check');
+        $('stockBannerTitle').textContent = attention
+          ? `${plural(attention, 'product')} ${attention === 1 ? 'needs' : 'need'} your attention`
+          : products.length ? 'Looking good. Your shelves are ready.' : 'A clean slate for your next big idea.';
+        $('stockBannerDescription').textContent = attention
+          ? 'A quick restock today keeps tomorrow’s orders moving.'
+          : products.length ? 'All products are above their reorder levels. Keep up the good work.' : 'Add your first product to start keeping track of your stock.';
+        $('reviewStockLabel').textContent = attention ? 'Review stock' : products.length ? 'View inventory' : 'Add a product';
+      }
+
+      function refreshCategoryOptions() {
+        const cats = categories();
+        if (ui.category && !cats.includes(ui.category)) ui.category = '';
+        $('categoryFilter').innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+        $('categoryOptions').innerHTML = [...new Set([...BASE_CATEGORIES, ...cats])].sort().map(c => `<option value="${escapeHTML(c)}"></option>`).join('');
+      }
+
+      function syncControls() {
+        if ($('searchInput').value !== ui.search) $('searchInput').value = ui.search;
+        $('categoryFilter').value = ui.category;
+        $('statusFilter').value = ui.status;
+        $('sortSelect').value = ui.sort;
+        $('pageSize').value = String(ui.pageSize);
+        $('clearFilters').hidden = !(ui.search || ui.category || ui.status !== 'all' || ui.sort !== 'default');
+      }
+
+      function filteredProducts() {
+        const query = ui.search.trim().toLowerCase();
+        let result = products.filter(p =>
+          (!query || `${p.name} ${p.sku} ${p.category}`.toLowerCase().includes(query)) &&
+          (!ui.category || p.category === ui.category) &&
+          (ui.status === 'all' || (ui.status === 'attention' ? p.stock <= p.reorder : status(p) === ui.status))
+        );
+        const byName = (a, b) => a.name.localeCompare(b.name, 'en-US', { sensitivity: 'base', numeric: true });
+        if (ui.sort === 'price-asc') result.sort((a, b) => a.price - b.price || byName(a, b));
+        if (ui.sort === 'price-desc') result.sort((a, b) => b.price - a.price || byName(a, b));
+        if (ui.sort === 'stock-asc') result.sort((a, b) => a.stock - b.stock || byName(a, b));
+        if (ui.sort === 'stock-desc') result.sort((a, b) => b.stock - a.stock || byName(a, b));
+        if (ui.sort === 'name-asc') result.sort(byName);
+        return result;
+      }
+
+      function renderTable() {
+        syncControls();
+        const filtered = filteredProducts();
+        const pageCount = Math.max(1, Math.ceil(filtered.length / ui.pageSize));
+        ui.page = Math.min(Math.max(1, ui.page), pageCount);
+        const start = (ui.page - 1) * ui.pageSize;
+        const rows = filtered.slice(start, start + ui.pageSize);
+        $('priceHeading').setAttribute('aria-sort', ui.sort === 'price-asc' ? 'ascending' : ui.sort === 'price-desc' ? 'descending' : 'none');
+        $('stockHeading').setAttribute('aria-sort', ui.sort === 'stock-asc' ? 'ascending' : ui.sort === 'stock-desc' ? 'descending' : 'none');
+
+        if (!rows.length) {
+          $('productRows').innerHTML = `<tr><td colspan="7" class="empty-state">
+            ${icon(products.length ? 'search' : 'box')}
+            <h3>${products.length ? 'No products found' : 'Your next great product starts here'}</h3>
+            <p>${products.length ? 'Try another search or clear your filters.' : 'Add a product to bring your inventory to life.'}</p>
+            <button class="button ${products.length ? '' : 'button-primary'}" data-action="${products.length ? 'clear' : 'add'}">${products.length ? 'Clear filters' : 'Add your first product'}</button>
+          </td></tr>`;
+        } else {
+          $('productRows').innerHTML = rows.map(p => {
+            const s = status(p);
+            const id = escapeHTML(p.id);
+            const name = escapeHTML(p.name);
+            return `<tr>
+              <td><div class="product-cell">${art(p)}<div><div class="product-name" title="${name}">${name}</div><div class="product-sku">${escapeHTML(p.sku)}</div></div></div></td>
+              <td><span class="category-text">${escapeHTML(p.category)}</span></td>
+              <td class="price-cell">${money(p.price)}</td>
+              <td class="stock-cell"><div class="stock-stepper">
+                <button class="step-button" data-action="minus" data-id="${id}" ${p.stock === 0 ? 'disabled' : ''} aria-label="Remove one unit from ${name}" title="Remove 1 unit">${icon('minus')}</button>
+                <span class="stock-number ${s}">${number(p.stock)}</span>
+                <button class="step-button" data-action="plus" data-id="${id}" ${p.stock >= MAX_STOCK ? 'disabled' : ''} aria-label="Add one unit to ${name}" title="Add 1 unit">${icon('plus')}</button>
+              </div></td>
+              <td class="reorder-cell">${number(p.reorder)}<span>units</span></td>
+              <td><span class="status-badge ${s}">${STATUS_LABELS[s]}</span></td>
+              <td><div class="row-actions">
+                <button class="icon-button" data-action="edit" data-id="${id}" aria-label="Edit ${name}" title="Edit product">${icon('edit')}</button>
+                <button class="icon-button delete" data-action="delete" data-id="${id}" aria-label="Delete ${name}" title="Delete product">${icon('trash')}</button>
+              </div></td>
+            </tr>`;
+          }).join('');
+        }
+
+        $('resultsInfo').innerHTML = filtered.length
+          ? `Showing <strong>${number(start + 1)}–${number(Math.min(start + ui.pageSize, filtered.length))}</strong> of <strong>${number(filtered.length)}</strong> products`
+          : 'Showing <strong>0</strong> products';
+
+        const visiblePages = [...new Set([1, ui.page - 1, ui.page, ui.page + 1, pageCount])].filter(n => n >= 1 && n <= pageCount).sort((a, b) => a - b);
+        let paginationHTML = `<button class="page-button" data-page="${ui.page - 1}" ${ui.page === 1 ? 'disabled' : ''} aria-label="Previous page">${icon('left')}</button>`;
+        visiblePages.forEach((page, index) => {
+          if (index > 0 && page - visiblePages[index - 1] > 1) paginationHTML += '<span class="page-ellipsis">…</span>';
+          paginationHTML += `<button class="page-button ${page === ui.page ? 'current' : ''}" data-page="${page}" ${page === ui.page ? 'aria-current="page"' : ''} aria-label="Page ${page}">${page}</button>`;
+        });
+        paginationHTML += `<button class="page-button" data-page="${ui.page + 1}" ${ui.page === pageCount ? 'disabled' : ''} aria-label="Next page">${icon('right')}</button>`;
+        $('pagination').innerHTML = paginationHTML;
+      }
+
+      function renderAlerts() {
+        const list = attentionProducts().sort((a, b) => a.stock - b.stock || a.name.localeCompare(b.name));
+        $('alertsSummary').textContent = list.length
+          ? `${plural(list.length, 'product')} at or below the reorder level. A little attention goes a long way.`
+          : 'No stock alerts right now. That’s one less thing to worry about.';
+        $('alertsNote').hidden = !list.length;
+        if (!list.length) {
+          $('alertsList').innerHTML = `<div class="alert-empty">${icon('check')}<h3>You’re all stocked up.</h3><p>Every product is above its reorder level.</p></div>`;
+          return;
+        }
+        $('alertsList').innerHTML = list.map(p => {
+          const quantity = p.reorder + 1 - p.stock;
+          return `<div class="alert-item">
+            ${art(p)}
+            <div class="alert-item-info"><div class="alert-item-name">${escapeHTML(p.name)}</div><div class="alert-item-detail">${number(p.stock)} available · reorder at ${number(p.reorder)}</div></div>
+            <button class="button button-small" data-restock="${escapeHTML(p.id)}" aria-label="Restock ${escapeHTML(p.name)} with ${quantity} units" title="Add ${number(quantity)} received units">${icon('plus')}${number(quantity)} units</button>
+          </div>`;
+        }).join('');
+      }
+
+      function renderCategories() {
+        const list = categories();
+        $('categoryList').innerHTML = list.length ? list.map(category => {
+          const group = products.filter(p => p.category === category);
+          const units = group.reduce((sum, p) => sum + p.stock, 0);
+          return `<button class="category-card" data-category="${escapeHTML(category)}">${art({ name: '', category })}<strong>${escapeHTML(category)}</strong><small>${plural(group.length, 'product')} · ${plural(units, 'unit')}</small></button>`;
+        }).join('') : '<p class="alert-note">Add your first product to start building your categories.</p>';
+      }
+
+      function renderAll() {
+        refreshCategoryOptions();
+        renderStats();
+        renderTable();
+        renderAlerts();
+        renderCategories();
+        renderStorage();
+      }
+
+      function commit(message) {
+        persist();
+        renderAll();
+        if (message) showToast(message + (storageAvailable ? '' : ' · Session only'), !storageAvailable);
+      }
+
+      function showToast(message, warning = false) {
+        clearTimeout(toastTimer);
+        $('toastMessage').textContent = message;
+        $('toastIcon').innerHTML = icon(warning ? 'alert' : 'check');
+        $('toast').classList.toggle('warning', warning);
+        $('toast').classList.add('visible');
+        toastTimer = setTimeout(hideToast, warning ? 6500 : 3500);
+      }
+
+      function hideToast() {
+        $('toast').classList.remove('visible');
+      }
+
+      function clearFilters() {
+        ui = { ...defaultUI(), pageSize: ui.pageSize };
+        renderTable();
+      }
+
+      function scrollToInventory() {
+        $('inventoryPanel').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      function showAttention() {
+        ui.search = '';
+        ui.category = '';
+        ui.status = attentionProducts().length ? 'attention' : 'all';
+        ui.page = 1;
+        ui.sort = 'stock-asc';
+        renderTable();
+        scrollToInventory();
+      }
+
+      function nextSku() {
+        let highest = 0;
+        products.forEach(p => {
+          const match = /^IST-(\d+)$/i.exec(p.sku);
+          if (match && Number.isSafeInteger(Number(match[1]))) highest = Math.max(highest, Number(match[1]));
+        });
+        let next = highest + 1;
+        if (!Number.isSafeInteger(next) || String(next).length > 19) next = 1;
+        let candidate = `IST-${String(next).padStart(3, '0')}`;
+        while (products.some(p => p.sku.toUpperCase() === candidate)) {
+          next++;
+          candidate = `IST-${String(next).padStart(3, '0')}`;
+        }
+        return candidate;
+      }
+
+      function openProduct(id = null) {
+        const p = id ? products.find(item => item.id === id) : null;
+        if (id && !p) return;
+        editingId = id;
+        $('productForm').reset();
+        $('formError').hidden = true;
+        $('productForm').querySelectorAll('[aria-invalid]').forEach(input => input.removeAttribute('aria-invalid'));
+        $('productDialogTitle').textContent = p ? 'Edit product' : 'Add a product';
+        $('productDialogEyebrow').textContent = p ? 'KEEP THE DETAILS RIGHT' : 'GROW YOUR CATALOG';
+        $('saveProductButton').textContent = p ? 'Save changes' : 'Add product';
+        $('productName').value = p ? p.name : '';
+        $('productSku').value = p ? p.sku : nextSku();
+        $('productCategory').value = p ? p.category : '';
+        $('productPrice').value = p ? p.price : '';
+        $('productStock').value = p ? p.stock : 0;
+        $('productReorder').value = p ? p.reorder : 5;
+        $('productDialog').showModal();
+        requestAnimationFrame(() => $('productName').focus());
+      }
+
+      function formError(message, field) {
+        $('formError').textContent = message;
+        $('formError').hidden = false;
+        if (field) {
+          $(field).setAttribute('aria-invalid', 'true');
+          $(field).focus();
+        }
+      }
+
+      function saveProduct(event) {
+        event.preventDefault();
+        if (!$('productForm').reportValidity()) return;
+        const name = $('productName').value.trim();
+        const sku = $('productSku').value.trim().toUpperCase();
+        let category = $('productCategory').value.trim();
+        const price = Number($('productPrice').value);
+        const stock = Number($('productStock').value);
+        const reorder = Number($('productReorder').value);
+
+        if (!name) return formError('Please enter a product name.', 'productName');
+        if (!/^[A-Z0-9][A-Z0-9._-]{0,23}$/.test(sku)) return formError('Use up to 24 letters, numbers, hyphens, dots, or underscores for the SKU. Start with a letter or number.', 'productSku');
+        if (products.some(p => p.sku.toUpperCase() === sku && p.id !== editingId)) return formError('That SKU already belongs to another product. Please use a unique SKU.', 'productSku');
+        if (!category) return formError('Please select or enter a category.', 'productCategory');
+        if (!Number.isFinite(price) || price < 0 || price > 10000000) return formError('Enter a price between $0 and $10,000,000.', 'productPrice');
+        if (!Number.isInteger(stock) || stock < 0 || stock > MAX_STOCK) return formError('Stock must be a whole number between 0 and 10,00,000.', 'productStock');
+        if (!Number.isInteger(reorder) || reorder < 0 || reorder >= MAX_STOCK) return formError('Reorder level must be a whole number between 0 and 9,99,999.', 'productReorder');
+        if (editingId && !products.some(p => p.id === editingId)) return formError('This product no longer exists. Close this form and add it again.');
+
+        category = [...categories(), ...BASE_CATEGORIES].find(c => c.toLowerCase() === category.toLowerCase()) || category;
+        const isEditing = Boolean(editingId);
+        const id = editingId || (window.crypto && typeof window.crypto.randomUUID === 'function' ? window.crypto.randomUUID() : 'product-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
+        const product = { id, name, sku, category, price: Math.round((price + Number.EPSILON) * 100) / 100, stock, reorder };
+        if (isEditing) {
+          products = products.map(p => p.id === id ? product : p);
+        } else {
+          products.unshift(product);
+          ui = { ...defaultUI(), pageSize: ui.pageSize };
+        }
+        $('productDialog').close();
+        editingId = null;
+        commit(`${name} ${isEditing ? 'updated' : 'added to your inventory'}.`);
+      }
+
+      function askConfirmation({ title, description, label, type, action }) {
+        $('confirmTitle').textContent = title;
+        $('confirmDescription').textContent = description;
+        $('confirmButton').textContent = label;
+        $('confirmButton').className = `button ${type === 'reset' ? 'button-primary' : 'button-danger'}`;
+        $('confirmIcon').className = `confirm-symbol ${type === 'reset' ? 'reset' : ''}`;
+        $('confirmIcon').innerHTML = icon(type === 'reset' ? 'refresh' : 'trash');
+        confirmAction = action;
+        $('confirmDialog').showModal();
+      }
+
+      function deleteProduct(id) {
+        const p = products.find(item => item.id === id);
+        if (!p) return;
+        askConfirmation({
+          title: 'Delete this product?',
+          description: `“${p.name}” (${p.sku}) and its stock record will be permanently removed from this inventory. Your other products won’t be affected.`,
+          label: 'Delete product',
+          type: 'delete',
+          action: () => {
+            products = products.filter(item => item.id !== id);
+            commit(`${p.name} removed from your inventory.`);
+          }
+        });
+      }
+
+      function resetDemo() {
+        setSidebar(false);
+        askConfirmation({
+          title: 'A fresh start?',
+          description: 'This replaces your entire inventory with the original 12 demo products. Your current changes will be lost. Export a CSV first if you want to keep a copy.',
+          label: 'Reset demo data',
+          type: 'reset',
+          action: () => {
+            products = demo();
+            ui = defaultUI();
+            commit('All 12 demo products restored. Fresh start, sorted.');
+          }
+        });
+      }
+
+      function adjustStock(id, delta, action) {
+        const p = products.find(item => item.id === id);
+        if (!p) return;
+        const next = p.stock + delta;
+        if (next < 0 || next > MAX_STOCK) return;
+        p.stock = next;
+        commit(`${p.name} · ${plural(p.stock, 'unit')} in stock.`);
+        const replacement = [...$('productRows').querySelectorAll('button[data-id]')].find(button => button.dataset.id === id && button.dataset.action === action);
+        if (replacement && !replacement.disabled) replacement.focus({ preventScroll: true });
+      }
+
+      function exportCSV() {
+        const csvCell = value => {
+          let string = String(value);
+          if (typeof value === 'string' && /^[\s]*[=+\-@]/.test(string)) string = "'" + string;
+          return '"' + string.replace(/"/g, '""') + '"';
+        };
+        const rows = [
+          ['SKU', 'Product name', 'Category', 'Unit price (USD)', 'Stock', 'Reorder level', 'Status', 'Stock value (USD)'],
+          ...products.map(p => [p.sku, p.name, p.category, p.price.toFixed(2), p.stock, p.reorder, STATUS_LABELS[status(p)], (p.price * p.stock).toFixed(2)])
+        ];
+        const csv = '\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+        try {
+          const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'IndiaStoreTech-inventory-' + new Date().toISOString().slice(0, 10) + '.csv';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          showToast(`CSV ready · ${plural(products.length, 'product')} exported.`);
+        } catch (error) {
+          showToast('The CSV could not be downloaded. Please allow downloads in your browser and try again.', true);
+        }
+      }
+
+      function openAlerts() {
+        setSidebar(false);
+        renderAlerts();
+        $('alertsDialog').showModal();
+      }
+
+      function setSidebar(open) {
+        const mobile = window.matchMedia('(max-width: 960px)').matches;
+        const wasOpen = sidebarOpen;
+        sidebarOpen = mobile && open;
+        $('sidebar').classList.toggle('open', sidebarOpen);
+        $('sidebarOverlay').classList.toggle('open', sidebarOpen);
+        $('openMenu').setAttribute('aria-expanded', String(sidebarOpen));
+        $('sidebar').inert = mobile && !sidebarOpen;
+        document.body.classList.toggle('menu-open', sidebarOpen);
+        if (sidebarOpen) $('closeMenu').focus();
+        else if (wasOpen && mobile) $('openMenu').focus();
+      }
+
+      $('openMenu').addEventListener('click', () => setSidebar(true));
+      $('closeMenu').addEventListener('click', () => setSidebar(false));
+      $('sidebarOverlay').addEventListener('click', () => setSidebar(false));
+      window.matchMedia('(max-width: 960px)').addEventListener('change', () => setSidebar(false));
+
+      $('addProductButton').addEventListener('click', () => openProduct());
+      $('productForm').addEventListener('submit', saveProduct);
+      $('productForm').addEventListener('input', event => {
+        $('formError').hidden = true;
+        event.target.removeAttribute('aria-invalid');
+      });
+      $('productDialog').addEventListener('close', () => { editingId = null; });
+      $('exportButton').addEventListener('click', exportCSV);
+      $('navExport').addEventListener('click', () => { setSidebar(false); exportCSV(); });
+      $('navReset').addEventListener('click', resetDemo);
+      $('navInventory').addEventListener('click', () => { setSidebar(false); clearFilters(); scrollToInventory(); });
+      $('navAlerts').addEventListener('click', openAlerts);
+      $('alertsButton').addEventListener('click', openAlerts);
+      $('lowStockCard').addEventListener('click', showAttention);
+      $('reviewStockButton').addEventListener('click', () => {
+        if (!products.length) openProduct();
+        else if (attentionProducts().length) showAttention();
+        else { clearFilters(); scrollToInventory(); }
+      });
+      $('quickGuide').addEventListener('click', () => $('guideDialog').showModal());
+      $('navCategories').addEventListener('click', () => {
+        setSidebar(false);
+        renderCategories();
+        $('categoriesDialog').showModal();
+      });
+      $('clearFilters').addEventListener('click', clearFilters);
+      $('searchInput').addEventListener('input', event => { ui.search = event.target.value; ui.page = 1; renderTable(); });
+      $('categoryFilter').addEventListener('change', event => { ui.category = event.target.value; ui.page = 1; renderTable(); });
+      $('statusFilter').addEventListener('change', event => { ui.status = event.target.value; ui.page = 1; renderTable(); });
+      $('sortSelect').addEventListener('change', event => { ui.sort = event.target.value; ui.page = 1; renderTable(); });
+      $('pageSize').addEventListener('change', event => { ui.pageSize = Number(event.target.value); ui.page = 1; renderTable(); });
+      $('priceSort').addEventListener('click', () => { ui.sort = ui.sort === 'price-asc' ? 'price-desc' : 'price-asc'; ui.page = 1; renderTable(); });
+      $('stockSort').addEventListener('click', () => { ui.sort = ui.sort === 'stock-asc' ? 'stock-desc' : 'stock-asc'; ui.page = 1; renderTable(); });
+
+      $('pagination').addEventListener('click', event => {
+        const button = event.target.closest('button[data-page]');
+        if (!button || button.disabled) return;
+        ui.page = Number(button.dataset.page);
+        renderTable();
+        const current = $('pagination').querySelector('[aria-current="page"]');
+        if (current) current.focus({ preventScroll: true });
+      });
+
+      $('productRows').addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button || button.disabled) return;
+        const { action, id } = button.dataset;
+        if (action === 'plus') adjustStock(id, 1, action);
+        if (action === 'minus') adjustStock(id, -1, action);
+        if (action === 'edit') openProduct(id);
+        if (action === 'delete') deleteProduct(id);
+        if (action === 'clear') clearFilters();
+        if (action === 'add') openProduct();
+      });
+
+      $('confirmButton').addEventListener('click', () => {
+        const action = confirmAction;
+        confirmAction = null;
+        $('confirmDialog').close();
+        if (action) action();
+      });
+      $('confirmDialog').addEventListener('close', () => { confirmAction = null; });
+
+      $('alertsList').addEventListener('click', event => {
+        const button = event.target.closest('button[data-restock]');
+        if (!button) return;
+        const p = products.find(item => item.id === button.dataset.restock);
+        if (!p || p.stock > p.reorder) return;
+        const added = p.reorder + 1 - p.stock;
+        p.stock += added;
+        commit(`${p.name} restocked with ${plural(added, 'unit')}.`);
+        const next = $('alertsList').querySelector('button') || $('viewAlertsButton');
+        next.focus({ preventScroll: true });
+      });
+      $('viewAlertsButton').addEventListener('click', () => { $('alertsDialog').close(); showAttention(); });
+
+      $('categoryList').addEventListener('click', event => {
+        const button = event.target.closest('button[data-category]');
+        if (!button) return;
+        ui = { ...defaultUI(), pageSize: ui.pageSize, category: button.dataset.category };
+        renderTable();
+        $('categoriesDialog').close();
+        scrollToInventory();
+      });
+
+      document.addEventListener('click', event => {
+        const closeButton = event.target.closest('[data-close]');
+        if (closeButton) {
+          const dialog = closeButton.closest('dialog');
+          if (dialog) dialog.close();
+        }
+      });
+      document.querySelectorAll('dialog').forEach(dialog => {
+        dialog.addEventListener('click', event => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+        });
+      });
+
+      $('closeToast').addEventListener('click', hideToast);
+      document.addEventListener('keydown', event => {
+        if (sidebarOpen) {
+          if (event.key === 'Escape') { event.preventDefault(); setSidebar(false); }
+          if (event.key === 'Tab') {
+            const focusable = [...$('sidebar').querySelectorAll('button:not(:disabled), a[href]')].filter(el => el.getClientRects().length);
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+          }
+          return;
+        }
+        if (document.querySelector('dialog[open]')) return;
+        const isInput = event.target.closest('input, textarea, select, [contenteditable="true"]');
+        if (event.key === '/' && !isInput && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          event.preventDefault();
+          $('searchInput').focus();
+          scrollToInventory();
+        }
+        if (event.key === 'Escape' && document.activeElement === $('searchInput')) {
+          ui.search = '';
+          ui.page = 1;
+          renderTable();
+        }
+      });
+
+      window.addEventListener('storage', event => {
+        if (event.key !== STORAGE_KEY) return;
+        if (event.newValue === null) {
+          storageAvailable = false;
+          lastSaved = null;
+          renderStorage();
+          showToast('Saved data was cleared in another tab. Export this inventory, or make a change to save it again.', true);
+          return;
+        }
+        try {
+          const saved = decodeState(event.newValue);
+          products = saved.products;
+          lastSaved = saved.updatedAt;
+          storageAvailable = true;
+          renderAll();
+          showToast('Inventory synced with changes from another tab.');
+        } catch (error) {
+          showToast('Changes from another tab could not be read. Your current inventory is unchanged.', true);
+        }
+      });
+
+      loadProducts();
+      renderAll();
+      setSidebar(false);
+      if (loadNotice) setTimeout(() => showToast(loadNotice, true), 400);
+    })();
+  </script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111827;color:#fff;padding:10px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)">Free tool demo by IndiaStoreTech — sample data only. <a href="/quote.html" style="color:#facc15;text-decoration:none">Get yours &rarr;</a> &middot; <a href="/intelligence/index.html" style="color:#93c5fd;text-decoration:none">All demos</a></div></body>
+</html>

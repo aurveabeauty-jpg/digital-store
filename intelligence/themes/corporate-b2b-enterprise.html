@@ -1,0 +1,1146 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndiaStoreTech — Corporate B2B Enterprise IT Procurement</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { 50:'#f0f4f8', 100:'#d9e2ec', 200:'#bcccdc', 300:'#9fb3c8', 400:'#829ab1', 500:'#627d98', 600:'#486581', 700:'#334e68', 800:'#243b53', 900:'#102a43' },
+        brand: { 50:'#eff6ff', 100:'#dbeafe', 200:'#bfdbfe', 300:'#93c5fd', 400:'#60a5fa', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8', 800:'#1e40af', 900:'#1e3a5f' }
+      },
+      fontFamily: { inter: ['Inter', 'sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+* { font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: #f8fafc; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slideOutRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+@keyframes countUp {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.7s ease-out forwards; }
+.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+.animate-slide-in { animation: slideInRight 0.35s ease-out forwards; }
+.animate-slide-out { animation: slideOutRight 0.3s ease-in forwards; }
+.animate-count { animation: countUp 0.3s ease-out forwards; }
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+
+.product-card { transition: all 0.3s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15); }
+
+.category-tile { transition: all 0.3s ease; }
+.category-tile:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(37,99,235,0.2); }
+
+.nav-link { position: relative; }
+.nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px; background:#2563eb; transition:width 0.3s ease; }
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+
+.toast { animation: fadeInUp 0.4s ease-out forwards; }
+
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#f1f5f9; }
+::-webkit-scrollbar-thumb { background:#94a3b8; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:#64748b; }
+
+input:focus, select:focus, textarea:focus { outline:none; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+
+.trust-badge { background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%); }
+
+.hero-gradient {
+  background: linear-gradient(135deg, #102a43 0%, #1e3a5f 30%, #1e40af 70%, #2563eb 100%);
+}
+
+.glass-nav {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(37,99,235,0.4);
+}
+
+.bulk-tier { border-left: 3px solid #2563eb; }
+
+@media (max-width: 768px) {
+  .mobile-menu { transform: translateX(-100%); transition: transform 0.3s ease; }
+  .mobile-menu.open { transform: translateX(0); }
+}
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script></head>
+<body class="font-inter text-navy-900 antialiased">
+
+<!-- Top Bar -->
+<div class="bg-navy-900 text-white text-xs py-2 hidden md:block">
+  <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-1.5">
+        <span class="iconify w-3.5 h-3.5" data-icon="lucide:phone"></span>
+        1800-123-TECH (8324)
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="iconify w-3.5 h-3.5" data-icon="lucide:mail"></span>
+        b2b@indiastoretech.in
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="iconify w-3.5 h-3.5" data-icon="lucide:clock"></span>
+        Mon–Sat, 9 AM – 7 PM IST
+      </span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1.5 text-green-300">
+        <span class="w-1.5 h-1.5 bg-green-400 rounded-full" style="animation:pulse-dot 2s infinite"></span>
+        GST Registered: 27AABCI1234F1Z5
+      </span>
+      <span class="text-navy-300">|</span>
+      <span class="flex items-center gap-1">
+        <span class="iconify w-3.5 h-3.5" data-icon="lucide:truck"></span>
+        Free Delivery on Orders $50,000+
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="glass-nav sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5 shrink-0">
+      <div class="w-9 h-9 bg-gradient-to-br from-brand-600 to-brand-800 rounded-lg flex items-center justify-center">
+        <span class="iconify w-5 h-5 text-white" data-icon="lucide:cpu"></span>
+      </div>
+      <div class="leading-tight">
+        <span class="font-bold text-navy-900 text-base tracking-tight">IndiaStore<span class="text-brand-600">Tech</span></span>
+        <span class="block text-[9px] text-navy-500 font-medium tracking-widest uppercase -mt-0.5">Enterprise B2B</span>
+      </div>
+    </a>
+
+    <!-- Search -->
+    <div class="hidden md:flex flex-1 max-w-xl relative">
+      <span class="iconify absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-navy-400" data-icon="lucide:search"></span>
+      <input id="searchInput" type="text" placeholder="Search laptops, servers, networking, printers…" 
+        class="w-full pl-10 pr-4 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 focus:bg-white transition-all" 
+        oninput="filterProducts()">
+      <div id="searchCount" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-navy-400 hidden"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-3">
+      <button onclick="toggleCartDrawer()" class="relative p-2.5 hover:bg-navy-50 rounded-xl transition-colors" aria-label="Cart">
+        <span class="iconify w-5 h-5 text-navy-700" data-icon="lucide:shopping-cart"></span>
+        <span id="cartBadge" class="hidden absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-count">0</span>
+      </button>
+      <button class="md:hidden p-2.5 hover:bg-navy-50 rounded-xl transition-colors" onclick="toggleMobileMenu()" aria-label="Menu">
+        <span class="iconify w-5 h-5 text-navy-700" data-icon="lucide:menu"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="hidden md:block border-t border-navy-100">
+    <div class="max-w-7xl mx-auto px-6 flex items-center gap-1">
+      <a href="#products" class="nav-link active px-4 py-2.5 text-sm font-medium text-navy-800 hover:text-brand-600 transition-colors" data-cat="all" onclick="setCategory('all',this)">All Products</a>
+      <a href="#products" class="nav-link px-4 py-2.5 text-sm font-medium text-navy-600 hover:text-brand-600 transition-colors" data-cat="laptops" onclick="setCategory('laptops',this)">Laptops</a>
+      <a href="#products" class="nav-link px-4 py-2.5 text-sm font-medium text-navy-600 hover:text-brand-600 transition-colors" data-cat="servers" onclick="setCategory('servers',this)">Servers</a>
+      <a href="#products" class="nav-link px-4 py-2.5 text-sm font-medium text-navy-600 hover:text-brand-600 transition-colors" data-cat="networking" onclick="setCategory('networking',this)">Networking</a>
+      <a href="#products" class="nav-link px-4 py-2.5 text-sm font-medium text-navy-600 hover:text-brand-600 transition-colors" data-cat="printers" onclick="setCategory('printers',this)">Printers</a>
+      <a href="#bulk" class="nav-link px-4 py-2.5 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors flex items-center gap-1">
+        <span class="iconify w-4 h-4" data-icon="lucide:package"></span>
+        Bulk Orders
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] md:hidden">
+  <div class="absolute inset-0 bg-black/40" onclick="toggleMobileMenu()"></div>
+  <div class="relative bg-white w-72 h-full shadow-2xl p-6 flex flex-col">
+    <div class="flex justify-between items-center mb-6">
+      <span class="font-bold text-navy-900">Menu</span>
+      <button onclick="toggleMobileMenu()" class="p-1 hover:bg-navy-50 rounded-lg"><span class="iconify w-5 h-5" data-icon="lucide:x"></span></button>
+    </div>
+    <div class="relative mb-4">
+      <span class="iconify absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-navy-400" data-icon="lucide:search"></span>
+      <input type="text" placeholder="Search products…" class="w-full pl-10 pr-3 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm" oninput="filterProducts(this.value)">
+    </div>
+    <nav class="flex flex-col gap-1">
+      <a href="#products" class="px-4 py-3 text-sm font-medium text-navy-800 hover:bg-brand-50 hover:text-brand-600 rounded-lg transition-colors" onclick="setCategory('all');toggleMobileMenu()">All Products</a>
+      <a href="#products" class="px-4 py-3 text-sm font-medium text-navy-600 hover:bg-brand-50 hover:text-brand-600 rounded-lg transition-colors" onclick="setCategory('laptops');toggleMobileMenu()">Laptops</a>
+      <a href="#products" class="px-4 py-3 text-sm font-medium text-navy-600 hover:bg-brand-50 hover:text-brand-600 rounded-lg transition-colors" onclick="setCategory('servers');toggleMobileMenu()">Servers</a>
+      <a href="#products" class="px-4 py-3 text-sm font-medium text-navy-600 hover:bg-brand-50 hover:text-brand-600 rounded-lg transition-colors" onclick="setCategory('networking');toggleMobileMenu()">Networking</a>
+      <a href="#products" class="px-4 py-3 text-sm font-medium text-navy-600 hover:bg-brand-50 hover:text-brand-600 rounded-lg transition-colors" onclick="setCategory('printers');toggleMobileMenu()">Printers</a>
+      <a href="#bulk" class="px-4 py-3 text-sm font-semibold text-brand-600 hover:bg-brand-50 rounded-lg transition-colors" onclick="toggleMobileMenu()">Bulk Orders</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero-gradient relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-white/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-20 w-96 h-96 bg-brand-400/20 rounded-full blur-3xl"></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24 relative z-10">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="animate-fade-in-up">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
+          <span class="w-2 h-2 bg-green-400 rounded-full" style="animation:pulse-dot 2s infinite"></span>
+          <span class="text-xs font-medium text-brand-200">Trusted by 5,000+ Indian Businesses</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl lg:text-[3.5rem] font-bold text-white leading-tight tracking-tight mb-5">
+          Enterprise IT<br>Procurement,<br>
+          <span class="bg-gradient-to-r from-brand-300 to-blue-200 bg-clip-text text-transparent">Simplified.</span>
+        </h1>
+        <p class="text-base md:text-lg text-navy-300 leading-relaxed mb-8 max-w-lg">
+          GST-compliant invoicing, bulk pricing, pan-India delivery, and AMC warranty — everything your business needs in one place.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#products" class="btn-primary inline-flex items-center gap-2 px-7 py-3.5 text-white font-semibold rounded-xl text-sm">
+            <span class="iconify w-4 h-4" data-icon="lucide:layers"></span>
+            Browse Catalog
+          </a>
+          <a href="#bulk" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 border border-white/25 text-white font-semibold rounded-xl text-sm hover:bg-white/20 transition-all">
+            <span class="iconify w-4 h-4" data-icon="lucide:file-text"></span>
+            Request Bulk Quote
+          </a>
+        </div>
+      </div>
+      <div class="hidden md:grid grid-cols-2 gap-4 animate-fade-in-up stagger-3">
+        <div class="space-y-4">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+            <span class="iconify w-8 h-8 text-brand-300 mb-2" data-icon="lucide:receipt"></span>
+            <div class="text-white font-bold text-lg">GST Invoice</div>
+            <div class="text-navy-300 text-xs mt-1">Input tax credit eligible</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+            <span class="iconify w-8 h-8 text-green-300 mb-2" data-icon="lucide:shield-check"></span>
+            <div class="text-white font-bold text-lg">AMC Warranty</div>
+            <div class="text-navy-300 text-xs mt-1">Extended support plans</div>
+          </div>
+        </div>
+        <div class="space-y-4 pt-6">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+            <span class="iconify w-8 h-8 text-amber-300 mb-2" data-icon="lucide:indian-dollar"></span>
+            <div class="text-white font-bold text-lg">EMI / Credit</div>
+            <div class="text-navy-300 text-xs mt-1">Flexible payment terms</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+            <span class="iconify w-8 h-8 text-purple-300 mb-2" data-icon="lucide:truck"></span>
+            <div class="text-white font-bold text-lg">Pan-India</div>
+            <div class="text-navy-300 text-xs mt-1">19,000+ pin codes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Category Tiles -->
+<section class="py-12 md:py-16 bg-white border-b border-navy-100">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
+      <button onclick="setCategory('laptops')" class="category-tile group bg-gradient-to-br from-blue-50 to-brand-50 border border-brand-100 rounded-2xl p-5 md:p-6 text-center cursor-pointer">
+        <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:bg-brand-200 transition-colors">
+          <span class="iconify w-6 h-6 text-brand-600" data-icon="lucide:laptop"></span>
+        </div>
+        <div class="font-semibold text-navy-800 text-sm">Laptops</div>
+        <div class="text-xs text-navy-500 mt-1">120+ Models</div>
+      </button>
+      <button onclick="setCategory('servers')" class="category-tile group bg-gradient-to-br from-slate-50 to-navy-50 border border-navy-200 rounded-2xl p-5 md:p-6 text-center cursor-pointer">
+        <div class="w-12 h-12 bg-navy-100 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:bg-navy-200 transition-colors">
+          <span class="iconify w-6 h-6 text-navy-700" data-icon="lucide:server"></span>
+        </div>
+        <div class="font-semibold text-navy-800 text-sm">Servers</div>
+        <div class="text-xs text-navy-500 mt-1">65+ Configs</div>
+      </button>
+      <button onclick="setCategory('networking')" class="category-tile group bg-gradient-to-br from-emerald-50 to-green-50 border border-green-100 rounded-2xl p-5 md:p-6 text-center cursor-pointer">
+        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:bg-green-200 transition-colors">
+          <span class="iconify w-6 h-6 text-green-600" data-icon="lucide:wifi"></span>
+        </div>
+        <div class="font-semibold text-navy-800 text-sm">Networking</div>
+        <div class="text-xs text-navy-500 mt-1">200+ SKUs</div>
+      </button>
+      <button onclick="setCategory('printers')" class="category-tile group bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 rounded-2xl p-5 md:p-6 text-center cursor-pointer">
+        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:bg-amber-200 transition-colors">
+          <span class="iconify w-6 h-6 text-amber-600" data-icon="lucide:printer"></span>
+        </div>
+        <div class="font-semibold text-navy-800 text-sm">Printers</div>
+        <div class="text-xs text-navy-500 mt-1">85+ Models</div>
+      </button>
+      <button onclick="document.getElementById('bulk').scrollIntoView({behavior:'smooth'})" class="category-tile group col-span-2 md:col-span-1 bg-gradient-to-br from-brand-600 to-brand-800 border border-brand-700 rounded-2xl p-5 md:p-6 text-center cursor-pointer">
+        <div class="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:bg-white/25 transition-colors">
+          <span class="iconify w-6 h-6 text-white" data-icon="lucide:package"></span>
+        </div>
+        <div class="font-semibold text-white text-sm">Bulk Orders</div>
+        <div class="text-xs text-brand-200 mt-1">Custom Quotes</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section id="products" class="py-14 md:py-20">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-navy-900 tracking-tight">Featured Business Tech</h2>
+        <p class="text-navy-500 mt-1 text-sm">Prices shown ex-GST. GST @ 18% applicable on all products.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="activeFilter" class="hidden items-center gap-2 bg-brand-50 text-brand-700 px-3 py-1.5 rounded-lg text-xs font-medium">
+          <span id="activeFilterText"></span>
+          <button onclick="setCategory('all')" class="hover:text-brand-900"><span class="iconify w-3.5 h-3.5" data-icon="lucide:x"></span></button>
+        </div>
+        <select onchange="sortProducts(this.value)" class="text-sm bg-white border border-navy-200 rounded-xl px-3 py-2 text-navy-700 cursor-pointer hover:border-navy-300 transition-colors">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Rating: Highest</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Products will be injected by JS -->
+    </div>
+
+    <div id="noResults" class="hidden text-center py-16">
+      <span class="iconify w-16 h-16 text-navy-200 mx-auto mb-4" data-icon="lucide:search-x"></span>
+      <p class="text-navy-500 text-lg font-medium">No products found</p>
+      <p class="text-navy-400 text-sm mt-1">Try adjusting your search or filter</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bulk Quote Request -->
+<section id="bulk" class="py-14 md:py-20 bg-navy-900 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-brand-500 rounded-full blur-3xl"></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-brand-500/15 border border-brand-400/25 rounded-full px-4 py-1.5 mb-5">
+          <span class="iconify w-4 h-4 text-brand-400" data-icon="lucide:package"></span>
+          <span class="text-xs font-medium text-brand-300">Bulk & Enterprise Orders</span>
+        </div>
+        <h2 class="text-2xl md:text-4xl font-bold text-white tracking-tight mb-4">Get a Custom<br>Bulk Quote</h2>
+        <p class="text-navy-300 leading-relaxed mb-8">Tell us what you need and our enterprise team will respond within 4 business hours with competitive bulk pricing, GST invoice details, and delivery timeline.</p>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-brand-500/15 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <span class="iconify w-4 h-4 text-brand-400" data-icon="lucide:percent"></span>
+            </div>
+            <div>
+              <div class="text-white font-medium text-sm">Volume Discounts up to 35%</div>
+              <div class="text-navy-400 text-xs mt-0.5">Tiered pricing for 10+, 50+, 100+ units</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-brand-500/15 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <span class="iconify w-4 h-4 text-brand-400" data-icon="lucide:file-check"></span>
+            </div>
+            <div>
+              <div class="text-white font-medium text-sm">GST-Compliant Invoicing</div>
+              <div class="text-navy-400 text-xs mt-0.5">Input tax credit enabled for your business</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-brand-500/15 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <span class="iconify w-4 h-4 text-brand-400" data-icon="lucide:calendar-clock"></span>
+            </div>
+            <div>
+              <div class="text-white font-medium text-sm">30-Day Credit Terms</div>
+              <div class="text-navy-400 text-xs mt-0.5">For verified business accounts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="quoteForm" onsubmit="submitQuote(event)" class="bg-white rounded-2xl p-6 md:p-8 shadow-2xl">
+        <h3 class="font-bold text-navy-900 text-lg mb-5">Request a Quote</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-navy-600 mb-1.5">Full Name *</label>
+            <input type="text" id="qName" required class="w-full px-3.5 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 transition-all" placeholder="Rajesh Kumar">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-navy-600 mb-1.5">Company Name *</label>
+            <input type="text" id="qCompany" required class="w-full px-3.5 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 transition-all" placeholder="TechCorp India Pvt Ltd">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-navy-600 mb-1.5">Email *</label>
+            <input type="email" id="qEmail" required class="w-full px-3.5 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 transition-all" placeholder="rajesh@company.in">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-navy-600 mb-1.5">Phone *</label>
+            <input type="tel" id="qPhone" required pattern="[0-9]{10}" class="w-full px-3.5 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 transition-all" placeholder="9876543210">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-navy-600 mb-1.5">GSTIN</label>
+            <input type="text" id="qGSTIN" class="w-full px-3.5 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 transition-all" placeholder="27AABCI1234F1Z5">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-navy-600 mb-1.5">Category *</label>
+            <select id="qCategory" required class="w-full px-3.5 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 transition-all cursor-pointer">
+              <option value="">Select category</option>
+              <option>Laptops</option>
+              <option>Servers</option>
+              <option>Networking</option>
+              <option>Printers</option>
+              <option>Mixed / Multiple</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-navy-600 mb-1.5">Quantity Range *</label>
+          <select id="qQuantity" required class="w-full px-3.5 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 transition-all cursor-pointer">
+            <option value="">Select range</option>
+            <option>10–25 units</option>
+            <option>25–50 units</option>
+            <option>50–100 units</option>
+            <option>100–500 units</option>
+            <option>500+ units</option>
+          </select>
+        </div>
+        <div class="mb-5">
+          <label class="block text-xs font-semibold text-navy-600 mb-1.5">Requirements / Specifications</label>
+          <textarea id="qMessage" rows="3" class="w-full px-3.5 py-2.5 bg-navy-50 border border-navy-200 rounded-xl text-sm focus:border-brand-500 transition-all resize-none" placeholder="E.g., 50 units Dell Latitude 5540, 16GB RAM, i7, Windows 11 Pro…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3.5 text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2">
+          <span class="iconify w-4 h-4" data-icon="lucide:send"></span>
+          Submit Quote Request
+        </button>
+        <p class="text-[11px] text-navy-400 mt-3 text-center">We'll respond within 4 business hours. No spam, ever.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-14 md:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-navy-900 tracking-tight">Why 5,000+ Businesses Choose Us</h2>
+      <p class="text-navy-500 mt-2 text-sm max-w-xl mx-auto">Built for Indian enterprises, by an Indian enterprise. Every feature designed around how India does business.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="trust-badge border border-brand-100 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <span class="iconify w-7 h-7 text-brand-600" data-icon="lucide:receipt"></span>
+        </div>
+        <h3 class="font-bold text-navy-900 mb-2">GST Billing</h3>
+        <p class="text-xs text-navy-500 leading-relaxed">Proper GST invoices with your GSTIN. Claim input tax credit seamlessly. All compliance documentation included.</p>
+      </div>
+      <div class="trust-badge border border-brand-100 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <span class="iconify w-7 h-7 text-green-600" data-icon="lucide:truck"></span>
+        </div>
+        <h3 class="font-bold text-navy-900 mb-2">Pan-India Delivery</h3>
+        <p class="text-xs text-navy-500 leading-relaxed">19,000+ pin codes covered. Free delivery on orders above $50,000. Express shipping to metro cities.</p>
+      </div>
+      <div class="trust-badge border border-brand-100 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <span class="iconify w-7 h-7 text-amber-600" data-icon="lucide:banknote"></span>
+        </div>
+        <h3 class="font-bold text-navy-900 mb-2">EMI & Credit</h3>
+        <p class="text-xs text-navy-500 leading-relaxed">30-day credit for verified accounts. No-cost EMI on select orders. Corporate payment terms available.</p>
+      </div>
+      <div class="trust-badge border border-brand-100 rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <span class="iconify w-7 h-7 text-purple-600" data-icon="lucide:shield-check"></span>
+        </div>
+        <h3 class="font-bold text-navy-900 mb-2">AMC Warranty</h3>
+        <p class="text-xs text-navy-500 leading-relaxed">Annual Maintenance Contracts for peace of mind. On-site support across India. Extended warranty up to 5 years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Client Logos & Testimonials -->
+<section class="py-14 md:py-20 bg-navy-50">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl md:text-3xl font-bold text-navy-900 tracking-tight">Trusted by Leading Indian Enterprises</h2>
+    </div>
+    <!-- Logos -->
+    <div class="flex flex-wrap justify-center items-center gap-8 md:gap-14 mb-14 opacity-60">
+      <div class="flex items-center gap-2 text-navy-400">
+        <span class="iconify w-8 h-8" data-icon="lucide:building-2"></span>
+        <span class="font-bold text-lg">TataTech</span>
+      </div>
+      <div class="flex items-center gap-2 text-navy-400">
+        <span class="iconify w-8 h-8" data-icon="lucide:landmark"></span>
+        <span class="font-bold text-lg">Infosys</span>
+      </div>
+      <div class="flex items-center gap-2 text-navy-400">
+        <span class="iconify w-8 h-8" data-icon="lucide:factory"></span>
+        <span class="font-bold text-lg">L&T IT</span>
+      </div>
+      <div class="flex items-center gap-2 text-navy-400">
+        <span class="iconify w-8 h-8" data-icon="lucide:cpu"></span>
+        <span class="font-bold text-lg">Wipro</span>
+      </div>
+      <div class="flex items-center gap-2 text-navy-400">
+        <span class="iconify w-8 h-8" data-icon="lucide:database"></span>
+        <span class="font-bold text-lg">HCL Tech</span>
+      </div>
+      <div class="flex items-center gap-2 text-navy-400">
+        <span class="iconify w-8 h-8" data-icon="lucide:globe"></span>
+        <span class="font-bold text-lg">TechM</span>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="bg-white border border-navy-100 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center gap-1 mb-3">
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+        </div>
+        <p class="text-sm text-navy-600 leading-relaxed mb-4">"We procured 200 laptops for our new office. The bulk pricing was 28% below market, GST invoices were flawless, and delivery happened in 5 days across 3 cities."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-brand-100 rounded-full flex items-center justify-center text-brand-700 font-bold text-sm">PV</div>
+          <div>
+            <div class="font-semibold text-navy-800 text-sm">Priya Verma</div>
+            <div class="text-xs text-navy-400">IT Head, NovaSoft Solutions</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white border border-navy-100 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center gap-1 mb-3">
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+        </div>
+        <p class="text-sm text-navy-600 leading-relaxed mb-4">"The 30-day credit terms and AMC warranty made our decision easy. Their support team set up our entire server rack — truly end-to-end service."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-bold text-sm">AS</div>
+          <div>
+            <div class="font-semibold text-navy-800 text-sm">Arun Sharma</div>
+            <div class="text-xs text-navy-400">CTO, DataBridge Analytics</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white border border-navy-100 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center gap-1 mb-3">
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-amber-400" data-icon="lucide:star"></span>
+          <span class="iconify w-4 h-4 text-navy-200" data-icon="lucide:star"></span>
+        </div>
+        <p class="text-sm text-navy-600 leading-relaxed mb-4">"Best B2B tech procurement experience. The quote came in 2 hours, GST input credit worked perfectly, and they delivered to our factory in Pune next day."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-amber-100 rounded-full flex items-center justify-center text-amber-700 font-bold text-sm">MK</div>
+          <div>
+            <div class="font-semibold text-navy-800 text-sm">Meera Kulkarni</div>
+            <div class="text-xs text-navy-400">Procurement Lead, AutoTech Mfg</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-14 md:py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-8 md:p-12 text-center relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+      <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+      <div class="relative z-10">
+        <h2 class="text-xl md:text-2xl font-bold text-white mb-2">Stay Updated on Enterprise Deals</h2>
+        <p class="text-brand-200 text-sm mb-6 max-w-md mx-auto">Get exclusive bulk pricing, new product launches, and GST compliance updates — delivered to your inbox.</p>
+        <form id="newsletterForm" onsubmit="subscribeNewsletter(event)" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+          <input type="email" id="nlEmail" required class="flex-1 px-4 py-3 bg-white/15 border border-white/25 rounded-xl text-white text-sm placeholder:text-brand-200 focus:bg-white/25 focus:border-white/50 transition-all" placeholder="your@company.in">
+          <button type="submit" class="px-6 py-3 bg-white text-brand-700 font-semibold rounded-xl text-sm hover:bg-brand-50 transition-colors shrink-0">Subscribe</button>
+        </form>
+        <p id="nlSuccess" class="hidden text-green-300 text-sm mt-3 font-medium">✓ Subscribed successfully! Check your inbox.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-navy-900 text-white pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center">
+            <span class="iconify w-4 h-4 text-white" data-icon="lucide:cpu"></span>
+          </div>
+          <span class="font-bold text-white">IndiaStore<span class="text-brand-400">Tech</span></span>
+        </div>
+        <p class="text-navy-400 text-xs leading-relaxed mb-3">India's trusted B2B enterprise IT procurement platform. GST-registered, pan-India delivery.</p>
+        <div class="text-xs text-navy-500">GSTIN: 27AABCI1234F1Z5</div>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-3 text-navy-200">Products</h4>
+        <ul class="space-y-2 text-xs text-navy-400">
+          <li><a href="#products" class="hover:text-white transition-colors">Laptops</a></li>
+          <li><a href="#products" class="hover:text-white transition-colors">Servers</a></li>
+          <li><a href="#products" class="hover:text-white transition-colors">Networking</a></li>
+          <li><a href="#products" class="hover:text-white transition-colors">Printers</a></li>
+          <li><a href="#products" class="hover:text-white transition-colors">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-3 text-navy-200">Business</h4>
+        <ul class="space-y-2 text-xs text-navy-400">
+          <li><a href="#bulk" class="hover:text-white transition-colors">Bulk Orders</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">GST Invoicing</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Credit Terms</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">AMC Warranty</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">EMI Options</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-3 text-navy-200">Support</h4>
+        <ul class="space-y-2 text-xs text-navy-400">
+          <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Track Order</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Return Policy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Warranty Claims</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm mb-3 text-navy-200">Contact</h4>
+        <ul class="space-y-2 text-xs text-navy-400">
+          <li class="flex items-center gap-2"><span class="iconify w-3.5 h-3.5" data-icon="lucide:phone"></span>1800-123-TECH</li>
+          <li class="flex items-center gap-2"><span class="iconify w-3.5 h-3.5" data-icon="lucide:mail"></span>b2b@indiastoretech.in</li>
+          <li class="flex items-center gap-2"><span class="iconify w-3.5 h-3.5" data-icon="lucide:map-pin"></span>Mumbai, Maharashtra</li>
+          <li class="flex items-center gap-2"><span class="iconify w-3.5 h-3.5" data-icon="lucide:clock"></span>Mon–Sat, 9 AM–7 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-navy-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
+      <p class="text-xs text-navy-500">© 2025 IndiaStoreTech. All rights reserved. CIN: U72200MH2020PTC345678</p>
+      <div class="flex items-center gap-4 text-xs text-navy-500">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-white transition-colors">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Drawer -->
+<div id="cartOverlay" class="fixed inset-0 bg-black/50 z-[70] hidden" onclick="toggleCartDrawer()"></div>
+<div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-[80] transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+  <div class="flex items-center justify-between p-5 border-b border-navy-100">
+    <h3 class="font-bold text-navy-900 text-lg flex items-center gap-2">
+      <span class="iconify w-5 h-5 text-brand-600" data-icon="lucide:shopping-cart"></span>
+      Your Cart
+      <span id="cartItemCount" class="text-xs font-medium text-navy-500">(0 items)</span>
+    </h3>
+    <button onclick="toggleCartDrawer()" class="p-2 hover:bg-navy-50 rounded-xl transition-colors">
+      <span class="iconify w-5 h-5 text-navy-600" data-icon="lucide:x"></span>
+    </button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5">
+    <div id="emptyCart" class="flex flex-col items-center justify-center h-full text-center">
+      <span class="iconify w-16 h-16 text-navy-200 mb-3" data-icon="lucide:shopping-cart"></span>
+      <p class="text-navy-500 font-medium">Your cart is empty</p>
+      <p class="text-navy-400 text-sm mt-1">Add products to get started</p>
+    </div>
+  </div>
+  <div id="cartFooter" class="hidden border-t border-navy-100 p-5 bg-navy-50/50">
+    <div class="space-y-2 mb-4">
+      <div class="flex justify-between text-sm">
+        <span class="text-navy-500">Subtotal (ex-GST)</span>
+        <span id="cartSubtotal" class="font-semibold text-navy-900">$0</span>
+      </div>
+      <div class="flex justify-between text-sm">
+        <span class="text-navy-500">GST @ 18%</span>
+        <span id="cartGST" class="font-medium text-navy-600">$0</span>
+      </div>
+      <div class="flex justify-between text-base border-t border-navy-200 pt-2">
+        <span class="font-bold text-navy-900">Total (incl. GST)</span>
+        <span id="cartTotal" class="font-bold text-brand-700">$0</span>
+      </div>
+    </div>
+    <button onclick="showToast('Checkout feature coming soon! Contact b2b@indiastoretech.in to place order.')" class="btn-primary w-full py-3.5 text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2">
+      <span class="iconify w-4 h-4" data-icon="lucide:credit-card"></span>
+      Proceed to Checkout
+    </button>
+    <p class="text-[10px] text-navy-400 mt-2 text-center">GST invoice will be generated at checkout</p>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="fixed bottom-6 right-6 z-[90] flex flex-col gap-2"></div>
+
+<script>
+// Product Data
+const products = [
+  {
+    id: 1, name: "Dell Latitude 5540", category: "laptops",
+    desc: "Intel Core i7-1365U, 16GB RAM, 512GB SSD, 15.6\" FHD, Windows 11 Pro",
+    priceEx: 84999, rating: 4.7, reviews: 234, image: "dell-latitude-5540",
+    badge: "Best Seller", badgeColor: "bg-brand-600",
+    tiers: [{qty:"5–9",discount:"8%"},{qty:"10–24",discount:"15%"},{qty:"25+",discount:"22%"}]
+  },
+  {
+    id: 2, name: "HP ProBook 450 G10", category: "laptops",
+    desc: "Intel Core i5-1335U, 8GB RAM, 256GB SSD, 15.6\" FHD, DOS",
+    priceEx: 58999, rating: 4.5, reviews: 189, image: "hp-probook-450",
+    badge: "Value Pick", badgeColor: "bg-green-600",
+    tiers: [{qty:"5–9",discount:"7%"},{qty:"10–24",discount:"13%"},{qty:"25+",discount:"20%"}]
+  },
+  {
+    id: 3, name: "Dell PowerEdge R760", category: "servers",
+    desc: "Intel Xeon Silver 4410Y, 32GB RAM, 2× 960GB SSD, RAID, iDRAC9",
+    priceEx: 324999, rating: 4.8, reviews: 87, image: "dell-poweredge-r760",
+    badge: "Enterprise", badgeColor: "bg-navy-800",
+    tiers: [{qty:"2–4",discount:"10%"},{qty:"5–9",discount:"18%"},{qty:"10+",discount:"28%"}]
+  },
+  {
+    id: 4, name: "HPE ProLiant DL380", category: "servers",
+    desc: "Intel Xeon Gold 5418S, 64GB RAM, 4× 1.92TB SSD, HPE iLO6",
+    priceEx: 589999, rating: 4.9, reviews: 62, image: "hpe-proliant-dl380",
+    badge: "Premium", badgeColor: "bg-amber-600",
+    tiers: [{qty:"2–4",discount:"12%"},{qty:"5–9",discount:"20%"},{qty:"10+",discount:"32%"}]
+  },
+  {
+    id: 5, name: "Cisco Catalyst 9300", category: "networking",
+    desc: "48-Port GE, StackWise-480, Network Advantage, PoE+",
+    priceEx: 429999, rating: 4.8, reviews: 105, image: "cisco-catalyst-9300",
+    badge: "Popular", badgeColor: "bg-brand-600",
+    tiers: [{qty:"2–4",discount:"8%"},{qty:"5–9",discount:"15%"},{qty:"10+",discount:"25%"}]
+  },
+  {
+    id: 6, name: "Ubiquiti UniFi 6 Pro", category: "networking",
+    desc: "WiFi 6 AP, 5.3Gbps, 4×4 MU-MIMO, PoE, Ceiling Mount",
+    priceEx: 12999, rating: 4.6, reviews: 312, image: "ubiquiti-unifi-6",
+    badge: "Best Value", badgeColor: "bg-green-600",
+    tiers: [{qty:"10–24",discount:"10%"},{qty:"25–49",discount:"18%"},{qty:"50+",discount:"28%"}]
+  },
+  {
+    id: 7, name: "HP LaserJet M428fdw", category: "printers",
+    desc: "A4 Mono MFP, Auto Duplex, 40ppm, WiFi, ADF, 1200×1200dpi",
+    priceEx: 47999, rating: 4.5, reviews: 276, image: "hp-laserjet-m428",
+    badge: "Office Star", badgeColor: "bg-brand-600",
+    tiers: [{qty:"3–4",discount:"7%"},{qty:"5–9",discount:"12%"},{qty:"10+",discount:"20%"}]
+  },
+  {
+    id: 8, name: "Epson EcoTank L6490", category: "printers",
+    desc: "A3 Colour MFP, Auto Duplex, PrecisionCore, 25ppm, Wi-Fi, ADF",
+    priceEx: 54999, rating: 4.4, reviews: 198, image: "epson-ecotank-l6490",
+    badge: "Eco Friendly", badgeColor: "bg-emerald-600",
+    tiers: [{qty:"3–4",discount:"6%"},{qty:"5–9",discount:"11%"},{qty:"10+",discount:"18%"}]
+  }
+];
+
+let cart = [];
+let currentCategory = 'all';
+let currentSort = 'featured';
+
+// Render Products
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const noResults = document.getElementById('noResults');
+  const searchVal = document.getElementById('searchInput')?.value?.toLowerCase() || '';
+
+  let filtered = products.filter(p => {
+    const catMatch = currentCategory === 'all' || p.category === currentCategory;
+    const searchMatch = !searchVal || p.name.toLowerCase().includes(searchVal) || p.desc.toLowerCase().includes(searchVal) || p.category.toLowerCase().includes(searchVal);
+    return catMatch && searchMatch;
+  });
+
+  // Sort
+  if (currentSort === 'price-low') filtered.sort((a,b) => a.priceEx - b.priceEx);
+  else if (currentSort === 'price-high') filtered.sort((a,b) => b.priceEx - a.priceEx);
+  else if (currentSort === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+
+  // Search count
+  const searchCountEl = document.getElementById('searchCount');
+  if (searchVal) {
+    searchCountEl.classList.remove('hidden');
+    searchCountEl.textContent = `${filtered.length} found`;
+  } else {
+    searchCountEl.classList.add('hidden');
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noResults.classList.remove('hidden');
+    return;
+  }
+  noResults.classList.add('hidden');
+
+  grid.innerHTML = filtered.map((p, i) => {
+    const priceGST = Math.round(p.priceEx * 1.18);
+    const stars = renderStars(p.rating);
+    return `
+    <div class="product-card bg-white border border-navy-100 rounded-2xl overflow-hidden opacity-0 animate-fade-in-up stagger-${i+1}" data-id="${p.id}">
+      <div class="relative">
+        <img src="https://picsum.photos/seed/${p.image}/400/280.jpg" alt="${p.name}" class="w-full h-44 object-cover" loading="lazy">
+        <span class="absolute top-3 left-3 ${p.badgeColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">${p.badge}</span>
+        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-navy-700 text-[10px] font-semibold px-2 py-1 rounded-lg capitalize">${p.category}</span>
+      </div>
+      <div class="p-4">
+        <h3 class="font-bold text-navy-900 text-sm mb-1 leading-snug">${p.name}</h3>
+        <p class="text-xs text-navy-500 mb-3 line-clamp-2 leading-relaxed">${p.desc}</p>
+        
+        <div class="flex items-center gap-2 mb-3">
+          <div class="flex items-center gap-0.5">${stars}</div>
+          <span class="text-xs text-navy-400">${p.rating} (${p.reviews})</span>
+        </div>
+
+        <div class="mb-3">
+          <div class="flex items-baseline gap-2">
+            <span class="text-xl font-bold text-navy-900">$${p.priceEx.toLocaleString('en-US')}</span>
+            <span class="text-xs text-navy-400 font-medium">ex-GST</span>
+          </div>
+          <div class="text-xs text-navy-500 mt-0.5">incl. GST: <span class="font-semibold text-navy-700">$${priceGST.toLocaleString('en-US')}</span></div>
+        </div>
+
+        <div class="bulk-tier bg-brand-50/70 rounded-lg p-2.5 mb-3 space-y-1">
+          <div class="text-[10px] font-bold text-brand-700 uppercase tracking-wide mb-1">Bulk Discounts</div>
+          ${p.tiers.map(t => `
+            <div class="flex justify-between text-[11px]">
+              <span class="text-navy-500">${t.qty} units</span>
+              <span class="font-semibold text-brand-700">${t.discount} off</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <button onclick="addToCart(${p.id})" class="btn-primary w-full py-2.5 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-1.5">
+          <span class="iconify w-3.5 h-3.5" data-icon="lucide:shopping-cart"></span>
+          Add to Cart
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderStars(rating) {
+  let stars = '';
+  for (let i = 1; i <= 5; i++) {
+    if (i <= Math.floor(rating)) {
+      stars += '<span class="iconify w-3.5 h-3.5 text-amber-400" data-icon="lucide:star"></span>';
+    } else if (i - rating < 1 && i - rating > 0) {
+      stars += '<span class="iconify w-3.5 h-3.5 text-amber-400" data-icon="lucide:star-half"></span>';
+    } else {
+      stars += '<span class="iconify w-3.5 h-3.5 text-navy-200" data-icon="lucide:star"></span>';
+    }
+  }
+  return stars;
+}
+
+// Category Filter
+function setCategory(cat, el) {
+  currentCategory = cat;
+  // Update nav active state
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.remove('active');
+    l.classList.remove('text-navy-800');
+    l.classList.add('text-navy-600');
+  });
+  if (el) {
+    el.classList.add('active');
+    el.classList.remove('text-navy-600');
+    el.classList.add('text-navy-800');
+  } else {
+    document.querySelector(`.nav-link[data-cat="${cat}"]`)?.classList.add('active');
+  }
+
+  // Active filter badge
+  const badge = document.getElementById('activeFilter');
+  const text = document.getElementById('activeFilterText');
+  if (cat !== 'all') {
+    badge.classList.remove('hidden');
+    badge.classList.add('flex');
+    text.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+  } else {
+    badge.classList.add('hidden');
+    badge.classList.remove('flex');
+  }
+
+  renderProducts();
+}
+
+// Search
+function filterProducts(val) {
+  if (val !== undefined && typeof val === 'string') {
+    document.getElementById('searchInput').value = val;
+  }
+  renderProducts();
+}
+
+// Sort
+function sortProducts(val) {
+  currentSort = val;
+  renderProducts();
+}
+
+// Cart
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`${product.name} added to cart!`, 'success');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function updateQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) {
+      removeFromCart(id);
+      return;
+    }
+  }
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const badge = document.getElementById('cartBadge');
+  const totalItems = cart.reduce((s, c) => s + c.qty, 0);
+  const subtotal = cart.reduce((s, c) => s + c.priceEx * c.qty, 0);
+  const gst = Math.round(subtotal * 0.18);
+  const total = subtotal + gst;
+
+  if (totalItems > 0) {
+    badge.classList.remove('hidden');
+    badge.classList.add('flex');
+    badge.textContent = totalItems;
+    badge.style.animation = 'none';
+    badge.offsetHeight;
+    badge.style.animation = 'countUp 0.3s ease-out forwards';
+  } else {
+    badge.classList.add('hidden');
+    badge.classList.remove('flex');
+  }
+
+  document.getElementById('cartItemCount').textContent = `(${totalItems} item${totalItems !== 1 ? 's' : ''})`;
+  document.getElementById('cartSubtotal').textContent = `$${subtotal.toLocaleString('en-US')}`;
+  document.getElementById('cartGST').textContent = `$${gst.toLocaleString('en-US')}`;
+  document.getElementById('cartTotal').textContent = `$${total.toLocaleString('en-US')}`;
+
+  const cartItemsEl = document.getElementById('cartItems');
+  const emptyCart = document.getElementById('emptyCart');
+  const cartFooter = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    cartItemsEl.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-center">
+      <span class="iconify w-16 h-16 text-navy-200 mb-3" data-icon="lucide:shopping-cart"></span>
+      <p class="text-navy-500 font-medium">Your cart is empty</p>
+      <p class="text-navy-400 text-sm mt-1">Add products to get started</p>
+    </div>`;
+    cartFooter.classList.add('hidden');
+  } else {
+    cartFooter.classList.remove('hidden');
+    cartItemsEl.innerHTML = cart.map(item => `
+      <div class="flex gap-3 p-3 bg-navy-50 rounded-xl mb-3 animate-fade-in">
+        <img src="https://picsum.photos/seed/${item.image}/100/100.jpg" class="w-16 h-16 object-cover rounded-lg shrink-0" alt="${item.name}">
+        <div class="flex-1 min-w-0">
+          <h4 class="font-semibold text-navy-900 text-xs truncate">${item.name}</h4>
+          <p class="text-[10px] text-navy-400 mt-0.5">$${item.priceEx.toLocaleString('en-US')} ex-GST</p>
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center gap-1.5 bg-white border border-navy-200 rounded-lg">
+              <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-navy-500 hover:text-navy-800 text-sm font-bold">−</button>
+              <span class="text-xs font-semibold text-navy-800 w-5 text-center">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-navy-500 hover:text-navy-800 text-sm font-bold">+</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-navy-900">$${(item.priceEx * item.qty).toLocaleString('en-US')}</span>
+              <button onclick="removeFromCart(${item.id})" class="p-1 hover:bg-red-50 rounded text-navy-300 hover:text-red-500 transition-colors">
+                <span class="iconify w-3.5 h-3.5" data-icon="lucide:trash-2"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+// Cart Drawer
+function toggleCartDrawer() {
+  const drawer = document.getElementById('cartDrawer');
+  const overlay = document.getElementById('cartOverlay');
+  const isOpen = !drawer.classList.contains('translate-x-full');
+  
+  if (isOpen) {
+    drawer.classList.add('translate-x-full');
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  } else {
+    drawer.classList.remove('translate-x-full');
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+// Mobile Menu
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+
+// Quote Form
+function submitQuote(e) {
+  e.preventDefault();
+  const name = document.getElementById('qName').value.trim();
+  const company = document.getElementById('qCompany').value.trim();
+  const email = document.getElementById('qEmail').value.trim();
+  const phone = document.getElementById('qPhone').value.trim();
+  const category = document.getElementById('qCategory').value;
+  const quantity = document.getElementById('qQuantity').value;
+
+  if (!name || !company || !email || !phone || !category || !quantity) {
+    showToast('Please fill in all required fields.', 'error');
+    return;
+  }
+
+  if (!/^\d{10}$/.test(phone)) {
+    showToast('Please enter a valid 10-digit phone number.', 'error');
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showToast('Please enter a valid email address.', 'error');
+    return;
+  }
+
+  // Simulate submit
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="iconify w-4 h-4 animate-spin" data-icon="lucide:loader-2"></span> Submitting…';
+
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.innerHTML = '<span class="iconify w-4 h-4" data-icon="lucide:check"></span> Quote Requested!';
+    btn.classList.remove('from-brand-600', 'to-brand-800');
+    btn.style.background = '#059669';
+
+    showToast('Quote request submitted! Our team will contact you within 4 business hours.', 'success');
+
+    setTimeout(() => {
+      e.target.reset();
+      btn.innerHTML = '<span class="iconify w-4 h-4" data-icon="lucide:send"></span> Submit Quote Request';
+      btn.style.background = '';
+      btn.classList.add('from-brand-600', 'to-brand-800');
+    }, 4000);
+  }, 1500);
+}
+
+// Newsletter
+function subscribeNewsletter(e) {
+  e.preventDefault();
+  const email = document.getElementById('nlEmail').value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showToast('Please enter a valid email address.', 'error');
+    return;
+  }
+  document.getElementById('nlSuccess').classList.remove('hidden');
+  document.getElementById('nlEmail').value = '';
+  showToast('Subscribed successfully!', 'success');
+  setTimeout(() => {
+    document.getElementById('nlSuccess').classList.add('hidden');
+  }, 5000);
+}
+
+// Toast
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  const colors = {
+    success: 'bg-green-600',
+    error: 'bg-red-500',
+    info: 'bg-brand-600'
+  };
+  const icons = {
+    success: 'lucide:check-circle',
+    error: 'lucide:alert-circle',
+    info: 'lucide:info'
+  };
+  toast.className = `toast flex items-center gap-2.5 ${colors[type]} text-white px-5 py-3.5 rounded-xl shadow-lg text-sm font-medium max-w-sm`;
+  toast.innerHTML = `<span class="iconify w-5 h-5 shrink-0" data-icon="${icons[type]}"></span><span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(10px)';
+    toast.style.transition = 'all 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+});
+</script>
+
+<div style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111827;color:#fff;padding:10px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)">Demo theme by IndiaStoreTech — sample products &amp; prices. <a href="/quote.html" style="color:#facc15;text-decoration:none">Get yours &rarr;</a> &middot; <a href="/intelligence/index.html" style="color:#93c5fd;text-decoration:none">All demos</a></div></body>
+</html>

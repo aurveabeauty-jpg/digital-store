@@ -1,0 +1,1070 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndiaStoreTech — Pastel Gen-Z ✦ Gadgets for Students & Creators</title>
+<meta name="description" content="IndiaStoreTech — soft-pastel tech store for students and creators. Earbuds, smartwatches, desk setup and creator gear with free delivery across India, no-cost EMI and COD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#2B2340',
+          ink2: '#6B6182',
+          cream: '#FFF8FB',
+          blush: { 50:'#FFF1F8', 100:'#FFE4F1', 200:'#FFC9E3', 300:'#FFA8D0', 400:'#FF85BE', 500:'#F472B6' },
+          lav:   { 50:'#F6F1FF', 100:'#EDE5FF', 200:'#DCCDFF', 300:'#C4AEFF', 400:'#A98CFF', 500:'#8B5CF6' },
+          mint:  { 50:'#F0FDF7', 100:'#DDF7EC', 200:'#B9EED8', 300:'#8FE2C2', 400:'#5FD3A8', 500:'#34D399' }
+        },
+        fontFamily: {
+          display: ['Fredoka', 'system-ui', 'sans-serif'],
+          body: ['Outfit', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html{ scroll-behavior:smooth; }
+  body{ background:#FFF8FB; -webkit-font-smoothing:antialiased; }
+  *{ -webkit-tap-highlight-color:transparent; }
+  section[id]{ scroll-margin-top:132px; }
+
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  /* ---------- Offer marquee ---------- */
+  .marquee-track{ display:flex; width:max-content; animation: marquee 34s linear infinite; }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  .marquee-wrap:hover .marquee-track{ animation-play-state:paused; }
+
+  /* ---------- Blobs / floats ---------- */
+  .blob{ filter:blur(70px); opacity:.6; }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(var(--r,0deg)); } 50%{ transform:translateY(-14px) rotate(var(--r,0deg)); } }
+  .floaty{ animation: floaty 7s ease-in-out infinite; }
+  .floaty-slow{ animation: floaty 10s ease-in-out infinite; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- Category pills ---------- */
+  .cat-pill{
+    display:inline-flex; align-items:center; gap:.4rem; white-space:nowrap;
+    border-radius:9999px; padding:.5rem 1rem; font-size:.8125rem; font-weight:600;
+    color:#6B6182; background:#fff; border:1px solid #FFE4F1;
+    transition: all .25s cubic-bezier(.22,1,.36,1);
+  }
+  .cat-pill:hover{ background:#FFF1F8; color:#2B2340; transform:translateY(-1px); }
+  .cat-pill.is-active{
+    background:linear-gradient(135deg,#FFA8D0,#C4AEFF); color:#fff; border-color:transparent;
+    box-shadow:0 12px 24px -14px rgba(139,92,246,.95);
+  }
+
+  /* ---------- Category tiles ---------- */
+  .cat-tile{
+    position:relative; overflow:hidden; text-align:left; border-radius:1.75rem;
+    padding:1.25rem; background:#fff; border:1px solid #FFE4F1;
+    transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
+  }
+  .cat-tile:hover{ transform:translateY(-6px) rotate(-1deg); box-shadow:0 26px 44px -26px rgba(139,92,246,.85); }
+  .cat-tile::after{
+    content:''; position:absolute; width:120px; height:120px; border-radius:9999px;
+    right:-40px; bottom:-50px; opacity:.55; background:currentColor;
+  }
+
+  /* ---------- Product card ---------- */
+  .pcard{
+    display:flex; flex-direction:column; overflow:hidden; border-radius:1.75rem;
+    background:#fff; border:1px solid #FFE9F4;
+    box-shadow:0 14px 34px -26px rgba(139,92,246,.9);
+    transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
+  }
+  .pcard:hover{ transform:translateY(-7px); box-shadow:0 30px 50px -28px rgba(139,92,246,.85); }
+  .pcard-media{ position:relative; aspect-ratio:1/1; display:grid; place-items:center; overflow:hidden; }
+  .pcard-emoji{ font-size:4.25rem; line-height:1; transition: transform .55s cubic-bezier(.22,1,.36,1); }
+  .pcard:hover .pcard-emoji{ transform:scale(1.14) rotate(-5deg); }
+  .pcard-off{
+    position:absolute; left:.7rem; top:.7rem; background:#2B2340; color:#fff;
+    font-size:10px; font-weight:700; letter-spacing:.03em; padding:.28rem .6rem; border-radius:9999px;
+  }
+  .pcard-tag{
+    position:absolute; right:.7rem; top:.7rem; background:rgba(255,255,255,.93); color:#8B5CF6;
+    font-size:10px; font-weight:700; letter-spacing:.03em; padding:.28rem .6rem; border-radius:9999px;
+    transform:rotate(6deg); box-shadow:0 6px 14px -8px rgba(43,35,64,.5);
+  }
+  .pcard-body{ display:flex; flex:1; flex-direction:column; padding:1rem; }
+  .pcard-brand{ font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#B79CFF; }
+  .pcard-name{ margin-top:.3rem; font-family:'Fredoka',sans-serif; font-size:.95rem; font-weight:600; line-height:1.35; color:#2B2340; }
+  .pcard-rating{ margin-top:.55rem; display:flex; align-items:center; gap:.45rem; font-size:.72rem; color:#9A93AD; }
+  .pcard-star{ background:#DDF7EC; color:#12805C; font-weight:700; padding:.12rem .45rem; border-radius:.45rem; }
+  .pcard-price-row{ display:flex; align-items:baseline; gap:.5rem; margin:.7rem 0 1rem; }
+  .pcard-price{ font-family:'Fredoka',sans-serif; font-size:1.3rem; font-weight:700; color:#2B2340; }
+  .pcard-mrp{ font-size:.75rem; color:#9A93AD; text-decoration:line-through; }
+  .pcard-btn{
+    margin-top:auto; width:100%; border-radius:1rem; padding:.72rem 1rem;
+    font-size:.85rem; font-weight:700; color:#fff;
+    background:linear-gradient(135deg,#FFA8D0,#C4AEFF);
+    box-shadow:0 14px 26px -16px rgba(139,92,246,1);
+    transition: all .25s cubic-bezier(.22,1,.36,1);
+  }
+  .pcard-btn:hover{ background:linear-gradient(135deg,#FF85BE,#A98CFF); transform:translateY(-1px); }
+  .pcard-btn:active{ transform:scale(.985); }
+
+  /* ---------- Tints ---------- */
+  .tint-0{ background-image:linear-gradient(135deg,#FFE4F1,#EDE5FF); }
+  .tint-1{ background-image:linear-gradient(135deg,#EDE5FF,#DDF7EC); }
+  .tint-2{ background-image:linear-gradient(135deg,#DDF7EC,#FFE4F1); }
+  .tint-3{ background-image:linear-gradient(135deg,#FFF1F8,#EDE5FF); }
+  .tint-4{ background-image:linear-gradient(135deg,#EDE5FF,#FFF1F8); }
+  .tint-5{ background-image:linear-gradient(135deg,#DDF7EC,#EDE5FF); }
+  .tint-6{ background-image:linear-gradient(135deg,#FFE4F1,#DDF7EC); }
+  .tint-7{ background-image:linear-gradient(135deg,#EDE5FF,#FFE4F1); }
+
+  /* ---------- Cart item ---------- */
+  .citem{ display:flex; gap:.8rem; align-items:center; border-radius:1.25rem; background:#FFF8FB; border:1px solid #FFE9F4; padding:.7rem; }
+  .citem-thumb{ width:58px; height:58px; border-radius:1rem; display:grid; place-items:center; font-size:1.6rem; flex-shrink:0; }
+  .qty-box{ display:inline-flex; align-items:center; gap:.45rem; border-radius:9999px; background:#fff; border:1px solid #EDE5FF; padding:.15rem .3rem; }
+  .qty-box button{ width:22px; height:22px; border-radius:9999px; display:grid; place-items:center; font-weight:700; line-height:1; color:#8B5CF6; background:#F6F1FF; transition:background .2s; }
+  .qty-box button:hover{ background:#EDE5FF; }
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:1.5rem; z-index:90;
+    transform:translate(-50%, 20px); opacity:0; pointer-events:none;
+    background:#2B2340; color:#fff; border-radius:1rem;
+    padding:.75rem 1.1rem; font-size:.85rem; font-weight:600;
+    box-shadow:0 24px 44px -20px rgba(43,35,64,.9);
+    transition: opacity .3s, transform .3s cubic-bezier(.22,1,.36,1);
+    max-width:calc(100vw - 2rem);
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+
+  /* ---------- Badge pop ---------- */
+  @keyframes pop{ 0%{ transform:scale(1); } 45%{ transform:scale(1.5); } 100%{ transform:scale(1); } }
+  .pop{ animation:pop .38s cubic-bezier(.22,1,.36,1); }
+
+  /* ---------- Sticker ---------- */
+  .sticker{
+    display:inline-flex; align-items:center; gap:.4rem;
+    background:#fff; border-radius:1rem; padding:.4rem .7rem;
+    font-size:.7rem; font-weight:700; color:#2B2340;
+    box-shadow:0 12px 24px -18px rgba(43,35,64,.8);
+    border:1px solid #FFE4F1;
+  }
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script></head>
+<body class="font-body text-ink bg-cream">
+
+<!-- ══════════ TOP OFFER BAR ══════════ -->
+<div class="marquee-wrap relative overflow-hidden border-b border-white/70 bg-gradient-to-r from-blush-200 via-lav-200 to-mint-200">
+  <div class="marquee-track py-2 text-[12px] font-semibold text-ink sm:text-[13px]">
+    <div class="flex shrink-0 items-center">
+      <span class="px-5">🎓 Use code <b class="font-display">STUDENT10</b> for extra 10% off</span>
+      <span class="text-ink/25">✦</span>
+      <span class="px-5">🚚 Free delivery across India</span>
+      <span class="text-ink/25">✦</span>
+      <span class="px-5">💳 No-cost EMI from $499/mo</span>
+      <span class="text-ink/25">✦</span>
+      <span class="px-5">🎁 Free sticker pack with every order</span>
+      <span class="text-ink/25">✦</span>
+      <span class="px-5">💵 Cash on Delivery available</span>
+      <span class="text-ink/25">✦</span>
+    </div>
+    <div class="flex shrink-0 items-center" aria-hidden="true">
+      <span class="px-5">🎓 Use code <b class="font-display">STUDENT10</b> for extra 10% off</span>
+      <span class="text-ink/25">✦</span>
+      <span class="px-5">🚚 Free delivery across India</span>
+      <span class="text-ink/25">✦</span>
+      <span class="px-5">💳 No-cost EMI from $499/mo</span>
+      <span class="text-ink/25">✦</span>
+      <span class="px-5">🎁 Free sticker pack with every order</span>
+      <span class="text-ink/25">✦</span>
+      <span class="px-5">💵 Cash on Delivery available</span>
+      <span class="text-ink/25">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="sticky top-0 z-50 border-b border-blush-100 bg-white/85 backdrop-blur-xl">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center gap-3 md:h-[72px]">
+
+      <!-- Logo -->
+      <a href="#top" class="group flex shrink-0 items-center gap-2.5">
+        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-blush-400 to-lav-400 font-display text-lg font-bold text-white shadow-lg shadow-blush-200 transition-transform duration-300 -rotate-6 group-hover:rotate-6">iS</span>
+        <span class="leading-tight">
+          <span class="block font-display text-[17px] font-bold tracking-tight">IndiaStore<span class="text-lav-500">Tech</span></span>
+          <span class="hidden text-[9.5px] font-semibold uppercase tracking-[0.18em] text-ink2/70 sm:block">Gen-Z Tech Store</span>
+        </span>
+      </a>
+
+      <!-- Search (desktop) -->
+      <div class="relative mx-auto hidden max-w-xl flex-1 md:block">
+        <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-lav-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="searchDesktop" type="search" placeholder="Search earbuds, keyboards, ring lights…"
+          class="w-full rounded-full border border-blush-100 bg-blush-50/60 py-2.5 pl-11 pr-4 text-sm font-medium text-ink outline-none transition placeholder:text-ink2/50 focus:border-lav-300 focus:bg-white focus:ring-4 focus:ring-lav-100">
+      </div>
+
+      <!-- Actions -->
+      <div class="ml-auto flex items-center gap-2">
+        <a href="#campus" class="hidden rounded-full border border-blush-100 bg-white px-4 py-2 text-xs font-bold text-ink2 transition hover:border-lav-200 hover:text-lav-500 lg:block">Campus Picks</a>
+        <button id="cartBtn" type="button" class="relative flex items-center gap-2 rounded-full bg-gradient-to-r from-blush-300 to-lav-300 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-lav-200/70 transition hover:from-blush-400 hover:to-lav-400 active:scale-95">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.6 9H7.5L6 6Z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cartCount" class="grid min-w-[22px] place-items-center rounded-full bg-white px-1.5 py-0.5 text-[11px] font-bold text-lav-500">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search (mobile) -->
+    <div class="relative pb-3 md:hidden">
+      <svg class="pointer-events-none absolute left-4 top-[18px] h-4 w-4 -translate-y-1/2 text-lav-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchMobile" type="search" placeholder="Search gadgets…"
+        class="w-full rounded-full border border-blush-100 bg-blush-50/60 py-2.5 pl-11 pr-4 text-sm font-medium text-ink outline-none transition placeholder:text-ink2/50 focus:border-lav-300 focus:bg-white focus:ring-4 focus:ring-lav-100">
+    </div>
+  </div>
+
+  <!-- Nav categories -->
+  <div class="border-t border-blush-100/80 bg-white/60">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="no-scrollbar flex items-center gap-2 overflow-x-auto py-2.5">
+        <button class="cat-pill is-active" data-cat="All" data-scroll="true">✨ All</button>
+        <button class="cat-pill" data-cat="Audio" data-scroll="true">🎧 Audio</button>
+        <button class="cat-pill" data-cat="Wearables" data-scroll="true">⌚ Wearables</button>
+        <button class="cat-pill" data-cat="Desk Setup" data-scroll="true">🖥️ Desk Setup</button>
+        <button class="cat-pill" data-cat="Creator Gear" data-scroll="true">🎬 Creator Gear</button>
+        <a href="#campus" class="cat-pill">🎒 Campus Picks</a>
+        <a href="#why" class="cat-pill">💸 Offers</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="top" class="relative overflow-hidden">
+  <div class="blob pointer-events-none absolute -left-28 -top-28 h-72 w-72 rounded-full bg-blush-200"></div>
+  <div class="blob pointer-events-none absolute -right-16 top-24 h-80 w-80 rounded-full bg-lav-200"></div>
+  <div class="blob pointer-events-none absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-mint-200"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-20">
+
+    <!-- Copy -->
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 rounded-full border border-blush-200 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-ink shadow-sm">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-mint-400"></span> Student Deals Live · Up to 67% off
+      </span>
+
+      <h1 class="mt-5 font-display text-[2.5rem] font-bold leading-[1.03] tracking-tight sm:text-6xl lg:text-[4.15rem]">
+        Gadgets that<br class="hidden sm:block">
+        match your
+        <span class="relative inline-block text-lav-500">vibe
+          <svg class="absolute -bottom-2 left-0 h-3 w-full" viewBox="0 0 120 12" fill="none" preserveAspectRatio="none">
+            <path d="M2 9C20 3 36 3 54 8C72 13 92 11 118 4" stroke="#FFA8D0" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </span> ✨
+      </h1>
+
+      <p class="mt-6 max-w-lg text-[15px] leading-relaxed text-ink2 sm:text-lg">
+        Soft-pastel tech for hostel rooms, study desks and content corners. Hand-picked earbuds, smartwatches & creator gear — priced for student budgets, delivered free across India.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#products" class="rounded-2xl bg-gradient-to-r from-blush-400 to-lav-400 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-lav-200/80 transition hover:-translate-y-0.5 hover:shadow-2xl active:scale-95">
+          Shop student deals →
+        </a>
+        <a href="#campus" class="rounded-2xl border border-lav-200 bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:-translate-y-0.5 hover:border-lav-300 hover:bg-lav-50">
+          Explore campus picks
+        </a>
+      </div>
+
+      <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div>
+          <div class="font-display text-2xl font-bold text-ink">2.4L+</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-ink2/70">Happy students</div>
+        </div>
+        <div class="h-8 w-px bg-blush-200"></div>
+        <div>
+          <div class="font-display text-2xl font-bold text-ink">4.6★</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-ink2/70">Avg. rating</div>
+        </div>
+        <div class="h-8 w-px bg-blush-200"></div>
+        <div>
+          <div class="font-display text-2xl font-bold text-ink">27k+</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-ink2/70">Pincodes served</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual collage -->
+    <div class="reveal relative mx-auto w-full max-w-lg">
+      <div class="relative rounded-[2.75rem] bg-gradient-to-br from-blush-200 via-lav-200 to-mint-200 p-3 shadow-2xl shadow-lav-200/70 sm:p-5">
+        <div class="grid grid-cols-2 gap-3 rounded-[2.1rem] bg-white/80 p-3 backdrop-blur-sm sm:gap-4 sm:p-4">
+
+          <div class="rounded-3xl bg-blush-50 p-4 text-center transition hover:-translate-y-1">
+            <div class="text-4xl">🎧</div>
+            <div class="mt-2 font-display text-[13px] font-semibold">Airdopes 141</div>
+            <div class="text-xs font-bold text-blush-500">$1,499</div>
+          </div>
+
+          <div class="rounded-3xl bg-lav-50 p-4 text-center transition hover:-translate-y-1">
+            <div class="text-4xl">⌚</div>
+            <div class="mt-2 font-display text-[13px] font-semibold">ColorFit Pro 5</div>
+            <div class="text-xs font-bold text-lav-500">$2,999</div>
+          </div>
+
+          <div class="rounded-3xl bg-mint-50 p-4 text-center transition hover:-translate-y-1">
+            <div class="text-4xl">🎙️</div>
+            <div class="mt-2 font-display text-[13px] font-semibold">USB Mic</div>
+            <div class="text-xs font-bold text-mint-500">$2,199</div>
+          </div>
+
+          <div class="rounded-3xl bg-blush-50 p-4 text-center transition hover:-translate-y-1">
+            <div class="text-4xl">💡</div>
+            <div class="mt-2 font-display text-[13px] font-semibold">Ring Light</div>
+            <div class="text-xs font-bold text-blush-500">$899</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="sticker floaty absolute -left-2 -top-5 rotate-[-8deg] sm:-left-6">
+        <span>✨</span> STUDENT FAV
+      </div>
+      <div class="floaty-slow absolute -bottom-5 -right-2 rotate-[7deg] rounded-2xl bg-ink px-3.5 py-2 text-[11px] font-bold text-white shadow-xl sm:-right-5">
+        Save up to 67% 🔥
+      </div>
+      <div class="sticker floaty-slow absolute -top-4 right-6 rotate-[10deg] hidden sm:flex">
+        <span>🚚</span> Free shipping
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CATEGORY TILES ══════════ -->
+<section id="categories" class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+  <div class="reveal flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-lav-400">Shop by vibe</p>
+      <h2 class="mt-1.5 font-display text-2xl font-bold sm:text-3xl">Pick your category</h2>
+    </div>
+    <p class="text-sm text-ink2">Tap a tile to filter the shelf 👇</p>
+  </div>
+
+  <div class="reveal mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+
+    <button class="cat-tile text-blush-300" data-cat="Audio" data-scroll="true">
+      <div class="relative z-10">
+        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-blush-100 text-3xl">🎧</div>
+        <div class="mt-4 font-display text-lg font-bold text-ink">Audio</div>
+        <p class="mt-1 text-xs leading-relaxed text-ink2">Earbuds & headphones for lectures, lo-fi & late-night calls.</p>
+        <div class="mt-4 text-xs font-bold text-blush-500">2 products →</div>
+      </div>
+    </button>
+
+    <button class="cat-tile text-lav-300" data-cat="Wearables" data-scroll="true">
+      <div class="relative z-10">
+        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-lav-100 text-3xl">⌚</div>
+        <div class="mt-4 font-display text-lg font-bold text-ink">Wearables</div>
+        <p class="mt-1 text-xs leading-relaxed text-ink2">Smartwatches that track steps, sleep & attendance panic.</p>
+        <div class="mt-4 text-xs font-bold text-lav-500">2 products →</div>
+      </div>
+    </button>
+
+    <button class="cat-tile text-mint-300" data-cat="Desk Setup" data-scroll="true">
+      <div class="relative z-10">
+        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-mint-100 text-3xl">🖥️</div>
+        <div class="mt-4 font-display text-lg font-bold text-ink">Desk Setup</div>
+        <p class="mt-1 text-xs leading-relaxed text-ink2">Keyboards & stands that make your study corner look lush.</p>
+        <div class="mt-4 text-xs font-bold text-mint-500">2 products →</div>
+      </div>
+    </button>
+
+    <button class="cat-tile text-blush-300" data-cat="Creator Gear" data-scroll="true">
+      <div class="relative z-10">
+        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-blush-100 text-3xl">🎬</div>
+        <div class="mt-4 font-display text-lg font-bold text-ink">Creator Gear</div>
+        <p class="mt-1 text-xs leading-relaxed text-ink2">Ring lights & mics for reels, vlogs and podcast era.</p>
+        <div class="mt-4 text-xs font-bold text-blush-500">2 products →</div>
+      </div>
+    </button>
+
+  </div>
+</section>
+
+<!-- ══════════ FEATURED PRODUCTS ══════════ -->
+<section id="products" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+  <div class="reveal flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-lav-400">Handpicked for you</p>
+      <h2 class="mt-1.5 font-display text-2xl font-bold sm:text-3xl">Featured gadgets 🛍️</h2>
+    </div>
+    <div id="resultCount" class="rounded-full border border-blush-100 bg-white px-4 py-2 text-xs font-bold text-ink2"></div>
+  </div>
+
+  <!-- Filter chips -->
+  <div class="no-scrollbar reveal mt-6 flex gap-2 overflow-x-auto pb-1">
+    <button class="cat-pill is-active" data-cat="All">✨ All</button>
+    <button class="cat-pill" data-cat="Audio">🎧 Audio</button>
+    <button class="cat-pill" data-cat="Wearables">⌚ Wearables</button>
+    <button class="cat-pill" data-cat="Desk Setup">🖥️ Desk Setup</button>
+    <button class="cat-pill" data-cat="Creator Gear">🎬 Creator Gear</button>
+  </div>
+
+  <div id="productGrid" class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+  <!-- Empty state -->
+  <div id="emptyState" class="hidden rounded-[2rem] border border-dashed border-lav-200 bg-white/70 px-6 py-16 text-center">
+    <div class="text-5xl">🫧</div>
+    <h3 class="mt-4 font-display text-xl font-bold">Nothing matched that</h3>
+    <p class="mx-auto mt-2 max-w-sm text-sm text-ink2">Try a different keyword like “earbuds”, “watch” or “light” — or clear the filters to see everything.</p>
+    <button id="clearFilters" class="mt-5 rounded-2xl bg-gradient-to-r from-blush-300 to-lav-300 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-lav-200/70 transition hover:from-blush-400 hover:to-lav-400">Clear filters</button>
+  </div>
+</section>
+
+<!-- ══════════ CAMPUS PICKS / CREATOR CORNER ══════════ -->
+<section id="campus" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+  <div class="reveal text-center">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-lav-400">Built for your semester</p>
+    <h2 class="mt-1.5 font-display text-2xl font-bold sm:text-3xl">Campus Picks &amp; Creator Corner</h2>
+    <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink2">Two ready-to-go kits that cover 90% of student life. Add the whole bundle in one tap and save big.</p>
+  </div>
+
+  <div class="mt-9 grid gap-6 lg:grid-cols-2">
+
+    <!-- Campus picks -->
+    <div class="reveal relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-mint-100 via-mint-50 to-blush-50 p-6 sm:p-8">
+      <div class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-mint-200/60 blur-2xl"></div>
+      <div class="relative">
+        <span class="sticker rotate-[-5deg]">🎒 Campus Pick</span>
+        <h3 class="mt-5 font-display text-2xl font-bold sm:text-3xl">Back-to-Campus Kit</h3>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-ink2">Hostel-life essentials in one box — sound for lectures, a stand for your laptop and a power bank that survives 8am labs.</p>
+
+        <ul class="mt-6 space-y-3">
+          <li class="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blush-100 text-xl">🎧</span>
+            <span class="flex-1 text-sm font-semibold">boAt Airdopes 141 ANC</span>
+            <span class="text-xs font-bold text-ink2">$1,499</span>
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-lav-100 text-xl">🔋</span>
+            <span class="flex-1 text-sm font-semibold">Portronics 10K Power Bank</span>
+            <span class="text-xs font-bold text-ink2">$1,299</span>
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mint-100 text-xl">💻</span>
+            <span class="flex-1 text-sm font-semibold">Ambrane AlumBook Stand</span>
+            <span class="text-xs font-bold text-ink2">$699</span>
+          </li>
+        </ul>
+
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <div>
+            <div class="font-display text-2xl font-bold">$2,999</div>
+            <div class="text-xs text-ink2"><s>$5,499</s> · save 45%</div>
+          </div>
+          <button data-add="b-campus" class="ml-auto rounded-2xl bg-ink px-6 py-3 text-sm font-bold text-white shadow-xl shadow-mint-200/70 transition hover:-translate-y-0.5 hover:bg-lav-500 active:scale-95">
+            Add kit to cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Creator corner -->
+    <div class="reveal relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-lav-100 via-lav-50 to-blush-50 p-6 sm:p-8">
+      <div class="pointer-events-none absolute -left-10 -bottom-10 h-40 w-40 rounded-full bg-lav-200/60 blur-2xl"></div>
+      <div class="relative">
+        <span class="sticker rotate-[5deg]">🎬 Creator Corner</span>
+        <h3 class="mt-5 font-display text-2xl font-bold sm:text-3xl">Creator Starter Kit</h3>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-ink2">Shoot, record and post from your bedroom. Studio-grade light and audio without studio-grade prices.</p>
+
+        <ul class="mt-6 space-y-3">
+          <li class="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blush-100 text-xl">💡</span>
+            <span class="flex-1 text-sm font-semibold">Digitek 18&quot; Ring Light</span>
+            <span class="text-xs font-bold text-ink2">$899</span>
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-lav-100 text-xl">🎙️</span>
+            <span class="flex-1 text-sm font-semibold">Maono AU-A04 USB Mic</span>
+            <span class="text-xs font-bold text-ink2">$2,199</span>
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mint-100 text-xl">📸</span>
+            <span class="flex-1 text-sm font-semibold">Flexible Tripod + Phone Mount</span>
+            <span class="text-xs font-bold text-ink2">$599</span>
+          </li>
+        </ul>
+
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <div>
+            <div class="font-display text-2xl font-bold">$2,899</div>
+            <div class="text-xs text-ink2"><s>$5,999</s> · save 52%</div>
+          </div>
+          <button data-add="b-creator" class="ml-auto rounded-2xl bg-ink px-6 py-3 text-sm font-bold text-white shadow-xl shadow-lav-200/70 transition hover:-translate-y-0.5 hover:bg-lav-500 active:scale-95">
+            Add kit to cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ WHY CHOOSE US ══════════ -->
+<section id="why" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+  <div class="reveal text-center">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-lav-400">No drama, just perks</p>
+    <h2 class="mt-1.5 font-display text-2xl font-bold sm:text-3xl">Why students choose IndiaStoreTech</h2>
+  </div>
+
+  <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+    <div class="reveal group rounded-[1.75rem] border border-blush-100 bg-white p-6 transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blush-100">
+      <div class="grid h-14 w-14 place-items-center rounded-2xl bg-blush-100 text-2xl transition group-hover:scale-110">🚚</div>
+      <h3 class="mt-4 font-display text-lg font-bold">Free delivery in India</h3>
+      <p class="mt-2 text-sm leading-relaxed text-ink2">On every single order, no minimum cart. Reaches 27,000+ pincodes in 2–4 days.</p>
+    </div>
+
+    <div class="reveal group rounded-[1.75rem] border border-lav-100 bg-white p-6 transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-lav-100">
+      <div class="grid h-14 w-14 place-items-center rounded-2xl bg-lav-100 text-2xl transition group-hover:scale-110">💳</div>
+      <h3 class="mt-4 font-display text-lg font-bold">No-cost EMI</h3>
+      <p class="mt-2 text-sm leading-relaxed text-ink2">Starting $499/month on UPI cards &amp; credit cards. Zero hidden charges, ever.</p>
+    </div>
+
+    <div class="reveal group rounded-[1.75rem] border border-mint-100 bg-white p-6 transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-mint-100">
+      <div class="grid h-14 w-14 place-items-center rounded-2xl bg-mint-100 text-2xl transition group-hover:scale-110">🛡️</div>
+      <h3 class="mt-4 font-display text-lg font-bold">1-year warranty</h3>
+      <p class="mt-2 text-sm leading-relaxed text-ink2">Brand warranty on all gadgets plus a 7-day easy replacement window.</p>
+    </div>
+
+    <div class="reveal group rounded-[1.75rem] border border-blush-100 bg-white p-6 transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blush-100">
+      <div class="grid h-14 w-14 place-items-center rounded-2xl bg-blush-100 text-2xl transition group-hover:scale-110">💵</div>
+      <h3 class="mt-4 font-display text-lg font-bold">Cash on Delivery</h3>
+      <p class="mt-2 text-sm leading-relaxed text-ink2">Pay at your door, zero prepayment stress. Available pan-India, no login needed.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+  <div class="reveal text-center">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-lav-400">Real reviews, real students</p>
+    <h2 class="mt-1.5 font-display text-2xl font-bold sm:text-3xl">What the internet is saying 💬</h2>
+  </div>
+
+  <div class="mt-9 grid gap-5 md:grid-cols-3">
+
+    <figure class="reveal rounded-[1.75rem] border border-blush-100 bg-white p-6 transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blush-100">
+      <div class="flex gap-0.5 text-sm text-blush-400">★★★★★</div>
+      <blockquote class="mt-4 text-sm leading-relaxed text-ink2">“Ordered earbuds at 11pm, they showed up the next evening. And the free sticker pack honestly made my week. ngl, best $1,499 I've spent.”</blockquote>
+      <figcaption class="mt-5 flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-blush-300 to-lav-300 font-display text-sm font-bold text-white">AS</span>
+        <span>
+          <span class="block text-sm font-bold">Ananya Sharma</span>
+          <span class="block text-[11px] text-ink2/80">B.Tech CSE · VIT Vellore</span>
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="reveal rounded-[1.75rem] border border-lav-100 bg-white p-6 transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-lav-100">
+      <div class="flex gap-0.5 text-sm text-lav-400">★★★★★</div>
+      <blockquote class="mt-4 text-sm leading-relaxed text-ink2">“Paid with COD, zero drama at the door. The ring light is genuinely studio quality for the price and my reels look 10x better already.”</blockquote>
+      <figcaption class="mt-5 flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-lav-300 to-mint-300 font-display text-sm font-bold text-white">RM</span>
+        <span>
+          <span class="block text-sm font-bold">Rohan Mehta</span>
+          <span class="block text-[11px] text-ink2/80">BMM · St. Xavier's, Mumbai</span>
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="reveal rounded-[1.75rem] border border-mint-100 bg-white p-6 transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-mint-100">
+      <div class="flex gap-0.5 text-sm text-mint-400">★★★★★</div>
+      <blockquote class="mt-4 text-sm leading-relaxed text-ink2">“The no-cost EMI let me build my entire desk setup now instead of waiting till next semester. Mic quality is unreal for a hostel room.”</blockquote>
+      <figcaption class="mt-5 flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-mint-300 to-blush-300 font-display text-sm font-bold text-white">IP</span>
+        <span>
+          <span class="block text-sm font-bold">Ishita Patel</span>
+          <span class="block text-[11px] text-ink2/80">Design Student · NID Ahmedabad</span>
+        </span>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ══════════ NEWSLETTER ══════════ -->
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+  <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-blush-200 via-lav-200 to-mint-200 px-6 py-12 sm:px-12 sm:py-16">
+    <div class="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/40 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-white/40 blur-2xl"></div>
+
+    <div class="relative mx-auto max-w-2xl text-center">
+      <span class="sticker rotate-[-4deg]">💌 Join the club</span>
+      <h2 class="mt-5 font-display text-2xl font-bold leading-tight sm:text-4xl">Get drops before your friends do</h2>
+      <p class="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-ink2 sm:text-base">
+        Early access to campus-only drops, secret coupon codes and $100 off your first order. No spam, promise.
+      </p>
+
+      <form id="newsletterForm" class="mx-auto mt-7 flex max-w-md flex-col gap-3 sm:flex-row">
+        <input id="newsletterEmail" type="email" required placeholder="yourname@college.edu"
+          class="flex-1 rounded-2xl border border-white/70 bg-white/90 px-5 py-3.5 text-sm font-medium text-ink outline-none transition placeholder:text-ink2/50 focus:border-lav-300 focus:bg-white focus:ring-4 focus:ring-white/60">
+        <button type="submit" class="rounded-2xl bg-ink px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-lav-300/50 transition hover:-translate-y-0.5 hover:bg-lav-500 active:scale-95">
+          Subscribe ✨
+        </button>
+      </form>
+      <p id="newsletterMsg" class="mt-4 hidden text-sm font-bold text-ink"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="mt-6 bg-ink text-white">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2.5">
+          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-blush-400 to-lav-400 font-display text-lg font-bold text-white -rotate-6">iS</span>
+          <span class="font-display text-lg font-bold">IndiaStore<span class="text-lav-300">Tech</span></span>
+        </div>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
+          The soft-pastel tech store made for Indian students and creators. Fair prices, free delivery, zero login drama.
+        </p>
+        <div class="mt-6 flex gap-2">
+          <a href="#" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-xs font-bold transition hover:bg-blush-300 hover:text-ink">IG</a>
+          <a href="#" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-xs font-bold transition hover:bg-blush-300 hover:text-ink">YT</a>
+          <a href="#" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-xs font-bold transition hover:bg-blush-300 hover:text-ink">X</a>
+          <a href="#" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-xs font-bold transition hover:bg-blush-300 hover:text-ink">in</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-display text-sm font-bold uppercase tracking-widest text-lav-300">Shop</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+          <li><a href="#products" class="transition hover:text-white">Audio</a></li>
+          <li><a href="#products" class="transition hover:text-white">Wearables</a></li>
+          <li><a href="#products" class="transition hover:text-white">Desk Setup</a></li>
+          <li><a href="#products" class="transition hover:text-white">Creator Gear</a></li>
+          <li><a href="#campus" class="transition hover:text-white">Bundles</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display text-sm font-bold uppercase tracking-widest text-lav-300">Help</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+          <li><a href="#" class="transition hover:text-white">Track order</a></li>
+          <li><a href="#" class="transition hover:text-white">Returns &amp; refunds</a></li>
+          <li><a href="#" class="transition hover:text-white">Warranty claim</a></li>
+          <li><a href="#" class="transition hover:text-white">Shipping info</a></li>
+          <li><a href="#" class="transition hover:text-white">Contact us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display text-sm font-bold uppercase tracking-widest text-lav-300">Company</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+          <li><a href="#" class="transition hover:text-white">About us</a></li>
+          <li><a href="#" class="transition hover:text-white">Campus ambassadors</a></li>
+          <li><a href="#" class="transition hover:text-white">Blog</a></li>
+          <li><a href="#" class="transition hover:text-white">Careers</a></li>
+          <li><a href="#" class="transition hover:text-white">Privacy policy</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2025 IndiaStoreTech. Made with 💗 in India. Prices in USD, inclusive of GST.</p>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span>UPI</span><span class="text-white/20">·</span>
+        <span>Cards</span><span class="text-white/20">·</span>
+        <span>Net Banking</span><span class="text-white/20">·</span>
+        <span>Cash on Delivery</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ CART OVERLAY + DRAWER ══════════ -->
+<div id="cartOverlay" class="pointer-events-none fixed inset-0 z-[60] bg-ink/45 opacity-0 backdrop-blur-sm transition-opacity duration-300"></div>
+
+<aside id="cartDrawer" class="fixed right-0 top-0 z-[70] flex h-full w-full max-w-[420px] translate-x-full flex-col bg-white shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]" aria-label="Shopping cart">
+
+  <div class="flex items-center justify-between border-b border-blush-100 px-5 py-4">
+    <div>
+      <h3 class="font-display text-lg font-bold">Your bag 🛍️</h3>
+      <p id="cartSubtitle" class="text-xs text-ink2">0 items</p>
+    </div>
+    <button id="closeCart" type="button" class="grid h-9 w-9 place-items-center rounded-full bg-blush-50 text-sm font-bold text-ink2 transition hover:bg-blush-100 hover:text-ink">✕</button>
+  </div>
+
+  <div id="cartItems" class="flex-1 space-y-3 overflow-y-auto px-5 py-4"></div>
+
+  <div class="border-t border-blush-100 px-5 py-5">
+    <div class="flex justify-between text-sm text-ink2">
+      <span>Subtotal</span><span id="cartSubtotal" class="font-bold text-ink">$0</span>
+    </div>
+    <div class="mt-1.5 flex justify-between text-sm text-ink2">
+      <span>Delivery</span><span class="font-bold text-[#12805C]">FREE</span>
+    </div>
+    <div class="mt-1.5 flex justify-between text-sm text-ink2">
+      <span>GST</span><span class="font-bold text-ink">Included</span>
+    </div>
+    <div class="mt-3 flex items-baseline justify-between border-t border-dashed border-blush-100 pt-3 font-display text-xl font-bold">
+      <span>Total</span><span id="cartTotal">$0</span>
+    </div>
+    <button id="checkoutBtn" type="button" class="mt-4 w-full rounded-2xl bg-ink py-3.5 text-sm font-bold text-white transition hover:bg-lav-500 active:scale-[.98]">
+      Checkout securely →
+    </button>
+    <p class="mt-3 text-center text-[11px] text-ink2/70">UPI · Cards · Net Banking · Cash on Delivery</p>
+  </div>
+</aside>
+
+<!-- ══════════ TOAST ══════════ -->
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── CATALOG ───────────── */
+  const PRODUCTS = [
+    { id:'p1', name:'boAt Airdopes 141 ANC Earbuds', brand:'boAt', cat:'Audio', price:1499, mrp:4490, rating:4.5, reviews:'12.4k', emoji:'🎧', tint:'tint-0', tag:'BESTSELLER' },
+    { id:'p2', name:'boAt Rockerz 450 On-Ear Headphones', brand:'boAt', cat:'Audio', price:1299, mrp:3990, rating:4.2, reviews:'8.7k', emoji:'🎵', tint:'tint-1', tag:'STUDENT FAV' },
+    { id:'p3', name:'Noise ColorFit Pro 5 Smartwatch', brand:'Noise', cat:'Wearables', price:2999, mrp:6999, rating:4.3, reviews:'8.1k', emoji:'⌚', tint:'tint-2', tag:'NEW' },
+    { id:'p4', name:'Fastrack Reflex Vox Smartwatch', brand:'Fastrack', cat:'Wearables', price:1999, mrp:4995, rating:4.1, reviews:'5.3k', emoji:'⌚', tint:'tint-3', tag:'TRENDING' },
+    { id:'p5', name:'Zeb-Kronos TKL Mechanical Keyboard', brand:'Zebronics', cat:'Desk Setup', price:1899, mrp:3499, rating:4.4, reviews:'3.2k', emoji:'⌨️', tint:'tint-4', tag:'RGB' },
+    { id:'p6', name:'Ambrane AlumBook Laptop Stand', brand:'Ambrane', cat:'Desk Setup', price:699, mrp:1499, rating:4.3, reviews:'6.7k', emoji:'💻', tint:'tint-5', tag:'DESK' },
+    { id:'p7', name:'Digitek 18" Ring Light + Tripod', brand:'Digitek', cat:'Creator Gear', price:899, mrp:1999, rating:4.6, reviews:'4.4k', emoji:'💡', tint:'tint-6', tag:'CREATOR' },
+    { id:'p8', name:'Maono AU-A04 USB Condenser Mic', brand:'Maono', cat:'Creator Gear', price:2199, mrp:4499, rating:4.5, reviews:'2.9k', emoji:'🎙️', tint:'tint-7', tag:'PODCAST' }
+  ];
+
+  const BUNDLES = [
+    { id:'b-campus', name:'Back-to-Campus Kit', brand:'IndiaStoreTech', cat:'Bundle', price:2999, mrp:5499, rating:4.7, reviews:'1.2k', emoji:'🎒', tint:'tint-2', tag:'KIT', bundle:true },
+    { id:'b-creator', name:'Creator Starter Kit', brand:'IndiaStoreTech', cat:'Bundle', price:2899, mrp:5999, rating:4.8, reviews:'980', emoji:'🎬', tint:'tint-6', tag:'KIT', bundle:true }
+  ];
+
+  const CATALOG = PRODUCTS.concat(BUNDLES);
+  const getProduct = (id) => CATALOG.find(p => p.id === id);
+
+  /* ───────────── STATE ───────────── */
+  let activeCat = 'All';
+  let query = '';
+  const cart = {}; // id -> qty
+
+  /* ───────────── DOM REFS ───────────── */
+  const grid        = document.getElementById('productGrid');
+  const emptyState  = document.getElementById('emptyState');
+  const resultCount = document.getElementById('resultCount');
+  const cartCountEl = document.getElementById('cartCount');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartSubEl   = document.getElementById('cartSubtitle');
+  const subtotalEl  = document.getElementById('cartSubtotal');
+  const totalEl     = document.getElementById('cartTotal');
+  const drawer      = document.getElementById('cartDrawer');
+  const overlay     = document.getElementById('cartOverlay');
+  const toastEl     = document.getElementById('toast');
+  const searchD     = document.getElementById('searchDesktop');
+  const searchM     = document.getElementById('searchMobile');
+
+  const inr = (n) => '$' + Number(n).toLocaleString('en-US');
+
+  /* ───────────── PRODUCT RENDERING ───────────── */
+  function productCard(p) {
+    const off = Math.round((1 - p.price / p.mrp) * 100);
+    return `
+      <article class="pcard">
+        <div class="pcard-media ${p.tint}">
+          <span class="pcard-emoji">${p.emoji}</span>
+          <span class="pcard-off">${off}% OFF</span>
+          <span class="pcard-tag">${p.tag}</span>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">${p.brand}</p>
+          <h3 class="pcard-name">${p.name}</h3>
+          <div class="pcard-rating">
+            <span class="pcard-star">★ ${p.rating}</span>
+            <span>(${p.reviews} reviews)</span>
+          </div>
+          <div class="pcard-price-row">
+            <span class="pcard-price">${inr(p.price)}</span>
+            <span class="pcard-mrp">${inr(p.mrp)}</span>
+          </div>
+          <button class="pcard-btn" type="button" data-add="${p.id}">Add to Cart</button>
+        </div>
+      </article>`;
+  }
+
+  function renderProducts() {
+    const q = query.trim().toLowerCase();
+    const list = PRODUCTS.filter(p => {
+      const matchCat = activeCat === 'All' || p.cat === activeCat;
+      const haystack = (p.name + ' ' + p.brand + ' ' + p.cat + ' ' + p.tag).toLowerCase();
+      const matchQ = !q || haystack.includes(q);
+      return matchCat && matchQ;
+    });
+
+    grid.innerHTML = list.map(productCard).join('');
+    emptyState.classList.toggle('hidden', list.length > 0);
+    grid.classList.toggle('hidden', list.length === 0);
+
+    resultCount.textContent = list.length
+      ? `Showing ${list.length} of ${PRODUCTS.length} gadgets`
+      : 'No matches';
+  }
+
+  /* ───────────── CATEGORY FILTER ───────────── */
+  function setCategory(cat) {
+    activeCat = cat;
+    document.querySelectorAll('.cat-pill[data-cat]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.cat === cat);
+    });
+    renderProducts();
+  }
+
+  /* ───────────── SEARCH ───────────── */
+  function handleSearch(value) {
+    query = value;
+    if (searchD && searchD.value !== value) searchD.value = value;
+    if (searchM && searchM.value !== value) searchM.value = value;
+    renderProducts();
+  }
+
+  [searchD, searchM].forEach(input => {
+    if (!input) return;
+    input.addEventListener('input', (e) => handleSearch(e.target.value));
+  });
+
+  /* ───────────── CART LOGIC ───────────── */
+  function addToCart(id, qty) {
+    qty = qty || 1;
+    const p = getProduct(id);
+    if (!p) return;
+    cart[id] = (cart[id] || 0) + qty;
+    updateCartUI();
+    bumpBadge();
+    showToast(`${p.emoji} ${p.name} added to bag`);
+  }
+
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id] += delta;
+    if (cart[id] <= 0) delete cart[id];
+    updateCartUI();
+  }
+
+  function removeItem(id) {
+    delete cart[id];
+    updateCartUI();
+  }
+
+  function cartEntries() {
+    return Object.keys(cart).filter(id => cart[id] > 0).map(id => ({ p: getProduct(id), qty: cart[id] }))
+      .filter(e => !!e.p);
+  }
+
+  function updateCartUI() {
+    const entries = cartEntries();
+    const totalQty = entries.reduce((s, e) => s + e.qty, 0);
+    const subtotal = entries.reduce((s, e) => s + e.p.price * e.qty, 0);
+
+    // Badge
+    cartCountEl.textContent = totalQty;
+
+    // Subtitle
+    cartSubEl.textContent = totalQty === 0 ? '0 items' : `${totalQty} item${totalQty > 1 ? 's' : ''} in bag`;
+
+    // Items
+    if (entries.length === 0) {
+      cartItemsEl.innerHTML = `
+        <div class="flex h-full flex-col items-center justify-center rounded-[1.75rem] border border-dashed border-lav-200 bg-blush-50/50 px-6 py-14 text-center">
+          <div class="text-5xl">🛒</div>
+          <h4 class="mt-4 font-display text-lg font-bold">Your bag is feeling light</h4>
+          <p class="mt-2 text-sm text-ink2">Add some pastel gadgets and they'll show up right here.</p>
+          <button type="button" id="emptyShopBtn" class="mt-5 rounded-2xl bg-gradient-to-r from-blush-300 to-lav-300 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-lav-200/70 transition hover:from-blush-400 hover:to-lav-400">Browse gadgets</button>
+        </div>`;
+    } else {
+      cartItemsEl.innerHTML = entries.map(({ p, qty }) => {
+        const off = Math.round((1 - p.price / p.mrp) * 100);
+        return `
+        <div class="citem">
+          <div class="citem-thumb ${p.tint}">${p.emoji}</div>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-[13px] font-bold leading-snug">${p.name}</p>
+            <p class="mt-0.5 text-[11px] text-ink2">${p.cat} · ${off}% off</p>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <div class="qty-box">
+                <button type="button" data-delta="-1" data-id="${p.id}" aria-label="Decrease quantity">−</button>
+                <span class="min-w-[16px] text-center text-xs font-bold">${qty}</span>
+                <button type="button" data-delta="1" data-id="${p.id}" aria-label="Increase quantity">+</button>
+              </div>
+              <span class="font-display text-sm font-bold">${inr(p.price * qty)}</span>
+            </div>
+          </div>
+          <button type="button" data-remove="${p.id}" aria-label="Remove item" class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-[11px] font-bold text-ink2 transition hover:bg-blush-100 hover:text-blush-500">✕</button>
+        </div>`;
+      }).join('');
+    }
+
+    subtotalEl.textContent = inr(subtotal);
+    totalEl.textContent = inr(subtotal);
+  }
+
+  function bumpBadge() {
+    cartCountEl.classList.remove('pop');
+    void cartCountEl.offsetWidth;
+    cartCountEl.classList.add('pop');
+  }
+
+  /* ───────────── DRAWER ───────────── */
+  function openCart() {
+    overlay.classList.remove('pointer-events-none');
+    overlay.classList.add('opacity-100');
+    drawer.classList.remove('translate-x-full');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    overlay.classList.add('pointer-events-none');
+    overlay.classList.remove('opacity-100');
+    drawer.classList.add('translate-x-full');
+    document.body.style.overflow = '';
+  }
+
+  /* ───────────── TOAST ───────────── */
+  let toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  /* ───────────── GLOBAL CLICK DELEGATION ───────────── */
+  document.addEventListener('click', function (e) {
+    // Category pills & tiles
+    const catBtn = e.target.closest('[data-cat]');
+    if (catBtn && catBtn.dataset.cat) {
+      setCategory(catBtn.dataset.cat);
+      if (catBtn.dataset.scroll === 'true') {
+        const target = document.getElementById('products');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+
+    // Add to cart
+    const addBtn = e.target.closest('[data-add]');
+    if (addBtn) {
+      addToCart(addBtn.dataset.add, 1);
+      const original = addBtn.textContent;
+      if (!addBtn.dataset.locked) {
+        addBtn.dataset.locked = '1';
+        const prev = addBtn.dataset.original || original;
+        addBtn.dataset.original = prev;
+        addBtn.textContent = 'Added ✓';
+        setTimeout(() => {
+          addBtn.textContent = prev;
+          delete addBtn.dataset.locked;
+        }, 1100);
+      }
+      return;
+    }
+
+    // Quantity controls
+    const qtyBtn = e.target.closest('[data-delta]');
+    if (qtyBtn) {
+      changeQty(qtyBtn.dataset.id, parseInt(qtyBtn.dataset.delta, 10));
+      return;
+    }
+
+    // Remove item
+    const rmBtn = e.target.closest('[data-remove]');
+    if (rmBtn) {
+      removeItem(rmBtn.dataset.remove);
+      return;
+    }
+
+    // Empty-cart shop button
+    if (e.target.id === 'emptyShopBtn') {
+      closeCart();
+      const target = document.getElementById('products');
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 250);
+      return;
+    }
+  });
+
+  /* ───────────── DIRECT LISTENERS ───────────── */
+  document.getElementById('cartBtn').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCart();
+  });
+
+  document.getElementById('checkoutBtn').addEventListener('click', function () {
+    const entries = cartEntries();
+    if (entries.length === 0) {
+      showToast('Your bag is empty — add something first 🛍️');
+      return;
+    }
+    const total = entries.reduce((s, e) => s + e.p.price * e.qty, 0);
+    showToast(`Demo checkout · ${inr(total)} payable 🎉`);
+  });
+
+  document.getElementById('clearFilters').addEventListener('click', function () {
+    query = '';
+    if (searchD) searchD.value = '';
+    if (searchM) searchM.value = '';
+    setCategory('All');
+  });
+
+  document.getElementById('newsletterForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const input = document.getElementById('newsletterEmail');
+    const msg = document.getElementById('newsletterMsg');
+    const value = (input.value || '').trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    msg.classList.remove('hidden');
+    if (!valid) {
+      msg.textContent = 'Hmm, that email looks off — try again 🙈';
+      input.focus();
+      return;
+    }
+    msg.textContent = `You're in! 🎉 Check ${value} for your $100 off code.`;
+    input.value = '';
+  });
+
+  /* ───────────── REVEAL ON SCROLL ───────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  /* ───────────── INIT ───────────── */
+  renderProducts();
+  updateCartUI();
+
+})();
+</script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111827;color:#fff;padding:10px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)">Demo theme by IndiaStoreTech — sample products &amp; prices. <a href="/quote.html" style="color:#facc15;text-decoration:none">Get yours &rarr;</a> &middot; <a href="/intelligence/index.html" style="color:#93c5fd;text-decoration:none">All demos</a></div></body>
+</html>

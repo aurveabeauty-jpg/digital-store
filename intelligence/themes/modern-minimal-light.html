@@ -1,0 +1,993 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndiaStoreTech — Modern Minimal Light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { 50:'#F4F7FC', 100:'#E6EDF8', 200:'#C9D8EE', 300:'#9CB4D8', 600:'#1E3C6E', 700:'#16305A', 800:'#102546', 900:'#0B1F3A' },
+        saffron: { 50:'#FFF7ED', 100:'#FFEBD6', 200:'#FFD6AD', 400:'#FFAD5C', 500:'#FF9933', 600:'#F0801A' }
+      },
+      fontFamily: {
+        sans: ['Inter','ui-sans-serif','system-ui','sans-serif'],
+        display: ['"Plus Jakarta Sans"','Inter','sans-serif']
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(11,31,58,.04), 0 10px 26px -16px rgba(11,31,58,.18)',
+        soft: '0 18px 45px -22px rgba(11,31,58,.35)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{-webkit-font-smoothing:antialiased;}
+  .clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+  .header-scrolled{box-shadow:0 10px 30px -20px rgba(11,31,58,.45);}
+
+  /* Offer marquee */
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .marquee-track{animation:marquee 34s linear infinite;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* Nav links */
+  .nav-cat{position:relative;padding:.85rem .8rem;font-size:.875rem;font-weight:500;color:#64748b;transition:color .2s;white-space:nowrap;}
+  .nav-cat::after{content:'';position:absolute;left:.8rem;right:.8rem;bottom:.45rem;height:2px;border-radius:2px;background:#FF9933;transform:scaleX(0);transform-origin:left;transition:transform .3s ease;}
+  .nav-cat:hover{color:#0B1F3A;}
+  .nav-cat:hover::after,.nav-cat.active::after{transform:scaleX(1);}
+  .nav-cat.active{color:#0B1F3A;font-weight:600;}
+
+  /* Filter chips */
+  .chip{border-radius:9999px;border:1px solid #e2e8f0;background:#fff;padding:.5rem 1rem;font-size:.8125rem;font-weight:600;color:#475569;transition:all .22s ease;white-space:nowrap;}
+  .chip:hover{border-color:#0B1F3A;color:#0B1F3A;}
+  .chip.active{background:#0B1F3A;border-color:#0B1F3A;color:#fff;}
+
+  /* Mobile menu items */
+  .m-cat{border-radius:.75rem;border:1px solid #eef2f7;background:#f8fafc;padding:.75rem 1rem;text-align:left;font-size:.875rem;font-weight:600;color:#0B1F3A;transition:all .2s;}
+  .m-cat.active{background:#0B1F3A;border-color:#0B1F3A;color:#fff;}
+
+  /* Cart badge pop */
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(1)}}
+  .pop{animation:pop .42s ease;}
+
+  /* Drawer */
+  .drawer{transition:transform .42s cubic-bezier(.22,1,.36,1);}
+
+  /* Floating hero cards */
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .floaty{animation:floaty 6s ease-in-out infinite;}
+  .floaty-slow{animation:floaty 8s ease-in-out infinite reverse;}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .marquee-track{animation:none}
+    .floaty,.floaty-slow{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script></head>
+<body class="bg-white font-sans text-slate-600">
+
+<!-- ================= OFFER BAR ================= -->
+<div class="bg-navy-900 text-white">
+  <div class="marquee mx-auto max-w-[1600px] overflow-hidden py-2.5">
+    <div id="offerTrack" class="marquee-track flex w-max items-center text-[12px] font-medium tracking-wide sm:text-[13px]"></div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader" class="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur-xl transition-shadow duration-300">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center gap-3 sm:gap-6">
+      <!-- Logo -->
+      <a href="#" class="flex shrink-0 items-center gap-2.5">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-navy-900 font-display text-sm font-extrabold text-white">IS</span>
+        <span class="font-display text-base font-extrabold tracking-tight text-navy-900 sm:text-lg">India<span class="text-saffron-500">Store</span>Tech</span>
+      </a>
+
+      <!-- Desktop search -->
+      <form class="search-form hidden flex-1 md:block">
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input type="search" class="search-input w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-navy-900/20 focus:bg-white focus:ring-4 focus:ring-navy-900/5" placeholder="Search headphones, laptops, smartwatches…" aria-label="Search products">
+        </div>
+      </form>
+
+      <!-- Actions -->
+      <div class="ml-auto flex items-center gap-1 sm:gap-2">
+        <button class="hidden h-10 w-10 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-navy-900 sm:grid" aria-label="Wishlist">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3 4.4 4.4 0 0 1 7.5 3C19.5 15.4 12 20 12 20z"/></svg>
+        </button>
+        <button id="cartBtn" class="relative grid h-10 w-10 place-items-center rounded-xl bg-navy-900 text-white transition hover:bg-navy-800" aria-label="Open cart">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.2l2.6 11.2h10.4l2.3-8.2H6.2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg>
+          <span id="cartBadge" class="absolute -right-1.5 -top-1.5 grid h-5 min-w-[20px] place-items-center rounded-full bg-saffron-500 px-1 text-[11px] font-extrabold text-navy-900">0</span>
+        </button>
+        <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-xl text-navy-900 transition hover:bg-slate-100 md:hidden" aria-label="Menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile search -->
+    <form class="search-form pb-3 md:hidden">
+      <div class="relative">
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input type="search" class="search-input w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-navy-900/20 focus:bg-white focus:ring-4 focus:ring-navy-900/5" placeholder="Search products…" aria-label="Search products">
+      </div>
+    </form>
+  </div>
+
+  <!-- Desktop nav -->
+  <div class="hidden border-t border-slate-100 md:block">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav class="no-scrollbar flex items-center gap-1 overflow-x-auto">
+        <button class="nav-cat active" data-cat="all">All Products</button>
+        <button class="nav-cat" data-cat="audio">Audio</button>
+        <button class="nav-cat" data-cat="mobile">Mobiles</button>
+        <button class="nav-cat" data-cat="laptops">Laptops</button>
+        <button class="nav-cat" data-cat="wearables">Wearables</button>
+        <button class="nav-cat" data-cat="gaming">Gaming</button>
+        <button class="nav-cat" data-cat="home">Home &amp; Living</button>
+        <button class="nav-cat" data-cat="accessories">Accessories</button>
+        <span class="ml-auto hidden shrink-0 py-3 pl-6 text-xs text-slate-400 lg:block">Free delivery in India · COD available</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden border-t border-slate-100 bg-white px-4 py-3 md:hidden">
+    <div class="grid grid-cols-2 gap-2">
+      <button class="m-cat active" data-cat="all">All Products</button>
+      <button class="m-cat" data-cat="audio">Audio</button>
+      <button class="m-cat" data-cat="mobile">Mobiles</button>
+      <button class="m-cat" data-cat="laptops">Laptops</button>
+      <button class="m-cat" data-cat="wearables">Wearables</button>
+      <button class="m-cat" data-cat="gaming">Gaming</button>
+      <button class="m-cat" data-cat="home">Home &amp; Living</button>
+      <button class="m-cat" data-cat="accessories">Accessories</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full bg-saffron-100 opacity-70 blur-3xl"></div>
+  <div class="pointer-events-none absolute -right-10 -top-10 h-96 w-96 rounded-full bg-navy-50 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+    <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+      <!-- Copy -->
+      <div class="reveal">
+        <span class="inline-flex items-center gap-2 rounded-full border border-saffron-100 bg-saffron-50 px-3 py-1.5 text-xs font-semibold text-saffron-600">
+          <span class="h-1.5 w-1.5 rounded-full bg-saffron-500"></span> Festive Sale · Up to 60% off
+        </span>
+        <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-navy-900 sm:text-5xl lg:text-6xl">
+          Smart tech,<br>
+          <span class="relative inline-block">Indian prices.
+            <svg class="absolute -bottom-2 left-0 h-3 w-full text-saffron-400" preserveAspectRatio="none" viewBox="0 0 300 12"><path d="M2 8C60 2 140 2 298 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          </span>
+        </h1>
+        <p class="mt-7 max-w-lg text-base leading-relaxed text-slate-500 sm:text-lg">
+          From noise-cancelling headphones to everyday laptops — 100% genuine products, GST invoices, No-Cost EMI and doorstep delivery across India.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#deals" class="rounded-xl bg-saffron-500 px-6 py-3.5 text-sm font-bold text-navy-900 shadow-lg shadow-saffron-500/30 transition hover:bg-saffron-600 hover:text-white active:scale-[.98]">Shop Deals →</a>
+          <a href="#categories" class="rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-navy-900 transition hover:border-navy-900/20 hover:bg-slate-50 active:scale-[.98]">Browse Categories</a>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-500">
+          <span class="flex items-center gap-2"><svg class="h-4 w-4 text-saffron-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3.5 3.5v3h-7.5z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="17" cy="18.5" r="1.7"/></svg> Free delivery</span>
+          <span class="flex items-center gap-2"><svg class="h-4 w-4 text-saffron-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 19 6v5.4c0 4.6-3 8.3-7 10.2-4-1.9-7-5.6-7-10.2V6z"/><path d="m9 11.8 2.1 2.1L15.2 10"/></svg> 1-year warranty</span>
+          <span class="flex items-center gap-2"><svg class="h-4 w-4 text-saffron-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.4"/></svg> Cash on delivery</span>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none" style="transition-delay:120ms">
+        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 p-7 shadow-[0_36px_70px_-32px_rgba(11,31,58,.6)] sm:p-9">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-saffron-500/25 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-12 h-56 w-56 rounded-full bg-blue-400/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -right-6 top-4 h-44 w-44 text-white/10 sm:h-56 sm:w-56">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.6" y="14" width="4.6" height="7" rx="2.3"/><rect x="16.8" y="14" width="4.6" height="7" rx="2.3"/></svg>
+          </div>
+          <div class="relative">
+            <span class="inline-block rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-saffron-400">Top pick this week</span>
+            <h3 class="mt-4 font-display text-2xl font-extrabold text-white sm:text-3xl">Aurex Studio Pro ANC</h3>
+            <p class="mt-2 max-w-xs text-sm leading-relaxed text-white/60">40-hour battery, hybrid noise cancellation and sound tuned for Indian playlists.</p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <span class="font-display text-3xl font-extrabold text-white">$7,999</span>
+              <span class="text-sm text-white/40 line-through">$12,999</span>
+              <span class="rounded-full bg-saffron-500 px-2.5 py-1 text-[11px] font-extrabold text-navy-900">38% off</span>
+            </div>
+            <button data-add="p1" class="mt-6 w-max rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy-900 transition hover:bg-saffron-500 active:scale-[.98]">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="floaty absolute -bottom-6 -left-3 flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 pr-5 shadow-soft sm:-left-7">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-green-50 text-green-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3.5 3.5v3h-7.5z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="17" cy="18.5" r="1.7"/></svg>
+          </span>
+          <div>
+            <p class="text-xs font-bold text-navy-900">Delivered in 2–4 days</p>
+            <p class="text-[11px] text-slate-400">19,000+ pincodes</p>
+          </div>
+        </div>
+
+        <div class="floaty-slow absolute -right-2 top-8 rounded-2xl border border-slate-100 bg-white px-4 py-3 text-center shadow-soft sm:-right-5">
+          <p class="font-display text-lg font-extrabold text-navy-900">4.8★</p>
+          <p class="text-[11px] text-slate-400">1.2L+ customers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY TILES ================= -->
+<section id="categories" class="scroll-mt-32 py-14 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">Shop by category</p>
+        <h2 class="mt-2 font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">Find your next upgrade</h2>
+      </div>
+      <a href="#products" class="text-sm font-semibold text-navy-900 transition hover:text-saffron-600">View all products →</a>
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <button data-cat="audio" class="cat-tile reveal group flex flex-col items-center gap-3 rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:border-saffron-100 hover:shadow-soft">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy-50 text-navy-900 transition group-hover:bg-saffron-50 group-hover:text-saffron-600">
+          <span class="h-7 w-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.6" y="14" width="4.6" height="7" rx="2.3"/><rect x="16.8" y="14" width="4.6" height="7" rx="2.3"/></svg></span>
+        </span>
+        <span class="font-display text-sm font-bold text-navy-900">Audio</span>
+        <span class="text-[11px] text-slate-400">128 products</span>
+      </button>
+
+      <button data-cat="mobile" class="cat-tile reveal group flex flex-col items-center gap-3 rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:border-saffron-100 hover:shadow-soft" style="transition-delay:60ms">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy-50 text-navy-900 transition group-hover:bg-saffron-50 group-hover:text-saffron-600">
+          <span class="h-7 w-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.8 18.6h2.4M10.2 5.5h3.6"/></svg></span>
+        </span>
+        <span class="font-display text-sm font-bold text-navy-900">Mobiles</span>
+        <span class="text-[11px] text-slate-400">64 products</span>
+      </button>
+
+      <button data-cat="laptops" class="cat-tile reveal group flex flex-col items-center gap-3 rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:border-saffron-100 hover:shadow-soft" style="transition-delay:120ms">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy-50 text-navy-900 transition group-hover:bg-saffron-50 group-hover:text-saffron-600">
+          <span class="h-7 w-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10" rx="2"/><path d="M2.5 18.5h19"/></svg></span>
+        </span>
+        <span class="font-display text-sm font-bold text-navy-900">Laptops</span>
+        <span class="text-[11px] text-slate-400">42 products</span>
+      </button>
+
+      <button data-cat="wearables" class="cat-tile reveal group flex flex-col items-center gap-3 rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:border-saffron-100 hover:shadow-soft" style="transition-delay:180ms">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy-50 text-navy-900 transition group-hover:bg-saffron-50 group-hover:text-saffron-600">
+          <span class="h-7 w-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="3.2"/><path d="M9.5 6.5 9 3h6l-.5 3.5M9.5 17.5 9 21h6l-.5-3.5"/><path d="M12 9.8v2.6l1.7 1.1"/></svg></span>
+        </span>
+        <span class="font-display text-sm font-bold text-navy-900">Wearables</span>
+        <span class="text-[11px] text-slate-400">37 products</span>
+      </button>
+
+      <button data-cat="gaming" class="cat-tile reveal group flex flex-col items-center gap-3 rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:border-saffron-100 hover:shadow-soft" style="transition-delay:240ms">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy-50 text-navy-900 transition group-hover:bg-saffron-50 group-hover:text-saffron-600">
+          <span class="h-7 w-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="3"/><path d="M6.5 10.5h.01M9.5 10.5h.01M12.5 10.5h.01M15.5 10.5h.01M18 10.5h.01M8 14h8"/></svg></span>
+        </span>
+        <span class="font-display text-sm font-bold text-navy-900">Gaming</span>
+        <span class="text-[11px] text-slate-400">86 products</span>
+      </button>
+
+      <button data-cat="home" class="cat-tile reveal group flex flex-col items-center gap-3 rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:border-saffron-100 hover:shadow-soft" style="transition-delay:300ms">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-navy-50 text-navy-900 transition group-hover:bg-saffron-50 group-hover:text-saffron-600">
+          <span class="h-7 w-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="3"/><circle cx="8" cy="12" r="2.2"/><path d="M13.5 10.5h5M13.5 13.5h3"/></svg></span>
+        </span>
+        <span class="font-display text-sm font-bold text-navy-900">Home &amp; Living</span>
+        <span class="text-[11px] text-slate-400">51 products</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED PRODUCTS ================= -->
+<section id="products" class="scroll-mt-32 bg-slate-50/70 py-14 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">Featured</p>
+        <h2 class="mt-2 font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">Handpicked tech, honest prices</h2>
+      </div>
+      <p id="resultCount" class="text-sm text-slate-400">Showing 8 products</p>
+    </div>
+
+    <!-- Filter chips -->
+    <div class="no-scrollbar mt-7 flex gap-2 overflow-x-auto pb-1">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="audio">Audio</button>
+      <button class="chip" data-cat="mobile">Mobiles</button>
+      <button class="chip" data-cat="laptops">Laptops</button>
+      <button class="chip" data-cat="wearables">Wearables</button>
+      <button class="chip" data-cat="gaming">Gaming</button>
+      <button class="chip" data-cat="home">Home &amp; Living</button>
+      <button class="chip" data-cat="accessories">Accessories</button>
+    </div>
+
+    <div id="productGrid" class="mt-7 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"></div>
+
+    <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center">
+      <p class="font-display text-lg font-bold text-navy-900">No products found</p>
+      <p class="mt-2 text-sm text-slate-400">Try a different search term or category.</p>
+      <button id="clearFilters" class="mt-5 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800">Clear filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEALS ================= -->
+<section id="deals" class="relative scroll-mt-32 overflow-hidden bg-navy-900 py-14 sm:py-20">
+  <div class="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-saffron-500/15 blur-3xl"></div>
+  <div class="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="reveal">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-500">Limited time</p>
+        <h2 class="mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">Deals of the day</h2>
+        <p class="mt-2 max-w-md text-sm text-white/60">Prices reset at midnight. Grab them before the timer runs out.</p>
+      </div>
+      <div class="reveal flex items-center gap-3" style="transition-delay:80ms">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">Ends in</span>
+        <div class="flex gap-2">
+          <div class="grid h-14 w-14 place-items-center rounded-xl bg-white/10">
+            <span id="cdH" class="font-display text-lg font-extrabold leading-none text-white">00</span>
+            <span class="mt-1 text-[9px] uppercase tracking-wider text-white/45">hrs</span>
+          </div>
+          <div class="grid h-14 w-14 place-items-center rounded-xl bg-white/10">
+            <span id="cdM" class="font-display text-lg font-extrabold leading-none text-white">00</span>
+            <span class="mt-1 text-[9px] uppercase tracking-wider text-white/45">min</span>
+          </div>
+          <div class="grid h-14 w-14 place-items-center rounded-xl bg-saffron-500">
+            <span id="cdS" class="font-display text-lg font-extrabold leading-none text-navy-900">00</span>
+            <span class="mt-1 text-[9px] uppercase tracking-wider text-navy-900/60">sec</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dealGrid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="py-14 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">Why IndiaStoreTech</p>
+      <h2 class="mt-2 font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">Built for shoppers across India</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-500">Genuine products, transparent pricing and support that actually answers — that's the promise.</p>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="reveal rounded-2xl border border-slate-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-50 text-navy-900">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3.5 3.5v3h-7.5z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="17" cy="18.5" r="1.7"/></svg>
+        </span>
+        <h3 class="mt-4 font-display text-base font-bold text-navy-900">Free delivery in India</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-500">Zero shipping charges on orders above $499. Delivered to 19,000+ pincodes in 2–4 working days.</p>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft" style="transition-delay:80ms">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-50 text-navy-900">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.8h19M6.5 14.5h3"/></svg>
+        </span>
+        <h3 class="mt-4 font-display text-base font-bold text-navy-900">No-Cost EMI</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-500">Split your purchase into easy EMIs starting at $999/month on all major credit and debit cards.</p>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft" style="transition-delay:160ms">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-50 text-navy-900">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 19 6v5.4c0 4.6-3 8.3-7 10.2-4-1.9-7-5.6-7-10.2V6z"/><path d="m9 11.8 2.1 2.1L15.2 10"/></svg>
+        </span>
+        <h3 class="mt-4 font-display text-base font-bold text-navy-900">1-year warranty</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-500">Every product is 100% genuine, factory sealed and backed by a 12-month brand warranty.</p>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft" style="transition-delay:240ms">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-50 text-navy-900">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.4"/><path d="M6 10v4M18 10v4"/></svg>
+        </span>
+        <h3 class="mt-4 font-display text-base font-bold text-navy-900">Cash on delivery</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-500">Pay at your doorstep — COD is available on 19,000+ pincodes with zero advance payment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="bg-slate-50/70 py-14 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">Testimonials</p>
+      <h2 class="mt-2 font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">Loved by 1.2 lakh+ shoppers</h2>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <figure class="reveal flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+        <div class="flex gap-0.5 text-saffron-500">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+        </div>
+        <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-600">"Ordered the Aurex headphones on a Tuesday and they reached me in Pune on Thursday — box sealed, GST invoice in my inbox. The sound is genuinely better than what I paid."</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-navy-900 font-display text-xs font-bold text-white">AS</span>
+          <span>
+            <span class="block text-sm font-bold text-navy-900">Ananya Sharma</span>
+            <span class="block text-xs text-slate-400">Pune, Maharashtra</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft" style="transition-delay:90ms">
+        <div class="flex gap-0.5 text-saffron-500">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+        </div>
+        <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-600">"The No-Cost EMI made the VayuBook laptop affordable for my startup. Support replied on WhatsApp within minutes when I asked for the invoice copy."</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-navy-900 font-display text-xs font-bold text-white">RV</span>
+          <span>
+            <span class="block text-sm font-bold text-navy-900">Rohit Verma</span>
+            <span class="block text-xs text-slate-400">Bengaluru, Karnataka</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft" style="transition-delay:180ms">
+        <div class="flex gap-0.5 text-saffron-500">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+          <svg class="h-4 w-4 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.4L12 17.5 6.2 20.5l1.1-6.4L2.6 9.5l6.5-1z"/></svg>
+        </div>
+        <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-600">"I was sceptical about buying electronics online, but COD plus a 7-day return policy convinced me. The watch arrived a day early and works perfectly."</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-navy-900 font-display text-xs font-bold text-white">MI</span>
+          <span>
+            <span class="block text-sm font-bold text-navy-900">Mohammed Irfan</span>
+            <span class="block text-xs text-slate-400">Hyderabad, Telangana</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="py-14 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-900 to-navy-700 px-6 py-12 sm:px-12 sm:py-14">
+      <div class="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-saffron-500/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-0 h-64 w-64 rounded-full bg-blue-400/15 blur-3xl"></div>
+
+      <div class="relative grid gap-8 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h2 class="font-display text-2xl font-extrabold text-white sm:text-3xl">Get $500 off your first order</h2>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-white/60">Join 1.2 lakh+ subscribers for early access to product drops, festive sales and member-only prices. No spam, unsubscribe anytime.</p>
+        </div>
+        <div>
+          <form id="newsletterForm" class="flex flex-col gap-3 sm:flex-row">
+            <input id="newsEmail" type="email" required placeholder="you@example.com" aria-label="Email address" class="flex-1 rounded-xl border border-white/10 bg-white/10 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-saffron-500 focus:bg-white/15">
+            <button type="submit" class="rounded-xl bg-saffron-500 px-6 py-3.5 text-sm font-bold text-navy-900 transition hover:bg-white active:scale-[.98]">Subscribe</button>
+          </form>
+          <p id="newsMsg" class="mt-3 hidden text-sm font-semibold text-saffron-400">🎉 Thanks! Your $500 coupon is on its way to your inbox.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-navy-900 text-white">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2.5">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-white font-display text-sm font-extrabold text-navy-900">IS</span>
+          <span class="font-display text-lg font-extrabold tracking-tight text-white">India<span class="text-saffron-500">Store</span>Tech</span>
+        </div>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/50">India's clean, honest tech store — genuine products, GST invoices, No-Cost EMI and delivery to 19,000+ pincodes.</p>
+        <div class="mt-5 space-y-1.5 text-sm text-white/50">
+          <p>support@indiastoretech.in</p>
+          <p>+91 80 4000 1234 · Mon–Sat, 9am–8pm IST</p>
+          <p>Bengaluru, Karnataka 560001</p>
+        </div>
+        <div class="mt-6 flex gap-2">
+          <a href="#" aria-label="Instagram" class="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-white/60 transition hover:bg-saffron-500 hover:text-navy-900">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter" class="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-white/60 transition hover:bg-saffron-500 hover:text-navy-900">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 3H21l-6.5 7.4L22 21h-6l-4.3-5.7L6.8 21H4.7l6.9-7.9L3 3h6.2l4 5.3zM17.6 19.2h1.2L7.1 4.7H5.8z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-white/60 transition hover:bg-saffron-500 hover:text-navy-900">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">Shop</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/50">
+          <li><button data-cat="audio" class="transition hover:text-saffron-500">Audio</button></li>
+          <li><button data-cat="mobile" class="transition hover:text-saffron-500">Mobiles</button></li>
+          <li><button data-cat="laptops" class="transition hover:text-saffron-500">Laptops</button></li>
+          <li><button data-cat="wearables" class="transition hover:text-saffron-500">Wearables</button></li>
+          <li><button data-cat="gaming" class="transition hover:text-saffron-500">Gaming</button></li>
+          <li><button data-cat="accessories" class="transition hover:text-saffron-500">Accessories</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">Help</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/50">
+          <li><a href="#" class="transition hover:text-saffron-500">Track your order</a></li>
+          <li><a href="#" class="transition hover:text-saffron-500">Returns &amp; refunds</a></li>
+          <li><a href="#" class="transition hover:text-saffron-500">Warranty claims</a></li>
+          <li><a href="#" class="transition hover:text-saffron-500">EMI options</a></li>
+          <li><a href="#" class="transition hover:text-saffron-500">Contact support</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">Company</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/50">
+          <li><a href="#" class="transition hover:text-saffron-500">About us</a></li>
+          <li><a href="#" class="transition hover:text-saffron-500">Careers</a></li>
+          <li><a href="#" class="transition hover:text-saffron-500">Sell with us</a></li>
+          <li><a href="#" class="transition hover:text-saffron-500">Blog</a></li>
+          <li><a href="#" class="transition hover:text-saffron-500">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs text-white/35">© 2025 IndiaStoreTech Pvt. Ltd. All rights reserved. GSTIN 29ABCDE1234F1Z5</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white/55">UPI</span>
+        <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white/55">Visa</span>
+        <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white/55">Mastercard</span>
+        <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white/55">RuPay</span>
+        <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white/55">Net Banking</span>
+        <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white/55">COD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div id="overlay" class="pointer-events-none fixed inset-0 z-50 bg-navy-900/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-300"></div>
+
+<aside id="drawer" class="drawer fixed right-0 top-0 z-[60] flex h-full w-full translate-x-full flex-col bg-white shadow-2xl sm:w-[420px]" aria-label="Shopping cart">
+  <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+    <h2 class="font-display text-lg font-extrabold text-navy-900">Your Cart <span id="drawerCount" class="font-medium text-slate-400"></span></h2>
+    <button id="closeCart" class="grid h-9 w-9 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-navy-900" aria-label="Close cart">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div id="cartItems" class="flex-1 overflow-y-auto px-5 py-4"></div>
+
+  <div id="cartFooter" class="hidden border-t border-slate-100 px-5 py-4">
+    <div class="space-y-2 text-sm">
+      <div class="flex justify-between">
+        <span class="text-slate-500">Subtotal (MRP)</span>
+        <span id="sumMrp" class="text-slate-400 line-through"></span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">Discount</span>
+        <span id="sumSavings" class="font-semibold text-green-600"></span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">Delivery</span>
+        <span id="sumDelivery" class="font-semibold text-navy-900"></span>
+      </div>
+      <div class="mt-3 flex items-baseline justify-between border-t border-dashed border-slate-200 pt-3">
+        <span class="font-display text-base font-bold text-navy-900">Total</span>
+        <span id="sumTotal" class="font-display text-xl font-extrabold text-navy-900"></span>
+      </div>
+    </div>
+    <button data-checkout class="mt-4 w-full rounded-xl bg-saffron-500 px-4 py-3.5 text-sm font-bold text-navy-900 transition hover:bg-saffron-600 hover:text-white active:scale-[.98]">Proceed to Checkout</button>
+    <p class="mt-2 text-center text-[11px] text-slate-400">Secure payments · UPI, Cards, Net Banking &amp; COD</p>
+  </div>
+</aside>
+
+<!-- ================= TOAST ================= -->
+<div id="toast" role="status" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 translate-y-4 rounded-xl bg-navy-900 px-4 py-3 text-sm font-semibold text-white opacity-0 shadow-xl transition-all duration-300"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- ICONS ---------------- */
+  const svg = (inner) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-full w-full">' + inner + '</svg>';
+
+  const I = {
+    headphones: svg('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.6" y="14" width="4.6" height="7" rx="2.3"/><rect x="16.8" y="14" width="4.6" height="7" rx="2.3"/>'),
+    earbuds: svg('<circle cx="6.5" cy="7" r="3.2"/><path d="M6.5 10.2v7.3"/><circle cx="17.5" cy="7" r="3.2"/><path d="M17.5 10.2v7.3"/>'),
+    watch: svg('<rect x="6.5" y="6.5" width="11" height="11" rx="3.2"/><path d="M9.5 6.5 9 3h6l-.5 3.5M9.5 17.5 9 21h6l-.5-3.5"/><path d="M12 9.8v2.6l1.7 1.1"/>'),
+    laptop: svg('<rect x="4.5" y="5" width="15" height="10" rx="2"/><path d="M2.5 18.5h19"/>'),
+    phone: svg('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.8 18.6h2.4M10.2 5.5h3.6"/>'),
+    powerbank: svg('<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M12.8 7.5 10.2 12.4h3.4l-2.4 4.6"/>'),
+    keyboard: svg('<rect x="2.5" y="6.5" width="19" height="11" rx="3"/><path d="M6.5 10.5h.01M9.5 10.5h.01M12.5 10.5h.01M15.5 10.5h.01M18 10.5h.01M8 14h8"/>'),
+    projector: svg('<rect x="2.5" y="7" width="19" height="10" rx="3"/><circle cx="8" cy="12" r="2.2"/><path d="M13.5 10.5h5M13.5 13.5h3"/>'),
+    cart: svg('<path d="M2.5 3.5h2.2l2.6 11.2h10.4l2.3-8.2H6.2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/>'),
+    trash: svg('<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7"/>')
+  };
+
+  /* ---------------- DATA ---------------- */
+  const products = [
+    { id:'p1', name:'Aurex Studio Pro ANC Headphones', brand:'Aurex', cat:'audio', price:7999, mrp:12999, rating:4.6, reviews:1284, icon:'headphones', tag:'Bestseller', sold:68 },
+    { id:'p2', name:'Pulse Buds Air 3 TWS Earbuds', brand:'Pulse', cat:'audio', price:2299, mrp:4999, rating:4.4, reviews:3402, icon:'earbuds', tag:'Trending', sold:76 },
+    { id:'p3', name:'Nova Watch Series 7 · AMOLED', brand:'Nova', cat:'wearables', price:4499, mrp:7999, rating:4.5, reviews:918, icon:'watch', tag:'New', sold:82 },
+    { id:'p4', name:'VayuBook Air 14 · 16GB / 512GB', brand:'Vayu', cat:'laptops', price:64990, mrp:79990, rating:4.7, reviews:412, icon:'laptop', tag:'', sold:41 },
+    { id:'p5', name:'Mitra X5 5G Smartphone · 8/128GB', brand:'Mitra', cat:'mobile', price:15999, mrp:21999, rating:4.3, reviews:2765, icon:'phone', tag:'Hot', sold:74 },
+    { id:'p6', name:'Tejas 20000mAh 65W Power Bank', brand:'Tejas', cat:'accessories', price:2799, mrp:4499, rating:4.5, reviews:1560, icon:'powerbank', tag:'', sold:55 },
+    { id:'p7', name:'Kigen K87 Mechanical Keyboard RGB', brand:'Kigen', cat:'gaming', price:3499, mrp:5999, rating:4.6, reviews:734, icon:'keyboard', tag:'Gamer pick', sold:63 },
+    { id:'p8', name:'Drishti 4K Mini Projector', brand:'Drishti', cat:'home', price:18999, mrp:27999, rating:4.4, reviews:288, icon:'projector', tag:'', sold:48 }
+  ];
+
+  const dealIds = ['p1','p3','p5'];
+
+  /* ---------------- HELPERS ---------------- */
+  const inr = n => '$' + Number(n).toLocaleString('en-US');
+  const off = p => Math.round((1 - p.price / p.mrp) * 100);
+  const byId = id => products.find(p => p.id === id);
+
+  let activeCat = 'all';
+  let query = '';
+  let cart = {};
+
+  const $ = sel => document.querySelector(sel);
+  const grid = $('#productGrid');
+  const dealGrid = $('#dealGrid');
+  const emptyState = $('#emptyState');
+  const resultCount = $('#resultCount');
+  const cartBadge = $('#cartBadge');
+  const cartItemsEl = $('#cartItems');
+  const cartFooter = $('#cartFooter');
+  const drawerCount = $('#drawerCount');
+  const drawer = $('#drawer');
+  const overlay = $('#overlay');
+  const toastEl = $('#toast');
+
+  /* ---------------- OFFER MARQUEE ---------------- */
+  const offers = [
+    'Free shipping across India on orders above $499',
+    'No-Cost EMI starting at $999/month',
+    'Extra 10% off with code <span class="font-bold text-saffron-400">INDIA10</span> on UPI &amp; Cards',
+    'COD available in 19,000+ pincodes',
+    '7-day easy returns · 1-year brand warranty'
+  ];
+  const offerHTML = offers.map(o =>
+    '<span class="flex items-center gap-2 whitespace-nowrap pr-10"><span class="text-saffron-500">✦</span>' + o + '</span>'
+  ).join('');
+  $('#offerTrack').innerHTML = offerHTML + offerHTML;
+
+  /* ---------------- PRODUCT CARD ---------------- */
+  function cardHTML(p){
+    const discount = off(p);
+    return `
+      <article class="product-card group flex flex-col rounded-2xl border border-slate-100 bg-white p-3 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-slate-200 hover:shadow-soft sm:p-4">
+        <div class="relative mb-3 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-navy-50 to-white">
+          <span class="absolute left-2.5 top-2.5 rounded-lg bg-saffron-500 px-2 py-1 text-[10px] font-extrabold text-navy-900 sm:text-[11px]">${discount}% OFF</span>
+          ${p.tag ? `<span class="absolute right-2.5 top-2.5 rounded-lg border border-slate-100 bg-white/90 px-2 py-1 text-[10px] font-semibold text-navy-900 sm:text-[11px]">${p.tag}</span>` : ''}
+          <span class="h-16 w-16 text-navy-900/75 transition-transform duration-300 group-hover:scale-110 group-hover:text-saffron-600 sm:h-20 sm:w-20 lg:h-24 lg:w-24">${I[p.icon]}</span>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-saffron-600">${p.brand}</p>
+        <h3 class="clamp-2 mt-1 min-h-[2.4rem] font-display text-[13px] font-bold leading-snug text-navy-900 sm:text-sm">${p.name}</h3>
+        <div class="mt-2 flex items-center gap-1.5">
+          <span class="inline-flex items-center gap-1 rounded-md bg-green-50 px-1.5 py-0.5 text-[10px] font-extrabold text-green-700 sm:text-[11px]">★ ${p.rating}</span>
+          <span class="text-[10px] text-slate-400 sm:text-[11px]">(${p.reviews.toLocaleString('en-US')})</span>
+        </div>
+        <div class="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <span class="font-display text-base font-extrabold text-navy-900 sm:text-lg">${inr(p.price)}</span>
+          <span class="text-[11px] text-slate-400 line-through sm:text-xs">${inr(p.mrp)}</span>
+        </div>
+        <button data-add="${p.id}" class="mt-3 w-full rounded-xl bg-navy-900 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-saffron-500 hover:text-navy-900 active:scale-[.98] sm:text-sm">Add to Cart</button>
+      </article>`;
+  }
+
+  function dealHTML(p){
+    const discount = off(p);
+    const sold = p.sold || 60;
+    return `
+      <article class="flex flex-col rounded-2xl bg-white p-4 shadow-xl transition duration-300 hover:-translate-y-1">
+        <div class="flex gap-4">
+          <div class="grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-navy-50 to-white text-navy-900">
+            <span class="h-10 w-10">${I[p.icon]}</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-saffron-600">${p.brand}</p>
+            <h3 class="clamp-2 mt-0.5 font-display text-sm font-bold leading-snug text-navy-900">${p.name}</h3>
+            <div class="mt-1.5 flex flex-wrap items-baseline gap-2">
+              <span class="font-display text-base font-extrabold text-navy-900">${inr(p.price)}</span>
+              <span class="text-xs text-slate-400 line-through">${inr(p.mrp)}</span>
+              <span class="rounded bg-saffron-50 px-1.5 py-0.5 text-[10px] font-extrabold text-saffron-600">-${discount}%</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div class="h-full rounded-full bg-gradient-to-r from-saffron-400 to-saffron-600" style="width:${sold}%"></div>
+          </div>
+          <p class="mt-2 text-[11px] text-slate-400">${sold}% claimed · only ${100 - sold}% stock left</p>
+        </div>
+        <button data-add="${p.id}" class="mt-3 w-full rounded-xl bg-navy-900 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-saffron-500 hover:text-navy-900 active:scale-[.98]">Add to Cart</button>
+      </article>`;
+  }
+
+  /* ---------------- RENDER PRODUCTS ---------------- */
+  function renderProducts(){
+    const list = products.filter(p => {
+      const matchCat = activeCat === 'all' || p.cat === activeCat;
+      const hay = (p.name + ' ' + p.brand + ' ' + p.cat).toLowerCase();
+      const matchQuery = !query || hay.includes(query);
+      return matchCat && matchQuery;
+    });
+
+    grid.innerHTML = list.map(cardHTML).join('');
+    grid.classList.toggle('hidden', list.length === 0);
+    emptyState.classList.toggle('hidden', list.length > 0);
+    resultCount.textContent = 'Showing ' + list.length + ' product' + (list.length === 1 ? '' : 's');
+  }
+
+  /* ---------------- CART ---------------- */
+  function cartEntries(){
+    return Object.keys(cart)
+      .map(id => ({ p: byId(id), qty: cart[id] }))
+      .filter(e => e.p && e.qty > 0);
+  }
+
+  function totals(){
+    const items = cartEntries();
+    let subtotal = 0, mrpTotal = 0, qty = 0;
+    items.forEach(e => {
+      subtotal += e.p.price * e.qty;
+      mrpTotal += e.p.mrp * e.qty;
+      qty += e.qty;
+    });
+    const delivery = (subtotal === 0 || subtotal >= 499) ? 0 : 49;
+    return { items, subtotal, mrpTotal, qty, delivery, savings: mrpTotal - subtotal, total: subtotal + delivery };
+  }
+
+  function renderCart(){
+    const t = totals();
+
+    cartBadge.textContent = t.qty;
+    drawerCount.textContent = t.qty ? '(' + t.qty + ')' : '';
+
+    if (!t.items.length){
+      cartItemsEl.innerHTML = `
+        <div class="flex h-full flex-col items-center justify-center gap-3 py-14 text-center">
+          <span class="grid h-16 w-16 place-items-center rounded-2xl bg-navy-50 text-navy-300"><span class="h-8 w-8">${I.cart}</span></span>
+          <p class="font-display text-base font-bold text-navy-900">Your cart is empty</p>
+          <p class="max-w-[220px] text-sm text-slate-400">Add a few gadgets and they'll show up right here.</p>
+          <button data-close class="mt-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800">Start shopping</button>
+        </div>`;
+      cartFooter.classList.add('hidden');
+      return;
+    }
+
+    cartItemsEl.innerHTML = t.items.map(e => `
+      <div class="flex gap-3 rounded-2xl border border-slate-100 bg-white p-3">
+        <div class="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-navy-50 to-white text-navy-900">
+          <span class="h-8 w-8">${I[e.p.icon]}</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-display text-sm font-bold text-navy-900">${e.p.name}</p>
+          <p class="text-[11px] text-slate-400">${e.p.brand}</p>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <div class="flex items-center rounded-lg border border-slate-200">
+              <button data-dec="${e.p.id}" class="grid h-7 w-7 place-items-center text-slate-500 transition hover:text-navy-900" aria-label="Decrease quantity">−</button>
+              <span class="w-7 text-center text-sm font-semibold text-navy-900">${e.qty}</span>
+              <button data-inc="${e.p.id}" class="grid h-7 w-7 place-items-center text-slate-500 transition hover:text-navy-900" aria-label="Increase quantity">+</button>
+            </div>
+            <span class="font-display text-sm font-extrabold text-navy-900">${inr(e.p.price * e.qty)}</span>
+          </div>
+        </div>
+        <button data-remove="${e.p.id}" class="h-6 w-6 shrink-0 text-slate-300 transition hover:text-red-500" aria-label="Remove item"><span class="block h-4 w-4">${I.trash}</span></button>
+      </div>
+    `).join('');
+
+    cartFooter.classList.remove('hidden');
+    $('#sumMrp').textContent = inr(t.mrpTotal);
+    $('#sumSavings').textContent = '− ' + inr(t.savings);
+    $('#sumDelivery').textContent = t.delivery === 0 ? 'FREE' : inr(t.delivery);
+    $('#sumTotal').textContent = inr(t.total);
+  }
+
+  /* ---------------- DRAWER ---------------- */
+  function openCart(){
+    drawer.classList.remove('translate-x-full');
+    overlay.classList.remove('opacity-0', 'pointer-events-none');
+    document.body.classList.add('overflow-hidden');
+  }
+  function closeCart(){
+    drawer.classList.add('translate-x-full');
+    overlay.classList.add('opacity-0', 'pointer-events-none');
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  $('#cartBtn').addEventListener('click', openCart);
+  $('#closeCart').addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+  /* ---------------- TOAST ---------------- */
+  let toastTimer;
+  function toast(msg){
+    toastEl.innerHTML = msg;
+    toastEl.classList.remove('opacity-0', 'translate-y-4');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.add('opacity-0', 'translate-y-4'), 2200);
+  }
+
+  function addToCart(id){
+    const p = byId(id);
+    if (!p) return;
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+    cartBadge.classList.remove('pop');
+    void cartBadge.offsetWidth;
+    cartBadge.classList.add('pop');
+    toast('✓ Added <span class="text-saffron-400">' + p.brand + '</span> to cart');
+  }
+
+  /* ---------------- FILTERS ---------------- */
+  function setCategory(cat, shouldScroll){
+    activeCat = cat;
+    document.querySelectorAll('[data-cat]').forEach(el => {
+      el.classList.toggle('active', el.dataset.cat === cat);
+    });
+    renderProducts();
+    $('#mobileMenu').classList.add('hidden');
+    if (shouldScroll) {
+      const el = document.getElementById('products');
+      if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  }
+
+  const searchInputs = document.querySelectorAll('.search-input');
+  searchInputs.forEach(inp => {
+    inp.addEventListener('input', e => {
+      query = e.target.value.trim().toLowerCase();
+      searchInputs.forEach(other => { if (other !== e.target) other.value = e.target.value; });
+      renderProducts();
+    });
+  });
+
+  document.querySelectorAll('.search-form').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      $('#products').scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  });
+
+  $('#clearFilters').addEventListener('click', () => {
+    query = '';
+    searchInputs.forEach(i => { i.value = ''; });
+    setCategory('all', false);
+  });
+
+  /* ---------------- MOBILE MENU ---------------- */
+  $('#menuBtn').addEventListener('click', () => {
+    $('#mobileMenu').classList.toggle('hidden');
+  });
+
+  /* ---------------- GLOBAL CLICK DELEGATION ---------------- */
+  document.addEventListener('click', e => {
+    const add = e.target.closest('[data-add]');
+    if (add) { addToCart(add.dataset.add); return; }
+
+    const inc = e.target.closest('[data-inc]');
+    if (inc) { cart[inc.dataset.inc] = (cart[inc.dataset.inc] || 0) + 1; renderCart(); return; }
+
+    const dec = e.target.closest('[data-dec]');
+    if (dec) {
+      const id = dec.dataset.dec;
+      cart[id] = (cart[id] || 0) - 1;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+      return;
+    }
+
+    const rem = e.target.closest('[data-remove]');
+    if (rem) { delete cart[rem.dataset.remove]; renderCart(); return; }
+
+    const close = e.target.closest('[data-close]');
+    if (close) { closeCart(); return; }
+
+    const co = e.target.closest('[data-checkout]');
+    if (co) { toast('Checkout is a demo in this theme ✦'); return; }
+
+    const cat = e.target.closest('[data-cat]');
+    if (cat) { setCategory(cat.dataset.cat, true); return; }
+  });
+
+  /* ---------------- DEAL COUNTDOWN ---------------- */
+  let dealEnd = new Date();
+  dealEnd.setHours(23, 59, 59, 999);
+
+  function tick(){
+    let diff = dealEnd - Date.now();
+    if (diff < 0) {
+      dealEnd = new Date();
+      dealEnd.setDate(dealEnd.getDate() + 1);
+      dealEnd.setHours(23, 59, 59, 999);
+      diff = dealEnd - Date.now();
+    }
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    $('#cdH').textContent = String(h).padStart(2, '0');
+    $('#cdM').textContent = String(m).padStart(2, '0');
+    $('#cdS').textContent = String(s).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------------- NEWSLETTER ---------------- */
+  const newsForm = $('#newsletterForm');
+  newsForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = $('#newsEmail').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return;
+    $('#newsMsg').classList.remove('hidden');
+    newsForm.reset();
+  });
+
+  /* ---------------- HEADER SHADOW ---------------- */
+  const header = $('#siteHeader');
+  const onScroll = () => header.classList.toggle('header-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- SCROLL REVEAL ---------------- */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  /* ---------------- INIT ---------------- */
+  renderProducts();
+  dealGrid.innerHTML = dealIds.map(id => dealHTML(byId(id))).join('');
+  renderCart();
+})();
+</script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111827;color:#fff;padding:10px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)">Demo theme by IndiaStoreTech — sample products &amp; prices. <a href="/quote.html" style="color:#facc15;text-decoration:none">Get yours &rarr;</a> &middot; <a href="/intelligence/index.html" style="color:#93c5fd;text-decoration:none">All demos</a></div></body>
+</html>

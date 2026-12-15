@@ -1,0 +1,1667 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndiaStoreTech — Eco Green Sustainable Tech</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --eco-green: #4a7c59;
+    --eco-green-dark: #2d5a3d;
+    --eco-green-light: #7ba882;
+    --eco-leaf: #5a8a3a;
+    --eco-cream: #f5f1e8;
+    --eco-cream-dark: #ebe5d4;
+    --eco-earth: #8b6f47;
+    --eco-earth-light: #c4a578;
+    --eco-bg: #faf8f3;
+    --eco-soil: #3d3528;
+    --eco-clay: #b8845f;
+  }
+  
+  * { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .font-display { font-family: 'Fraunces', serif; font-feature-settings: "ss01"; }
+  
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--eco-bg);
+    color: var(--eco-soil);
+    overflow-x: hidden;
+  }
+  
+  /* Organic blob shapes */
+  .blob-1 { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  .blob-2 { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  .blob-3 { border-radius: 50% 50% 70% 30% / 50% 50% 30% 70%; }
+  .blob-4 { border-radius: 70% 30% 50% 50% / 30% 70% 30% 70%; }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--eco-cream); }
+  ::-webkit-scrollbar-thumb { background: var(--eco-green); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--eco-green-dark); }
+  
+  /* Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(-2deg); }
+  }
+  @keyframes growLeaf {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes slideInRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+  @keyframes bounce-cart {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.3) rotate(-10deg); }
+    60% { transform: scale(0.9) rotate(8deg); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+  
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+  .animate-grow { animation: growLeaf 0.6s ease-out; }
+  .animate-fade-up { animation: fadeInUp 0.8s ease-out both; }
+  .cart-bounce { animation: bounce-cart 0.6s ease-out; }
+  
+  /* Eco badge gradients */
+  .eco-a-plus { background: linear-gradient(135deg, #4a7c59 0%, #2d5a3d 100%); }
+  .eco-a { background: linear-gradient(135deg, #7ba882 0%, #4a7c59 100%); }
+  .eco-b { background: linear-gradient(135deg, #c4a578 0%, #8b6f47 100%); }
+  
+  /* Cart drawer */
+  .cart-drawer {
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .cart-backdrop.open { opacity: 1; pointer-events: auto; }
+  
+  /* Product card */
+  .product-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: white;
+    border: 1px solid #ebe5d4;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px -16px rgba(74, 124, 89, 0.25);
+    border-color: var(--eco-green-light);
+  }
+  .product-card:hover .product-image { transform: scale(1.08); }
+  .product-image { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+  
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #4a7c59 0%, #5a8a3a 50%, #7ba882 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Buttons */
+  .btn-eco {
+    background: linear-gradient(135deg, #4a7c59 0%, #2d5a3d 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-eco::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s ease;
+  }
+  .btn-eco:hover::before { left: 100%; }
+  .btn-eco:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -8px rgba(74, 124, 89, 0.5);
+  }
+  
+  .btn-outline-eco {
+    border: 2px solid var(--eco-green);
+    color: var(--eco-green-dark);
+    transition: all 0.3s ease;
+  }
+  .btn-outline-eco:hover {
+    background: var(--eco-green);
+    color: white;
+    transform: translateY(-2px);
+  }
+  
+  /* Glass effect */
+  .glass {
+    background: rgba(250, 248, 243, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  /* Leaf decoration */
+  .leaf-bg {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.06;
+  }
+  
+  /* Search input */
+  .search-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.15);
+    border-color: var(--eco-green);
+  }
+  
+  /* Category tile */
+  .category-tile {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+  .category-tile:hover {
+    transform: translateY(-6px) scale(1.02);
+  }
+  .category-tile:hover .cat-icon-wrap {
+    transform: rotate(-8deg) scale(1.1);
+  }
+  .cat-icon-wrap { transition: transform 0.4s ease; }
+  
+  /* Filter chips */
+  .filter-chip {
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--eco-green);
+    color: white;
+    border-color: var(--eco-green);
+  }
+  
+  /* Star rating */
+  .star { color: #e8a93c; }
+  
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  
+  /* Pulse ring */
+  .pulse-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(74, 124, 89, 0.4);
+    animation: pulse-ring 2s ease-out infinite;
+  }
+  
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Scrollbar hide for chip row */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  
+  /* Cart count badge */
+  .cart-badge {
+    transition: transform 0.3s ease;
+  }
+  
+  /* Select styling */
+  select.eco-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%234a7c59' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  
+  /* Wave divider */
+  .wave-top {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+  
+  /* Hero image container */
+  .hero-visual {
+    position: relative;
+  }
+  
+  /* Number counter */
+  .counter {
+    font-variant-numeric: tabular-nums;
+  }
+  
+  /* Estimator result reveal */
+  .estimator-result {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
+    opacity: 0;
+  }
+  .estimator-result.show {
+    max-height: 300px;
+    opacity: 1;
+  }
+  
+  /* Marquee */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+  }
+  
+  /* Testimonial card */
+  .testimonial-card {
+    transition: transform 0.4s ease;
+  }
+  .testimonial-card:hover {
+    transform: translateY(-6px);
+  }
+  
+  /* Image placeholder gradient */
+  .img-placeholder {
+    background: linear-gradient(135deg, #d4e4d0 0%, #a8c9a0 50%, #7ba882 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Footer link hover */
+  .footer-link {
+    transition: all 0.25s ease;
+    display: inline-block;
+  }
+  .footer-link:hover {
+    transform: translateX(4px);
+    color: var(--eco-green-light);
+  }
+  
+  /* MRP strike */
+  .mrp-strike {
+    text-decoration: line-through;
+    color: #a89b7e;
+  }
+  
+  /* Mobile menu */
+  .mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .mobile-menu.open { max-height: 500px; }
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script></head>
+<body>
+
+<!-- Top Announcement Bar -->
+<div class="bg-[#2d5a3d] text-[#e8e4d5] text-xs sm:text-sm py-2.5 overflow-hidden relative">
+  <div class="marquee-track flex whitespace-nowrap items-center gap-12">
+    <span class="flex items-center gap-2"><i class="fa-solid fa-leaf text-[#7ba882]"></i> Carbon-neutral delivery across India</span>
+    <span class="flex items-center gap-2"><i class="fa-solid fa-recycle text-[#7ba882]"></i> Free e-waste pickup on every order</span>
+    <span class="flex items-center gap-2"><i class="fa-solid fa-truck text-[#7ba882]"></i> 100% plastic-free packaging</span>
+    <span class="flex items-center gap-2"><i class="fa-solid fa-seedling text-[#7ba882]"></i> 1 tree planted for every order above $2,000</span>
+    <span class="flex items-center gap-2"><i class="fa-solid fa-leaf text-[#7ba882]"></i> Carbon-neutral delivery across India</span>
+    <span class="flex items-center gap-2"><i class="fa-solid fa-recycle text-[#7ba882]"></i> Free e-waste pickup on every order</span>
+    <span class="flex items-center gap-2"><i class="fa-solid fa-truck text-[#7ba882]"></i> 100% plastic-free packaging</span>
+    <span class="flex items-center gap-2"><i class="fa-solid fa-seedling text-[#7ba882]"></i> 1 tree planted for every order above $2,000</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 glass border-b border-[#ebe5d4]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 flex-shrink-0">
+        <div class="relative w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-[#4a7c59] to-[#2d5a3d] blob-1 flex items-center justify-center">
+          <i class="fa-solid fa-leaf text-white text-lg sm:text-xl"></i>
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-display font-bold text-lg sm:text-xl text-[#2d5a3d] leading-none">IndiaStore<span class="text-[#5a8a3a]">Tech</span></div>
+          <div class="text-[10px] text-[#8b6f47] tracking-wider uppercase mt-0.5">Eco • Sustainable • Refurbished</div>
+        </div>
+      </a>
+      
+      <!-- Search -->
+      <div class="flex-1 max-w-xl hidden md:block">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#8b6f47]"></i>
+          <input id="searchInput" type="text" placeholder="Search refurbished laptops, solar gadgets, bamboo accessories..." 
+            class="search-input w-full bg-white border border-[#ebe5d4] rounded-full py-2.5 pl-11 pr-4 text-sm text-[#3d3528] placeholder:text-[#a89b7e]">
+        </div>
+      </div>
+      
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="document.getElementById('searchInput').focus()" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-white border border-[#ebe5d4] text-[#4a7c59]">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <a href="#recycle" class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium text-[#4a7c59] hover:bg-[#ebe5d4] transition">
+          <i class="fa-solid fa-recycle"></i> Trade-In
+        </a>
+        <button onclick="toggleCart()" class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-full bg-gradient-to-br from-[#4a7c59] to-[#2d5a3d] text-white hover:shadow-lg hover:shadow-[#4a7c59]/30 transition">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cartCount" class="cart-badge absolute -top-1 -right-1 w-5 h-5 bg-[#c4a578] text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full bg-white border border-[#ebe5d4] text-[#4a7c59]">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Search -->
+    <div class="md:hidden pb-3">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#8b6f47]"></i>
+        <input id="searchInputMobile" type="text" placeholder="Search eco-friendly tech..." 
+          class="search-input w-full bg-white border border-[#ebe5d4] rounded-full py-2.5 pl-11 pr-4 text-sm">
+      </div>
+    </div>
+  </div>
+  
+  <!-- Navigation -->
+  <nav class="hidden lg:block border-t border-[#ebe5d4] bg-white/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ul class="flex items-center gap-1 h-12 text-sm font-medium">
+        <li><a href="#categories" class="px-4 py-2 rounded-full hover:bg-[#ebe5d4] text-[#3d3528] hover:text-[#2d5a3d] transition flex items-center gap-2"><i class="fa-solid fa-laptop text-[#5a8a3a]"></i> Refurbished Laptops</a></li>
+        <li><a href="#categories" class="px-4 py-2 rounded-full hover:bg-[#ebe5d4] text-[#3d3528] hover:text-[#2d5a3d] transition flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-[#5a8a3a]"></i> Phones</a></li>
+        <li><a href="#categories" class="px-4 py-2 rounded-full hover:bg-[#ebe5d4] text-[#3d3528] hover:text-[#2d5a3d] transition flex items-center gap-2"><i class="fa-solid fa-tablet-screen-button text-[#5a8a3a]"></i> Tablets</a></li>
+        <li><a href="#categories" class="px-4 py-2 rounded-full hover:bg-[#ebe5d4] text-[#3d3528] hover:text-[#2d5a3d] transition flex items-center gap-2"><i class="fa-solid fa-headphones text-[#5a8a3a]"></i> Audio</a></li>
+        <li><a href="#categories" class="px-4 py-2 rounded-full hover:bg-[#ebe5d4] text-[#3d3528] hover:text-[#2d5a3d] transition flex items-center gap-2"><i class="fa-solid fa-watch text-[#5a8a3a]"></i> Wearables</a></li>
+        <li><a href="#categories" class="px-4 py-2 rounded-full hover:bg-[#ebe5d4] text-[#3d3528] hover:text-[#2d5a3d] transition flex items-center gap-2"><i class="fa-solid fa-keyboard text-[#5a8a3a]"></i> Accessories</a></li>
+        <li><a href="#categories" class="px-4 py-2 rounded-full hover:bg-[#ebe5d4] text-[#3d3528] hover:text-[#2d5a3d] transition flex items-center gap-2"><i class="fa-solid fa-house-signal text-[#5a8a3a]"></i> Smart Home</a></li>
+        <li class="ml-auto"><a href="#recycle" class="px-4 py-2 rounded-full bg-[#5a8a3a]/10 text-[#5a8a3a] hover:bg-[#5a8a3a] hover:text-white transition flex items-center gap-2 font-semibold"><i class="fa-solid fa-recycle"></i> E-Waste Recycling</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu lg:hidden bg-white border-t border-[#ebe5d4]">
+    <ul class="px-4 py-3 space-y-1 text-sm">
+      <li><a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-[#ebe5d4] text-[#3d3528] flex items-center gap-3"><i class="fa-solid fa-laptop text-[#5a8a3a] w-5"></i> Refurbished Laptops</a></li>
+      <li><a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-[#ebe5d4] text-[#3d3528] flex items-center gap-3"><i class="fa-solid fa-mobile-screen text-[#5a8a3a] w-5"></i> Phones</a></li>
+      <li><a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-[#ebe5d4] text-[#3d3528] flex items-center gap-3"><i class="fa-solid fa-headphones text-[#5a8a3a] w-5"></i> Audio</a></li>
+      <li><a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-[#ebe5d4] text-[#3d3528] flex items-center gap-3"><i class="fa-solid fa-watch text-[#5a8a3a] w-5"></i> Wearables</a></li>
+      <li><a href="#recycle" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-[#5a8a3a]/10 text-[#5a8a3a] font-semibold flex items-center gap-3"><i class="fa-solid fa-recycle w-5"></i> E-Waste Recycling</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden leaf-pattern">
+  <!-- Decorative blobs -->
+  <div class="absolute top-10 -left-20 w-72 h-72 bg-[#7ba882]/20 blob-1 animate-float"></div>
+  <div class="absolute top-40 right-0 w-96 h-96 bg-[#5a8a3a]/15 blob-2 animate-float-slow"></div>
+  <div class="absolute -bottom-20 left-1/3 w-80 h-80 bg-[#c4a578]/20 blob-3 animate-float"></div>
+  
+  <!-- Leaf SVG decorations -->
+  <svg class="leaf-bg" style="top: 5%; right: 10%; width: 120px; transform: rotate(25deg);" viewBox="0 0 100 100" fill="#4a7c59">
+    <path d="M50 5 C 70 25, 85 50, 50 95 C 15 50, 30 25, 50 5 Z M50 15 L50 90" stroke="#4a7c59" stroke-width="1" fill="#4a7c59"/>
+  </svg>
+  <svg class="leaf-bg" style="bottom: 15%; left: 5%; width: 90px; transform: rotate(-15deg);" viewBox="0 0 100 100" fill="#5a8a3a">
+    <path d="M50 5 C 70 25, 85 50, 50 95 C 15 50, 30 25, 50 5 Z"/>
+  </svg>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Text Content -->
+      <div class="animate-fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#5a8a3a]/10 rounded-full text-sm font-semibold text-[#5a8a3a] mb-6">
+          <span class="relative flex h-2 w-2"><span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-[#5a8a3a]"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-[#5a8a3a]"></span></span>
+          India's #1 Sustainable Tech Marketplace
+        </div>
+        
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] text-[#2d5a3d] mb-6">
+          Tech that's<br>
+          <span class="gradient-text italic">kind to Earth</span><br>
+          and your wallet.
+        </h1>
+        
+        <p class="text-base sm:text-lg text-[#5a4a3a] mb-8 max-w-xl leading-relaxed">
+          Shop premium <strong class="text-[#2d5a3d]">refurbished gadgets</strong> and <strong class="text-[#2d5a3d]">energy-efficient tech</strong> — certified, warrantied, and delivered carbon-neutral across India. Every purchase saves e-waste from landfill.
+        </p>
+        
+        <div class="flex flex-wrap gap-3 mb-10">
+          <a href="#products" class="btn-eco text-white font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping"></i> Shop Eco Tech
+          </a>
+          <a href="#recycle" class="btn-outline-eco bg-white font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+            <i class="fa-solid fa-recycle"></i> Trade-In & Earn
+          </a>
+        </div>
+        
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-[#ebe5d4]">
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-[#2d5a3d] counter" data-target="18420">0</div>
+            <div class="text-xs text-[#8b6f47] mt-1">kg CO₂ saved</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-[#2d5a3d] counter" data-target="9650">0</div>
+            <div class="text-xs text-[#8b6f47] mt-1">devices rescued</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-[#2d5a3d] counter" data-target="2340">0</div>
+            <div class="text-xs text-[#8b6f47] mt-1">trees planted</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Visual -->
+      <div class="hero-visual relative animate-fade-up" style="animation-delay: 0.2s;">
+        <div class="relative aspect-square max-w-lg mx-auto">
+          <!-- Main blob -->
+          <div class="absolute inset-0 bg-gradient-to-br from-[#7ba882] via-[#5a8a3a] to-[#2d5a3d] blob-1 shadow-2xl shadow-[#4a7c59]/30"></div>
+          
+          <!-- Floating cards -->
+          <div class="absolute top-8 -left-4 sm:-left-8 bg-white rounded-2xl shadow-xl p-3 sm:p-4 animate-float w-44 sm:w-52 z-10 border border-[#ebe5d4]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-[#5a8a3a]/15 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-leaf text-[#5a8a3a]"></i>
+              </div>
+              <div>
+                <div class="text-xs text-[#8b6f47]">Eco Score</div>
+                <div class="font-bold text-[#2d5a3d] text-sm">A+ Certified</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="absolute bottom-12 -right-4 sm:-right-8 bg-white rounded-2xl shadow-xl p-3 sm:p-4 animate-float-slow w-44 sm:w-52 z-10 border border-[#ebe5d4]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-[#c4a578]/20 rounded-xl flex items-center justify-center">
+                <i class="fa-solid fa-indian-dollar-sign text-[#8b6f47]"></i>
+              </div>
+              <div>
+                <div class="text-xs text-[#8b6f47]">Avg. Savings</div>
+                <div class="font-bold text-[#2d5a3d] text-sm">Up to 65% off</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 z-20 text-center">
+            <div class="bg-white/95 backdrop-blur rounded-full w-24 h-24 sm:w-32 sm:h-32 flex flex-col items-center justify-center shadow-2xl">
+              <i class="fa-solid fa-earth-asia text-3xl sm:text-4xl text-[#4a7c59] mb-1"></i>
+              <div class="text-[10px] sm:text-xs font-bold text-[#2d5a3d] uppercase tracking-wider">100% Carbon<br>Neutral</div>
+            </div>
+          </div>
+          
+          <!-- Leaves on blob -->
+          <svg class="absolute top-6 right-12 w-12 h-12 text-white/80" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+          </svg>
+          <svg class="absolute bottom-8 left-8 w-10 h-10 text-white/70" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Category Tiles -->
+<section id="categories" class="py-16 sm:py-20 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+      <div>
+        <div class="text-sm font-semibold text-[#5a8a3a] uppercase tracking-wider mb-2">Shop by Category</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2d5a3d]">Browse sustainable tech</h2>
+      </div>
+      <p class="text-[#5a4a3a] max-w-md">Curated categories of eco-certified, energy-efficient and refurbished devices.</p>
+    </div>
+    
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+      <!-- Category 1 -->
+      <div class="category-tile group">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#ebe5d4] h-full flex flex-col items-center text-center">
+          <div class="cat-icon-wrap w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#d4e4d0] to-[#7ba882] blob-1 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-laptop text-xl sm:text-2xl text-[#2d5a3d]"></i>
+          </div>
+          <div class="font-semibold text-sm text-[#2d5a3d]">Refurbished<br>Laptops</div>
+          <div class="text-xs text-[#8b6f47] mt-1">128 products</div>
+        </div>
+      </div>
+      <!-- Category 2 -->
+      <div class="category-tile group">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#ebe5d4] h-full flex flex-col items-center text-center">
+          <div class="cat-icon-wrap w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#e8d9b8] to-[#c4a578] blob-2 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-mobile-screen text-xl sm:text-2xl text-[#8b6f47]"></i>
+          </div>
+          <div class="font-semibold text-sm text-[#2d5a3d]">Renewed<br>Phones</div>
+          <div class="text-xs text-[#8b6f47] mt-1">214 products</div>
+        </div>
+      </div>
+      <!-- Category 3 -->
+      <div class="category-tile group">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#ebe5d4] h-full flex flex-col items-center text-center">
+          <div class="cat-icon-wrap w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#d4e4d0] to-[#5a8a3a] blob-3 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-tablet-screen-button text-xl sm:text-2xl text-[#2d5a3d]"></i>
+          </div>
+          <div class="font-semibold text-sm text-[#2d5a3d]">Tablets<br>& iPads</div>
+          <div class="text-xs text-[#8b6f47] mt-1">67 products</div>
+        </div>
+      </div>
+      <!-- Category 4 -->
+      <div class="category-tile group">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#ebe5d4] h-full flex flex-col items-center text-center">
+          <div class="cat-icon-wrap w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#e8d9b8] to-[#b8845f] blob-4 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-headphones text-xl sm:text-2xl text-[#8b6f47]"></i>
+          </div>
+          <div class="font-semibold text-sm text-[#2d5a3d]">Audio<br>Devices</div>
+          <div class="text-xs text-[#8b6f47] mt-1">92 products</div>
+        </div>
+      </div>
+      <!-- Category 5 -->
+      <div class="category-tile group">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#ebe5d4] h-full flex flex-col items-center text-center">
+          <div class="cat-icon-wrap w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#d4e4d0] to-[#4a7c59] blob-2 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-watch text-xl sm:text-2xl text-[#2d5a3d]"></i>
+          </div>
+          <div class="font-semibold text-sm text-[#2d5a3d]">Wearables<br>& Watches</div>
+          <div class="text-xs text-[#8b6f47] mt-1">54 products</div>
+        </div>
+      </div>
+      <!-- Category 6 -->
+      <div class="category-tile group">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#ebe5d4] h-full flex flex-col items-center text-center">
+          <div class="cat-icon-wrap w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-[#e8d9b8] to-[#5a8a3a] blob-3 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-keyboard text-xl sm:text-2xl text-[#2d5a3d]"></i>
+          </div>
+          <div class="font-semibold text-sm text-[#2d5a3d]">Eco<br>Accessories</div>
+          <div class="text-xs text-[#8b6f47] mt-1">156 products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products" class="py-16 sm:py-20 bg-gradient-to-b from-transparent to-[#f5f1e8]/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10 reveal">
+      <div class="text-sm font-semibold text-[#5a8a3a] uppercase tracking-wider mb-2">Featured Collection</div>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2d5a3d] mb-3">Eco-certified tech picks</h2>
+      <p class="text-[#5a4a3a] max-w-2xl mx-auto">Every device is rigorously tested, restored to like-new condition, and rated for environmental impact.</p>
+    </div>
+    
+    <!-- Filters -->
+    <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between mb-8 reveal">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-sm font-semibold text-[#5a4a3a] mr-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-leaf text-[#5a8a3a]"></i> Eco Score:
+        </span>
+        <button class="filter-chip active px-4 py-1.5 rounded-full text-sm font-medium border border-[#ebe5d4] bg-white" data-score="all">All</button>
+        <button class="filter-chip px-4 py-1.5 rounded-full text-sm font-medium border border-[#ebe5d4] bg-white text-[#5a4a3a]" data-score="A+">A+ Premium</button>
+        <button class="filter-chip px-4 py-1.5 rounded-full text-sm font-medium border border-[#ebe5d4] bg-white text-[#5a4a3a]" data-score="A">A Excellent</button>
+        <button class="filter-chip px-4 py-1.5 rounded-full text-sm font-medium border border-[#ebe5d4] bg-white text-[#5a4a3a]" data-score="B">B Good</button>
+      </div>
+      <div class="text-sm text-[#8b6f47]">
+        <span id="resultCount">8</span> products found
+      </div>
+    </div>
+    
+    <!-- Products Grid -->
+    <div id="productsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+    
+    <!-- No results -->
+    <div id="noResults" class="hidden text-center py-16">
+      <div class="w-20 h-20 mx-auto bg-[#ebe5d4] rounded-full flex items-center justify-center mb-4">
+        <i class="fa-solid fa-magnifying-glass text-2xl text-[#8b6f47]"></i>
+      </div>
+      <h3 class="font-display text-xl font-bold text-[#2d5a3d] mb-2">No products match your search</h3>
+      <p class="text-[#8b6f47]">Try a different keyword or eco-score filter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Trade-in / E-waste Recycling Section -->
+<section id="recycle" class="py-16 sm:py-24 relative overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-to-br from-[#2d5a3d] via-[#3d6a4d] to-[#4a7c59]"></div>
+  <div class="absolute top-0 right-0 w-96 h-96 bg-[#7ba882]/20 blob-2 animate-float"></div>
+  <div class="absolute bottom-0 left-0 w-80 h-80 bg-[#c4a578]/15 blob-3 animate-float-slow"></div>
+  
+  <svg class="absolute top-10 left-10 w-24 h-24 text-white/10" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+  </svg>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left content -->
+      <div class="text-white reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur rounded-full text-sm font-semibold mb-6">
+          <i class="fa-solid fa-recycle text-[#c4a578]"></i> Trade-In & E-Waste Recycling
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-5">
+          Turn your old tech<br>into <span class="italic text-[#c4a578]">store credit</span>.
+        </h2>
+        <p class="text-white/80 mb-8 leading-relaxed">
+          Don't dump it — trade it. Get instant credit for your old devices, properly recycled or refurbished. We pick up free from anywhere in India, ensuring zero e-waste reaches landfill.
+        </p>
+        
+        <!-- Steps -->
+        <div class="space-y-4 mb-8">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-white/15 backdrop-blur rounded-full flex items-center justify-center font-bold">1</div>
+            <div>
+              <div class="font-semibold">Estimate your device value</div>
+              <div class="text-sm text-white/70">Use our calculator to get an instant quote.</div>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-white/15 backdrop-blur rounded-full flex items-center justify-center font-bold">2</div>
+            <div>
+              <div class="font-semibold">Schedule free pickup</div>
+              <div class="text-sm text-white/70">We collect from your doorstep at your convenience.</div>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-white/15 backdrop-blur rounded-full flex items-center justify-center font-bold">3</div>
+            <div>
+              <div class="font-semibold">Receive store credit</div>
+              <div class="text-sm text-white/70">Get instant credit applicable on any purchase.</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex flex-wrap gap-6 pt-6 border-t border-white/15">
+          <div>
+            <div class="font-display text-2xl font-bold text-[#c4a578]">12,480+</div>
+            <div class="text-xs text-white/70">devices recycled</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl font-bold text-[#c4a578]">$2.4Cr+</div>
+            <div class="text-xs text-white/70">credit disbursed</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl font-bold text-[#c4a578]">100%</div>
+            <div class="text-xs text-white/70">ethically processed</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Estimator Widget -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl reveal">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 bg-gradient-to-br from-[#5a8a3a] to-[#2d5a3d] blob-1 flex items-center justify-center">
+            <i class="fa-solid fa-calculator text-white"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-[#2d5a3d]">Recycling Estimator</h3>
+            <p class="text-xs text-[#8b6f47]">Get instant trade-in value</p>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <!-- Device type -->
+          <div>
+            <label class="block text-sm font-semibold text-[#2d5a3d] mb-2">Device Type</label>
+            <select id="deviceType" class="eco-select w-full bg-[#faf8f3] border border-[#ebe5d4] rounded-xl py-3 px-4 text-sm text-[#3d3528] focus:outline-none focus:border-[#4a7c59]">
+              <option value="laptop">Laptop / Notebook</option>
+              <option value="phone">Smartphone</option>
+              <option value="tablet">Tablet / iPad</option>
+              <option value="smartwatch">Smartwatch</option>
+              <option value="monitor">Monitor</option>
+              <option value="other">Other Electronics</option>
+            </select>
+          </div>
+          
+          <!-- Brand -->
+          <div>
+            <label class="block text-sm font-semibold text-[#2d5a3d] mb-2">Brand</label>
+            <select id="brand" class="eco-select w-full bg-[#faf8f3] border border-[#ebe5d4] rounded-xl py-3 px-4 text-sm text-[#3d3528] focus:outline-none focus:border-[#4a7c59]">
+              <option value="apple">Apple</option>
+              <option value="samsung">Samsung</option>
+              <option value="dell">Dell</option>
+              <option value="hp">HP</option>
+              <option value="lenovo">Lenovo</option>
+              <option value="oneplus">OnePlus</option>
+              <option value="xiaomi">Xiaomi</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <!-- Age -->
+          <div>
+            <label class="block text-sm font-semibold text-[#2d5a3d] mb-2">Age of Device</label>
+            <select id="age" class="eco-select w-full bg-[#faf8f3] border border-[#ebe5d4] rounded-xl py-3 px-4 text-sm text-[#3d3528] focus:outline-none focus:border-[#4a7c59]">
+              <option value="0">Less than 1 year</option>
+              <option value="1">1 - 2 years</option>
+              <option value="2">2 - 3 years</option>
+              <option value="3">3 - 4 years</option>
+              <option value="4">4 - 5 years</option>
+              <option value="5">More than 5 years</option>
+            </select>
+          </div>
+          
+          <!-- Condition -->
+          <div>
+            <label class="block text-sm font-semibold text-[#2d5a3d] mb-2">Condition</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" class="condition-btn active px-3 py-2.5 rounded-xl border-2 border-[#4a7c59] bg-[#4a7c59]/10 text-sm font-medium text-[#2d5a3d]" data-condition="working">
+                <i class="fa-solid fa-circle-check text-[#5a8a3a] block mb-1"></i>
+                Working
+              </button>
+              <button type="button" class="condition-btn px-3 py-2.5 rounded-xl border-2 border-[#ebe5d4] bg-white text-sm font-medium text-[#5a4a3a]" data-condition="minor">
+                <i class="fa-solid fa-triangle-exclamation text-[#c4a578] block mb-1"></i>
+                Minor Issues
+              </button>
+              <button type="button" class="condition-btn px-3 py-2.5 rounded-xl border-2 border-[#ebe5d4] bg-white text-sm font-medium text-[#5a4a3a]" data-condition="broken">
+                <i class="fa-solid fa-circle-xmark text-[#b8845f] block mb-1"></i>
+                Not Working
+              </button>
+            </div>
+          </div>
+          
+          <!-- Estimate button -->
+          <button onclick="estimateValue()" class="btn-eco w-full text-white font-semibold py-3.5 rounded-xl text-sm inline-flex items-center justify-center gap-2 mt-2">
+            <i class="fa-solid fa-leaf"></i> Calculate Trade-In Value
+          </button>
+          
+          <!-- Result -->
+          <div id="estimatorResult" class="estimator-result">
+            <div class="mt-4 p-5 bg-gradient-to-br from-[#d4e4d0] to-[#7ba882]/30 rounded-2xl border border-[#5a8a3a]/30">
+              <div class="text-xs font-semibold text-[#5a8a3a] uppercase tracking-wider mb-1">Estimated Trade-In Value</div>
+              <div class="font-display text-3xl font-bold text-[#2d5a3d] mb-2" id="estimateValue">$0</div>
+              <div class="text-xs text-[#5a4a3a] mb-3" id="estimateNote"></div>
+              <div class="flex gap-2">
+                <button onclick="schedulePickup()" class="flex-1 btn-eco text-white text-xs font-semibold py-2.5 rounded-lg inline-flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-truck"></i> Schedule Pickup
+                </button>
+                <button onclick="closeEstimator()" class="px-4 bg-white border border-[#ebe5d4] text-[#5a4a3a] text-xs font-semibold py-2.5 rounded-lg hover:bg-[#ebe5d4] transition">
+                  Later
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-16 sm:py-20 bg-[#f5f1e8]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <div class="text-sm font-semibold text-[#5a8a3a] uppercase tracking-wider mb-2">Why IndiaStoreTech</div>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2d5a3d]">Shop with confidence</h2>
+    </div>
+    
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="bg-white rounded-3xl p-6 border border-[#ebe5d4] reveal text-center sm:text-left">
+        <div class="w-14 h-14 bg-gradient-to-br from-[#d4e4d0] to-[#5a8a3a] blob-1 flex items-center justify-center mb-4 mx-auto sm:mx-0">
+          <i class="fa-solid fa-truck-fast text-2xl text-white"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-[#2d5a3d] mb-2">Free Carbon-Neutral Delivery</h3>
+        <p class="text-sm text-[#5a4a3a]">Free shipping across India on all orders. Plastic-free packaging, every time.</p>
+      </div>
+      
+      <div class="bg-white rounded-3xl p-6 border border-[#ebe5d4] reveal text-center sm:text-left" style="transition-delay:0.1s;">
+        <div class="w-14 h-14 bg-gradient-to-br from-[#e8d9b8] to-[#8b6f47] blob-2 flex items-center justify-center mb-4 mx-auto sm:mx-0">
+          <i class="fa-solid fa-credit-card text-2xl text-white"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-[#2d5a3d] mb-2">Easy EMI Options</h3>
+        <p class="text-sm text-[#5a4a3a]">No-cost EMI starting $999/month. All major cards & BNPL partners supported.</p>
+      </div>
+      
+      <div class="bg-white rounded-3xl p-6 border border-[#ebe5d4] reveal text-center sm:text-left" style="transition-delay:0.2s;">
+        <div class="w-14 h-14 bg-gradient-to-br from-[#d4e4d0] to-[#4a7c59] blob-3 flex items-center justify-center mb-4 mx-auto sm:mx-0">
+          <i class="fa-solid fa-shield-halved text-2xl text-white"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-[#2d5a3d] mb-2">Up to 2-Year Warranty</h3>
+        <p class="text-sm text-[#5a4a3a]">Every refurbished device is backed by our comprehensive warranty & 7-day replacement.</p>
+      </div>
+      
+      <div class="bg-white rounded-3xl p-6 border border-[#ebe5d4] reveal text-center sm:text-left" style="transition-delay:0.3s;">
+        <div class="w-14 h-14 bg-gradient-to-br from-[#e8d9b8] to-[#b8845f] blob-4 flex items-center justify-center mb-4 mx-auto sm:mx-0">
+          <i class="fa-solid fa-money-bill-wave text-2xl text-white"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-[#2d5a3d] mb-2">Cash on Delivery</h3>
+        <p class="text-sm text-[#5a4a3a]">Pay when you receive. COD available on orders up to $50,000 across India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <div class="text-sm font-semibold text-[#5a8a3a] uppercase tracking-wider mb-2">Customer Stories</div>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2d5a3d]">Loved by eco-conscious buyers</h2>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="testimonial-card bg-white rounded-3xl p-6 border border-[#ebe5d4] reveal">
+        <div class="flex gap-1 mb-4">
+          <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+        </div>
+        <p class="text-[#5a4a3a] text-sm leading-relaxed mb-5">"Bought a refurbished MacBook Air — came looking brand new with full warranty. Saved $35,000 and the carbon-neutral delivery was a lovely touch. Will definitely shop again!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gradient-to-br from-[#5a8a3a] to-[#2d5a3d] blob-1 flex items-center justify-center text-white font-bold">A</div>
+          <div>
+            <div class="font-semibold text-[#2d5a3d] text-sm">Ananya Reddy</div>
+            <div class="text-xs text-[#8b6f47]">Bengaluru, Karnataka</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card bg-white rounded-3xl p-6 border border-[#ebe5d4] reveal" style="transition-delay:0.1s;">
+        <div class="flex gap-1 mb-4">
+          <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+        </div>
+        <p class="text-[#5a4a3a] text-sm leading-relaxed mb-5">"Traded my 4-year-old iPhone for store credit — got $8,500 instantly toward a refurbished iPad. Pickup was free and the whole process took 3 days. Fantastic service!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gradient-to-br from-[#c4a578] to-[#8b6f47] blob-2 flex items-center justify-center text-white font-bold">R</div>
+          <div>
+            <div class="font-semibold text-[#2d5a3d] text-sm">Rohan Mehta</div>
+            <div class="text-xs text-[#8b6f47]">Mumbai, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card bg-white rounded-3xl p-6 border border-[#ebe5d4] reveal" style="transition-delay:0.2s;">
+        <div class="flex gap-1 mb-4">
+          <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star-half-stroke star text-sm"></i>
+        </div>
+        <p class="text-[#5a4a3a] text-sm leading-relaxed mb-5">"The bamboo keyboard and solar power bank are genuinely good products. Eco-score transparency is what made me trust them — and the packaging was 100% plastic-free as promised."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gradient-to-br from-[#7ba882] to-[#4a7c59] blob-3 flex items-center justify-center text-white font-bold">P</div>
+          <div>
+            <div class="font-semibold text-[#2d5a3d] text-sm">Priya Iyer</div>
+            <div class="text-xs text-[#8b6f47]">Chennai, Tamil Nadu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-16 sm:py-20 bg-gradient-to-br from-[#ebe5d4] to-[#d4e4d0] relative overflow-hidden">
+  <svg class="absolute top-10 right-10 w-32 h-32 text-[#4a7c59]/10" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+  </svg>
+  
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/60 rounded-full text-sm font-semibold text-[#5a8a3a] mb-5">
+      <i class="fa-solid fa-envelope"></i> Weekly Eco-Tech Newsletter
+    </div>
+    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2d5a3d] mb-4">Get sustainable tech tips & deals</h2>
+    <p class="text-[#5a4a3a] mb-8">Join 24,000+ subscribers receiving exclusive refurbished deals, eco-tips, and carbon-saving insights every week. No spam, just leaves.</p>
+    
+    <form onsubmit="subscribeNewsletter(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input type="email" required placeholder="your@email.com" 
+        class="search-input flex-1 bg-white border border-[#ebe5d4] rounded-full py-3.5 px-5 text-sm text-[#3d3528] placeholder:text-[#a89b7e]">
+      <button type="submit" class="btn-eco text-white font-semibold py-3.5 px-7 rounded-full text-sm whitespace-nowrap inline-flex items-center justify-center gap-2">
+        <i class="fa-solid fa-leaf"></i> Subscribe
+      </button>
+    </form>
+    <p class="text-xs text-[#8b6f47] mt-4">By subscribing, you agree to receive marketing emails. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#2d5a3d] text-white pt-16 pb-6 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-[#4a7c59]/30 blob-2"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+      <!-- Brand -->
+      <div class="col-span-2 lg:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-11 h-11 bg-white/15 blob-1 flex items-center justify-center">
+            <i class="fa-solid fa-leaf text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-lg">IndiaStore<span class="text-[#c4a578]">Tech</span></div>
+            <div class="text-[10px] text-white/60 tracking-wider uppercase">Eco • Sustainable • Refurbished</div>
+          </div>
+        </div>
+        <p class="text-sm text-white/70 mb-5 max-w-sm">India's most trusted marketplace for refurbished and energy-efficient technology. Every purchase protects the planet.</p>
+        <div class="flex gap-2">
+          <a href="#" class="w-9 h-9 bg-white/10 hover:bg-[#5a8a3a] rounded-full flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-9 h-9 bg-white/10 hover:bg-[#5a8a3a] rounded-full flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-9 h-9 bg-white/10 hover:bg-[#5a8a3a] rounded-full flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="w-9 h-9 bg-white/10 hover:bg-[#5a8a3a] rounded-full flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="w-9 h-9 bg-white/10 hover:bg-[#5a8a3a] rounded-full flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <!-- Shop -->
+      <div>
+        <h4 class="font-semibold text-sm mb-4 text-[#c4a578]">Shop</h4>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="#products" class="footer-link">Refurbished Laptops</a></li>
+          <li><a href="#products" class="footer-link">Renewed Phones</a></li>
+          <li><a href="#products" class="footer-link">Eco Accessories</a></li>
+          <li><a href="#products" class="footer-link">Smart Home</a></li>
+          <li><a href="#recycle" class="footer-link">Trade-In Program</a></li>
+        </ul>
+      </div>
+      
+      <!-- Support -->
+      <div>
+        <h4 class="font-semibold text-sm mb-4 text-[#c4a578]">Support</h4>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="#" class="footer-link">Track Order</a></li>
+          <li><a href="#" class="footer-link">Warranty Claims</a></li>
+          <li><a href="#" class="footer-link">Returns & Refunds</a></li>
+          <li><a href="#" class="footer-link">EMI Options</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+      
+      <!-- Company -->
+      <div>
+        <h4 class="font-semibold text-sm mb-4 text-[#c4a578]">Company</h4>
+        <ul class="space-y-2.5 text-sm text-white/70">
+          <li><a href="#" class="footer-link">Our Mission</a></li>
+          <li><a href="#" class="footer-link">Sustainability Report</a></li>
+          <li><a href="#" class="footer-link">Carbon Footprint</a></li>
+          <li><a href="#" class="footer-link">Careers</a></li>
+          <li><a href="#" class="footer-link">Press Kit</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Trust badges -->
+    <div class="flex flex-wrap items-center justify-center gap-6 py-6 border-t border-white/10 mb-6 text-xs text-white/60">
+      <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-[#c4a578]"></i> Secure Payments</span>
+      <span class="flex items-center gap-2"><i class="fa-solid fa-recycle text-[#c4a578]"></i> Certified Recycler</span>
+      <span class="flex items-center gap-2"><i class="fa-solid fa-leaf text-[#c4a578]"></i> Carbon Neutral</span>
+      <span class="flex items-center gap-2"><i class="fa-solid fa-certificate text-[#c4a578]"></i> ISO 14001 Certified</span>
+      <span class="flex items-center gap-2"><i class="fa-solid fa-lock text-[#c4a578]"></i> SSL Encrypted</span>
+    </div>
+    
+    <!-- Bottom bar -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-white/60">
+      <div>© 2024 IndiaStoreTech Pvt. Ltd. Made with <i class="fa-solid fa-heart text-[#c4a578]"></i> in India.</div>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-white transition">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition">Terms of Service</a>
+        <a href="#" class="hover:text-white transition">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Drawer Backdrop -->
+<div id="cartBackdrop" class="cart-backdrop fixed inset-0 bg-black/40 backdrop-blur-sm z-50" onclick="toggleCart()"></div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-[#faf8f3] z-50 flex flex-col shadow-2xl">
+  <!-- Header -->
+  <div class="flex items-center justify-between p-5 border-b border-[#ebe5d4] bg-white">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-[#5a8a3a] to-[#2d5a3d] blob-1 flex items-center justify-center">
+        <i class="fa-solid fa-bag-shopping text-white"></i>
+      </div>
+      <div>
+        <h3 class="font-display text-lg font-bold text-[#2d5a3d]">Your Cart</h3>
+        <p class="text-xs text-[#8b6f47]"><span id="cartItemCount">0</span> item(s) • Carbon-neutral</p>
+      </div>
+    </div>
+    <button onclick="toggleCart()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#ebe5d4] text-[#5a4a3a] transition">
+      <i class="fa-solid fa-xmark text-lg"></i>
+    </button>
+  </div>
+  
+  <!-- Items -->
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3">
+    <!-- Empty state -->
+    <div id="cartEmpty" class="flex flex-col items-center justify-center h-full text-center py-10">
+      <div class="w-24 h-24 bg-[#ebe5d4] blob-1 flex items-center justify-center mb-4">
+        <i class="fa-solid fa-seedling text-3xl text-[#5a8a3a]"></i>
+      </div>
+      <h4 class="font-display text-lg font-bold text-[#2d5a3d] mb-1">Your cart is empty</h4>
+      <p class="text-sm text-[#8b6f47] mb-5 max-w-xs">Browse our eco-certified tech collection and start saving the planet, one device at a time.</p>
+      <button onclick="toggleCart()" class="btn-eco text-white text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
+        <i class="fa-solid fa-leaf"></i> Start Shopping
+      </button>
+    </div>
+  </div>
+  
+  <!-- Footer Summary -->
+  <div id="cartFooter" class="hidden border-t border-[#ebe5d4] bg-white p-5">
+    <div class="space-y-2 mb-4 text-sm">
+      <div class="flex justify-between text-[#5a4a3a]">
+        <span>Subtotal</span>
+        <span class="font-semibold" id="cartSubtotal">$0</span>
+      </div>
+      <div class="flex justify-between text-[#5a8a3a]">
+        <span>You save</span>
+        <span class="font-semibold" id="cartSavings">$0</span>
+      </div>
+      <div class="flex justify-between text-[#5a4a3a]">
+        <span>Delivery (Carbon-Neutral)</span>
+        <span class="font-semibold text-[#5a8a3a]">FREE</span>
+      </div>
+      <div class="flex justify-between text-base pt-2 border-t border-[#ebe5d4]">
+        <span class="font-bold text-[#2d5a3d]">Total</span>
+        <span class="font-bold text-[#2d5a3d]" id="cartTotal">$0</span>
+      </div>
+    </div>
+    
+    <!-- Eco impact -->
+    <div class="bg-gradient-to-r from-[#d4e4d0] to-[#7ba882]/20 rounded-xl p-3 mb-4 flex items-center gap-3">
+      <i class="fa-solid fa-leaf text-[#5a8a3a] text-lg"></i>
+      <div class="text-xs text-[#2d5a3d]">
+        <strong>Eco Impact:</strong> This order saves <span id="cartCO2" class="font-bold">0 kg CO₂</span> emissions!
+      </div>
+    </div>
+    
+    <button onclick="checkout()" class="btn-eco w-full text-white font-semibold py-3.5 rounded-xl inline-flex items-center justify-center gap-2">
+      <i class="fa-solid fa-lock"></i> Secure Checkout
+    </button>
+    <p class="text-xs text-center text-[#8b6f47] mt-2">No login required • COD available • EMI options</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast bg-white rounded-2xl shadow-2xl border border-[#ebe5d4] px-5 py-4 flex items-center gap-3 max-w-sm">
+  <div class="w-10 h-10 bg-gradient-to-br from-[#5a8a3a] to-[#2d5a3d] rounded-full flex items-center justify-center flex-shrink-0">
+    <i class="fa-solid fa-check text-white"></i>
+  </div>
+  <div>
+    <div class="font-semibold text-sm text-[#2d5a3d]" id="toastTitle">Added to cart</div>
+    <div class="text-xs text-[#8b6f47]" id="toastMessage">Item successfully added</div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// Product Data
+// ============================================
+const products = [
+  {
+    id: 1,
+    name: "Refurbished MacBook Air M1",
+    category: "Laptops",
+    ecoScore: "A+",
+    price: 64999,
+    mrp: 99999,
+    rating: 4.8,
+    reviews: 234,
+    tag: "Refurbished",
+    co2: "30kg CO₂ saved",
+    icon: "fa-laptop",
+    color: "from-[#d4e4d0] to-[#7ba882]"
+  },
+  {
+    id: 2,
+    name: "Refurbished iPhone 12 64GB",
+    category: "Phones",
+    ecoScore: "A",
+    price: 28999,
+    mrp: 59900,
+    rating: 4.6,
+    reviews: 512,
+    tag: "Refurbished",
+    co2: "22kg CO₂ saved",
+    icon: "fa-mobile-screen",
+    color: "from-[#e8d9b8] to-[#c4a578]"
+  },
+  {
+    id: 3,
+    name: 'Energy-Efficient LED Monitor 24"',
+    category: "Monitors",
+    ecoScore: "A+",
+    price: 8499,
+    mrp: 14999,
+    rating: 4.5,
+    reviews: 187,
+    tag: "Energy Efficient",
+    co2: "40% less energy",
+    icon: "fa-display",
+    color: "from-[#d4e4d0] to-[#5a8a3a]"
+  },
+  {
+    id: 4,
+    name: "Solar Power Bank 20000mAh",
+    category: "Accessories",
+    ecoScore: "A+",
+    price: 1299,
+    mrp: 2499,
+    rating: 4.4,
+    reviews: 893,
+    tag: "Solar Powered",
+    co2: "100% renewable",
+    icon: "fa-solar-panel",
+    color: "from-[#e8d9b8] to-[#b8845f]"
+  },
+  {
+    id: 5,
+    name: "Refurbished Dell Latitude 5420",
+    category: "Laptops",
+    ecoScore: "A",
+    price: 32999,
+    mrp: 65000,
+    rating: 4.7,
+    reviews: 156,
+    tag: "Refurbished",
+    co2: "28kg CO₂ saved",
+    icon: "fa-laptop",
+    color: "from-[#d4e4d0] to-[#4a7c59]"
+  },
+  {
+    id: 6,
+    name: "Bamboo Wireless Keyboard",
+    category: "Accessories",
+    ecoScore: "A+",
+    price: 2199,
+    mrp: 3499,
+    rating: 4.5,
+    reviews: 421,
+    tag: "Sustainable",
+    co2: "Biodegradable",
+    icon: "fa-keyboard",
+    color: "from-[#e8d9b8] to-[#5a8a3a]"
+  },
+  {
+    id: 7,
+    name: "Refurbished Galaxy Watch 4",
+    category: "Wearables",
+    ecoScore: "B",
+    price: 11999,
+    mrp: 24999,
+    rating: 4.3,
+    reviews: 98,
+    tag: "Refurbished",
+    co2: "15kg CO₂ saved",
+    icon: "fa-watch",
+    color: "from-[#d4e4d0] to-[#7ba882]"
+  },
+  {
+    id: 8,
+    name: "Energy Star Laser Printer",
+    category: "Smart Home",
+    ecoScore: "A",
+    price: 6999,
+    mrp: 12999,
+    rating: 4.2,
+    reviews: 245,
+    tag: "Energy Efficient",
+    co2: "35% less energy",
+    icon: "fa-print",
+    color: "from-[#e8d9b8] to-[#8b6f47]"
+  }
+];
+
+// ============================================
+// State
+// ============================================
+let cart = [];
+let currentSearchTerm = '';
+let currentEcoFilter = 'all';
+let currentCondition = 'working';
+
+// ============================================
+// Format currency
+// ============================================
+function formatINR(amount) {
+  return '$' + amount.toLocaleString('en-US');
+}
+
+// ============================================
+// Render Products
+// ============================================
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const noResults = document.getElementById('noResults');
+  
+  const filtered = products.filter(p => {
+    const matchesSearch = p.name.toLowerCase().includes(currentSearchTerm.toLowerCase()) 
+                       || p.category.toLowerCase().includes(currentSearchTerm.toLowerCase());
+    const matchesEco = currentEcoFilter === 'all' || p.ecoScore === currentEcoFilter;
+    return matchesSearch && matchesEco;
+  });
+  
+  document.getElementById('resultCount').textContent = filtered.length;
+  
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noResults.classList.remove('hidden');
+    return;
+  }
+  
+  noResults.classList.add('hidden');
+  
+  grid.innerHTML = filtered.map((p, idx) => {
+    const savings = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+    const ecoClass = p.ecoScore === 'A+' ? 'eco-a-plus' : p.ecoScore === 'A' ? 'eco-a' : 'eco-b';
+    return `
+      <div class="product-card rounded-3xl overflow-hidden flex flex-col animate-fade-up" style="animation-delay:${idx * 0.05}s;">
+        <!-- Image area -->
+        <div class="relative aspect-square img-placeholder overflow-hidden">
+          <div class="product-image absolute inset-0 bg-gradient-to-br ${p.color} flex items-center justify-center">
+            <i class="fa-solid ${p.icon} text-5xl sm:text-6xl text-white/80"></i>
+          </div>
+          
+          <!-- Eco Score Badge -->
+          <div class="absolute top-3 left-3 ${ecoClass} text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg">
+            <i class="fa-solid fa-leaf text-[10px]"></i> Eco ${p.ecoScore}
+          </div>
+          
+          <!-- Discount Badge -->
+          <div class="absolute top-3 right-3 bg-[#c4a578] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg">
+            -${savings}%
+          </div>
+          
+          <!-- Tag -->
+          <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur text-[#2d5a3d] text-[10px] font-semibold px-2 py-1 rounded-full uppercase tracking-wider">
+            ${p.tag}
+          </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-4 flex flex-col flex-1">
+          <div class="text-[10px] text-[#8b6f47] uppercase tracking-wider mb-1">${p.category}</div>
+          <h3 class="font-semibold text-sm text-[#2d5a3d] leading-snug mb-2 min-h-[2.5rem]">${p.name}</h3>
+          
+          <!-- Rating -->
+          <div class="flex items-center gap-1.5 mb-3">
+            <div class="flex gap-0.5">
+              ${renderStars(p.rating)}
+            </div>
+            <span class="text-xs text-[#8b6f47]">${p.rating} (${p.reviews})</span>
+          </div>
+          
+          <!-- Eco impact -->
+          <div class="text-[11px] text-[#5a8a3a] mb-3 flex items-center gap-1.5">
+            <i class="fa-solid fa-leaf"></i> ${p.co2}
+          </div>
+          
+          <!-- Price -->
+          <div class="mt-auto">
+            <div class="flex items-baseline gap-2 mb-3">
+              <span class="font-display text-xl font-bold text-[#2d5a3d]">${formatINR(p.price)}</span>
+              <span class="mrp-strike text-xs">${formatINR(p.mrp)}</span>
+            </div>
+            <button onclick="addToCart(${p.id})" class="btn-eco w-full text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl inline-flex items-center justify-center gap-2">
+              <i class="fa-solid fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderStars(rating) {
+  let html = '';
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  for (let i = 0; i < full; i++) html += '<i class="fa-solid fa-star star text-[10px]"></i>';
+  if (half) html += '<i class="fa-solid fa-star-half-stroke star text-[10px]"></i>';
+  for (let i = full + (half ? 1 : 0); i < 5; i++) html += '<i class="fa-regular fa-star star text-[10px]"></i>';
+  return html;
+}
+
+// ============================================
+// Search & Filter
+// ============================================
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  currentSearchTerm = e.target.value;
+  renderProducts();
+});
+document.getElementById('searchInputMobile').addEventListener('input', (e) => {
+  currentSearchTerm = e.target.value;
+  renderProducts();
+});
+
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    currentEcoFilter = chip.dataset.score;
+    renderProducts();
+  });
+});
+
+// ============================================
+// Cart Functions
+// ============================================
+function addToCart(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  
+  const existing = cart.find(item => item.id === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  
+  updateCartUI();
+  showToast(`${product.name} added to cart`, 'Item successfully added');
+  
+  // Bounce cart icon
+  const badge = document.getElementById('cartCount');
+  badge.classList.add('cart-bounce');
+  setTimeout(() => badge.classList.remove('cart-bounce'), 600);
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  updateCartUI();
+}
+
+function updateQty(productId, delta) {
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    removeFromCart(productId);
+  } else {
+    updateCartUI();
+  }
+}
+
+function updateCartUI() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const mrpTotal = cart.reduce((sum, item) => sum + item.mrp * item.qty, 0);
+  const savings = mrpTotal - subtotal;
+  
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartItemCount').textContent = count;
+  document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+  document.getElementById('cartSavings').textContent = formatINR(savings);
+  document.getElementById('cartTotal').textContent = formatINR(subtotal);
+  
+  // Calculate CO2 saved (estimate based on items)
+  let co2Saved = 0;
+  cart.forEach(item => {
+    const match = item.co2.match(/(\d+)/);
+    if (match) co2Saved += parseInt(match[1]) * item.qty;
+  });
+  document.getElementById('cartCO2').textContent = co2Saved + ' kg CO₂';
+  
+  // Render items
+  const itemsContainer = document.getElementById('cartItems');
+  const emptyState = document.getElementById('cartEmpty');
+  const footer = document.getElementById('cartFooter');
+  
+  if (cart.length === 0) {
+    itemsContainer.innerHTML = '';
+    itemsContainer.appendChild(emptyState);
+    emptyState.style.display = 'flex';
+    footer.classList.add('hidden');
+  } else {
+    emptyState.style.display = 'none';
+    itemsContainer.innerHTML = cart.map(item => `
+      <div class="bg-white rounded-2xl p-3 border border-[#ebe5d4] flex gap-3">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid ${item.icon} text-2xl text-white/80"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="font-semibold text-xs sm:text-sm text-[#2d5a3d] leading-snug">${item.name}</h4>
+            <button onclick="removeFromCart(${item.id})" class="text-[#8b6f47] hover:text-[#b8845f] transition flex-shrink-0">
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+          </div>
+          <div class="text-[10px] text-[#5a8a3a] mt-0.5 flex items-center gap-1">
+            <i class="fa-solid fa-leaf"></i> Eco ${item.ecoScore} • ${item.co2}
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center gap-2 bg-[#faf8f3] rounded-full">
+              <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center text-[#4a7c59] hover:bg-[#ebe5d4] rounded-full transition">
+                <i class="fa-solid fa-minus text-[10px]"></i>
+              </button>
+              <span class="text-xs font-semibold text-[#2d5a3d] min-w-[20px] text-center">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center text-[#4a7c59] hover:bg-[#ebe5d4] rounded-full transition">
+                <i class="fa-solid fa-plus text-[10px]"></i>
+              </button>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-sm text-[#2d5a3d]">${formatINR(item.price * item.qty)}</div>
+              <div class="mrp-strike text-[10px]">${formatINR(item.mrp * item.qty)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    footer.classList.remove('hidden');
+  }
+}
+
+function toggleCart() {
+  const drawer = document.getElementById('cartDrawer');
+  const backdrop = document.getElementById('cartBackdrop');
+  drawer.classList.toggle('open');
+  backdrop.classList.toggle('open');
+  document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  showToast('Order placed successfully!', 'Carbon-neutral delivery on the way 🌱');
+  cart = [];
+  updateCartUI();
+  setTimeout(() => toggleCart(), 1500);
+}
+
+// ============================================
+// Recycling Estimator
+// ============================================
+function estimateValue() {
+  const deviceType = document.getElementById('deviceType').value;
+  const brand = document.getElementById('brand').value;
+  const age = parseInt(document.getElementById('age').value);
+  
+  // Base values by device type (in USD)
+  const baseValues = {
+    laptop: 18000,
+    phone: 9000,
+    tablet: 7000,
+    smartwatch: 3500,
+    monitor: 4000,
+    other: 1500
+  };
+  
+  // Brand multipliers
+  const brandMult = {
+    apple: 1.5,
+    samsung: 1.25,
+    dell: 1.1,
+    hp: 1.0,
+    lenovo: 1.0,
+    oneplus: 1.15,
+    xiaomi: 0.9,
+    other: 0.7
+  };
+  
+  // Condition multipliers
+  const conditionMult = {
+    working: 1.0,
+    minor: 0.6,
+    broken: 0.25
+  };
+  
+  // Age depreciation
+  const ageMult = Math.max(0.2, 1 - (age * 0.18));
+  
+  const value = Math.round(
+    baseValues[deviceType] * brandMult[brand] * conditionMult[currentCondition] * ageMult
+  );
+  
+  const finalValue = Math.max(200, value); // Minimum $200
+  
+  document.getElementById('estimateValue').textContent = formatINR(finalValue);
+  
+  let note = '';
+  if (finalValue >= 15000) note = 'Premium device — top trade-in value!';
+  else if (finalValue >= 8000) note = 'Great value — consider upgrading today!';
+  else if (finalValue >= 3000) note = 'Decent value — still worth recycling.';
+  else note = 'Even broken devices contain valuable materials. Recycle responsibly!';
+  
+  document.getElementById('estimateNote').textContent = note;
+  
+  const resultDiv = document.getElementById('estimatorResult');
+  resultDiv.classList.add('show');
+}
+
+function closeEstimator() {
+  document.getElementById('estimatorResult').classList.remove('show');
+}
+
+function schedulePickup() {
+  showToast('Pickup scheduled!', 'Our team will contact you within 24 hours 🌱');
+  closeEstimator();
+}
+
+// Condition buttons
+document.querySelectorAll('.condition-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.condition-btn').forEach(b => {
+      b.classList.remove('active', 'border-[#4a7c59]', 'bg-[#4a7c59]/10');
+      b.classList.add('border-[#ebe5d4]', 'bg-white');
+    });
+    btn.classList.add('active', 'border-[#4a7c59]', 'bg-[#4a7c59]/10');
+    btn.classList.remove('border-[#ebe5d4]', 'bg-white');
+    currentCondition = btn.dataset.condition;
+  });
+});
+
+// ============================================
+// Newsletter
+// ============================================
+function subscribeNewsletter(e) {
+  e.preventDefault();
+  const email = e.target.querySelector('input').value;
+  showToast('Subscribed successfully!', `Welcome to our eco-community 🌱`);
+  e.target.reset();
+}
+
+// ============================================
+// Toast
+// ============================================
+function showToast(title, message) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMessage').textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ============================================
+// Mobile Menu
+// ============================================
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ============================================
+// Counter Animation
+// ============================================
+function animateCounters() {
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    const target = parseInt(counter.dataset.target);
+    const duration = 2000;
+    const start = performance.now();
+    
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(target * eased);
+      counter.textContent = current.toLocaleString('en-US');
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+// ============================================
+// Reveal on Scroll
+// ============================================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ============================================
+// Initialize
+// ============================================
+renderProducts();
+updateCartUI();
+
+// Start counter animation when hero is visible
+const heroSection = document.querySelector('section.leaf-pattern');
+const heroObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    animateCounters();
+    heroObserver.disconnect();
+  }
+}, { threshold: 0.3 });
+heroObserver.observe(heroSection);
+
+// Close cart on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const drawer = document.getElementById('cartDrawer');
+    if (drawer.classList.contains('open')) toggleCart();
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenu.classList.contains('open')) toggleMobileMenu();
+  }
+});
+</script>
+
+<div style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111827;color:#fff;padding:10px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)">Demo theme by IndiaStoreTech — sample products &amp; prices. <a href="/quote.html" style="color:#facc15;text-decoration:none">Get yours &rarr;</a> &middot; <a href="/intelligence/index.html" style="color:#93c5fd;text-decoration:none">All demos</a></div></body>
+</html>

@@ -1,0 +1,914 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndiaStoreTech - Vibrant Marketplace</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+:root {
+  --blue-primary: #1565C0;
+  --blue-dark: #0D47A1;
+  --blue-light: #42A5F5;
+  --yellow: #FFC107;
+  --yellow-bright: #FFD600;
+  --orange: #FF6D00;
+  --orange-light: #FF9100;
+  --orange-deep: #E65100;
+  --green: #2E7D32;
+  --green-light: #43A047;
+  --bg: #F5F5F5;
+  --card: #FFFFFF;
+  --text-dark: #212121;
+  --text-mid: #616161;
+  --text-light: #9E9E9E;
+}
+
+body { background: var(--bg); color: var(--text-dark); overflow-x: hidden; }
+
+/* Offer Ticker */
+.ticker-wrap { background: linear-gradient(90deg, var(--orange-deep), var(--orange), var(--orange-light)); overflow: hidden; white-space: nowrap; }
+.ticker-content { display: inline-block; animation: ticker 30s linear infinite; }
+.ticker-content span { display: inline-block; padding: 0 3rem; color: white; font-weight: 600; font-size: 0.85rem; }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* Header */
+.main-header { background: linear-gradient(135deg, var(--blue-dark), var(--blue-primary)); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+
+/* Search */
+.search-box { background: white; border-radius: 8px; overflow: hidden; display: flex; }
+.search-box input { border: none; outline: none; padding: 0.65rem 1rem; flex: 1; font-size: 0.9rem; }
+.search-box button { background: var(--yellow); border: none; padding: 0 1.2rem; cursor: pointer; color: var(--blue-dark); font-weight: 700; font-size: 1rem; transition: background 0.2s; }
+.search-box button:hover { background: var(--yellow-bright); }
+
+/* Category Strip */
+.cat-strip { background: white; border-bottom: 2px solid #E0E0E0; overflow-x: auto; scrollbar-width: none; }
+.cat-strip::-webkit-scrollbar { display: none; }
+.cat-item { display: flex; flex-direction: column; align-items: center; padding: 0.75rem 1.25rem; cursor: pointer; transition: all 0.2s; min-width: 90px; border-bottom: 3px solid transparent; }
+.cat-item:hover, .cat-item.active { border-bottom-color: var(--blue-primary); background: #E3F2FD; }
+.cat-item i { font-size: 1.4rem; color: var(--blue-primary); margin-bottom: 0.25rem; }
+.cat-item span { font-size: 0.72rem; font-weight: 600; color: var(--text-mid); text-align: center; white-space: nowrap; }
+.cat-item:hover span, .cat-item.active span { color: var(--blue-primary); }
+
+/* Hero Carousel */
+.carousel-container { position: relative; overflow: hidden; border-radius: 12px; }
+.carousel-track { display: flex; transition: transform 0.5s ease; }
+.carousel-slide { min-width: 100%; position: relative; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carousel-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 2rem 3rem; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.9); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; z-index: 10; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); transition: all 0.2s; }
+.carousel-btn:hover { background: white; transform: translateY(-50%) scale(1.1); }
+.carousel-prev { left: 12px; }
+.carousel-next { right: 12px; }
+.carousel-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+.carousel-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.3s; border: none; }
+.carousel-dot.active { background: var(--yellow); transform: scale(1.2); }
+
+/* Category Tiles */
+.cat-tile { background: white; border-radius: 12px; padding: 1.25rem; text-align: center; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.cat-tile:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); border-color: var(--blue-light); }
+.cat-tile-img { width: 80px; height: 80px; margin: 0 auto 0.75rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+.cat-tile h4 { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); }
+.cat-tile p { font-size: 0.72rem; color: var(--green); font-weight: 500; }
+
+/* Deal Card */
+.deal-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.3s; position: relative; }
+.deal-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.deal-badge { position: absolute; top: 10px; left: 10px; background: var(--orange); color: white; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px; z-index: 5; }
+.deal-img { width: 100%; aspect-ratio: 1; object-fit: contain; padding: 1rem; background: #FAFAFA; }
+.deal-info { padding: 0.75rem 1rem 1rem; }
+.deal-title { font-size: 0.82rem; font-weight: 500; color: var(--text-dark); line-height: 1.3; margin-bottom: 0.4rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.deal-price { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.3rem; }
+.deal-price .price { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); }
+.deal-price .mrp { font-size: 0.78rem; color: var(--text-light); text-decoration: line-through; }
+.deal-price .off { font-size: 0.75rem; font-weight: 600; color: var(--green); }
+.deal-rating { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.6rem; }
+.deal-rating .stars { background: var(--green); color: white; font-size: 0.65rem; padding: 0.1rem 0.4rem; border-radius: 3px; font-weight: 600; }
+.deal-rating .count { font-size: 0.7rem; color: var(--text-light); }
+.add-cart-btn { width: 100%; padding: 0.55rem; background: linear-gradient(135deg, var(--yellow), var(--orange-light)); border: none; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s; color: var(--text-dark); }
+.add-cart-btn:hover { transform: scale(1.02); box-shadow: 0 4px 12px rgba(255,109,0,0.3); }
+
+/* Bank Offers Strip */
+.bank-strip { background: linear-gradient(90deg, #E8F5E9, #C8E6C9, #E8F5E9); border: 1px solid #A5D6A7; border-radius: 12px; }
+
+/* Why Choose */
+.why-card { background: white; border-radius: 12px; padding: 1.5rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.3s; }
+.why-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.why-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; }
+
+/* Testimonial */
+.testi-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: relative; }
+.testi-card::before { content: '"'; position: absolute; top: 0.5rem; left: 1rem; font-size: 3rem; color: var(--yellow); font-family: serif; line-height: 1; }
+
+/* Newsletter */
+.newsletter-section { background: linear-gradient(135deg, var(--blue-dark), var(--blue-primary), var(--blue-light)); }
+
+/* Cart Drawer */
+.cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; opacity: 0; visibility: hidden; transition: all 0.3s; }
+.cart-overlay.open { opacity: 1; visibility: visible; }
+.cart-drawer { position: fixed; top: 0; right: -420px; width: 400px; max-width: 90vw; height: 100vh; background: white; z-index: 201; transition: right 0.3s ease; display: flex; flex-direction: column; box-shadow: -4px 0 20px rgba(0,0,0,0.2); }
+.cart-drawer.open { right: 0; }
+.cart-item-row { display: flex; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid #EEE; align-items: center; }
+.cart-item-img { width: 60px; height: 60px; border-radius: 8px; object-fit: contain; background: #F5F5F5; flex-shrink: 0; }
+
+/* Countdown */
+.countdown-box { display: inline-flex; align-items: center; gap: 0.4rem; }
+.countdown-unit { background: var(--blue-dark); color: white; font-weight: 700; font-size: 0.85rem; padding: 0.2rem 0.45rem; border-radius: 4px; min-width: 32px; text-align: center; }
+.countdown-sep { color: var(--blue-dark); font-weight: 700; }
+
+/* Sort/Filter */
+.filter-btn { padding: 0.5rem 1rem; border-radius: 20px; border: 2px solid #E0E0E0; background: white; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: all 0.2s; color: var(--text-mid); }
+.filter-btn:hover, .filter-btn.active { border-color: var(--blue-primary); background: #E3F2FD; color: var(--blue-primary); }
+
+/* Toast */
+.toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--green); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; z-index: 300; opacity: 0; transition: all 0.3s; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* Mobile Category Tiles Scroll */
+.cat-tiles-scroll { overflow-x: auto; scrollbar-width: none; }
+.cat-tiles-scroll::-webkit-scrollbar { display: none; }
+
+/* Pulse animation for deals */
+@keyframes pulse-deal { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.pulse-deal { animation: pulse-deal 2s ease-in-out infinite; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F5F5F5; }
+::-webkit-scrollbar-thumb { background: #BDBDBD; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9E9E9E; }
+
+@media (max-width: 768px) {
+  .carousel-overlay { padding: 1rem 1.5rem; }
+  .carousel-overlay h2 { font-size: 1.2rem !important; }
+  .carousel-overlay p { font-size: 0.85rem !important; }
+}
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script></head>
+<body>
+
+<!-- Offer Ticker -->
+<div class="ticker-wrap py-1.5">
+  <div class="ticker-content">
+    <span>🔥 MEGA SALE: Up to 80% OFF on Electronics!</span>
+    <span>💳 HDFC Bank: Extra 10% Instant Discount</span>
+    <span>🚚 FREE Delivery on orders above $499</span>
+    <span>⚡ Flash Deal: Smartphones starting $5,999</span>
+    <span>🎁 SBI Card: No Cost EMI on select items</span>
+    <span>📦 Same Day Delivery in Delhi NCR</span>
+    <span>🔥 MEGA SALE: Up to 80% OFF on Electronics!</span>
+    <span>💳 HDFC Bank: Extra 10% Instant Discount</span>
+    <span>🚚 FREE Delivery on orders above $499</span>
+    <span>⚡ Flash Deal: Smartphones starting $5,999</span>
+    <span>🎁 SBI Card: No Cost EMI on select items</span>
+    <span>📦 Same Day Delivery in Delhi NCR</span>
+  </div>
+</div>
+
+<!-- Main Header -->
+<header class="main-header">
+  <div class="max-w-7xl mx-auto px-4 py-2.5">
+    <!-- Top Row -->
+    <div class="flex items-center gap-4 flex-wrap">
+      <!-- Logo -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-content-center" style="background: var(--yellow); display:flex; align-items:center; justify-content:center;">
+          <i class="fas fa-bolt text-xl" style="color: var(--blue-dark);"></i>
+        </div>
+        <div>
+          <h1 class="text-white font-extrabold text-lg leading-tight tracking-tight">IndiaStore<span style="color: var(--yellow);">Tech</span></h1>
+          <p class="text-xs text-blue-200 -mt-0.5">Vibrant Marketplace</p>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="hidden md:flex items-center gap-1.5 text-white cursor-pointer hover:text-yellow-300 transition flex-shrink-0" onclick="document.getElementById('locationModal').style.display='flex'">
+        <i class="fas fa-map-marker-alt text-sm" style="color: var(--yellow);"></i>
+        <div>
+          <p class="text-xs text-blue-200 leading-tight">Deliver to</p>
+          <p class="text-xs font-semibold leading-tight">Delhi 110001 <i class="fas fa-chevron-down text-xs ml-0.5"></i></p>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-box flex-1 min-w-0 mx-2" style="max-width: 600px;">
+        <input type="text" id="searchInput" placeholder="Search for mobiles, laptops, gadgets & more..." oninput="filterProducts()">
+        <button onclick="filterProducts()"><i class="fas fa-search"></i></button>
+      </div>
+
+      <!-- Cart -->
+      <button onclick="toggleCart()" class="flex items-center gap-2 text-white hover:text-yellow-300 transition flex-shrink-0 relative">
+        <div class="relative">
+          <i class="fas fa-shopping-cart text-xl"></i>
+          <span id="cartCount" class="absolute -top-2 -right-2.5 bg-yellow-400 text-blue-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center" style="display:none;">0</span>
+        </div>
+        <span class="hidden sm:inline text-sm font-semibold">Cart</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Category Strip -->
+<div class="cat-strip">
+  <div class="max-w-7xl mx-auto px-4 flex">
+    <div class="cat-item active" data-category="all" onclick="setCategory(this, 'all')">
+      <i class="fas fa-th-large"></i><span>All</span>
+    </div>
+    <div class="cat-item" data-category="mobiles" onclick="setCategory(this, 'mobiles')">
+      <i class="fas fa-mobile-alt"></i><span>Mobiles</span>
+    </div>
+    <div class="cat-item" data-category="laptops" onclick="setCategory(this, 'laptops')">
+      <i class="fas fa-laptop"></i><span>Laptops</span>
+    </div>
+    <div class="cat-item" data-category="audio" onclick="setCategory(this, 'audio')">
+      <i class="fas fa-headphones"></i><span>Audio</span>
+    </div>
+    <div class="cat-item" data-category="wearables" onclick="setCategory(this, 'wearables')">
+      <i class="fas fa-clock"></i><span>Wearables</span>
+    </div>
+    <div class="cat-item" data-category="tablets" onclick="setCategory(this, 'tablets')">
+      <i class="fas fa-tablet-alt"></i><span>Tablets</span>
+    </div>
+    <div class="cat-item" data-category="cameras" onclick="setCategory(this, 'cameras')">
+      <i class="fas fa-camera"></i><span>Cameras</span>
+    </div>
+    <div class="cat-item" data-category="accessories" onclick="setCategory(this, 'accessories')">
+      <i class="fas fa-plug"></i><span>Accessories</span>
+    </div>
+    <div class="cat-item" data-category="gaming" onclick="setCategory(this, 'gaming')">
+      <i class="fas fa-gamepad"></i><span>Gaming</span>
+    </div>
+    <div class="cat-item" data-category="storage" onclick="setCategory(this, 'storage')">
+      <i class="fas fa-hdd"></i><span>Storage</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 py-4">
+
+  <!-- Hero Carousel -->
+  <div class="carousel-container mb-6" style="height: 320px;">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide">
+        <div style="width:100%;height:320px;background:linear-gradient(135deg,#0D47A1,#1565C0,#42A5F5);position:relative;">
+          <img src="https://picsum.photos/seed/techsale1/1200/400.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.2;" alt="">
+          <div class="carousel-overlay">
+            <p class="text-yellow-300 font-bold text-sm mb-1 uppercase tracking-wider">Mega Electronics Sale</p>
+            <h2 class="text-white font-extrabold text-3xl md:text-4xl mb-2" style="text-shadow: 0 2px 8px rgba(0,0,0,0.3);">Up to 70% OFF<br>on Top Gadgets!</h2>
+            <p class="text-blue-100 mb-4 text-sm">Limited time offers on smartphones, laptops & more</p>
+            <button class="px-6 py-2.5 rounded-lg font-bold text-sm" style="background:var(--yellow);color:var(--blue-dark);">Shop Now <i class="fas fa-arrow-right ml-1"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div style="width:100%;height:320px;background:linear-gradient(135deg,#E65100,#FF6D00,#FF9100);position:relative;">
+          <img src="https://picsum.photos/seed/techsale2/1200/400.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.2;" alt="">
+          <div class="carousel-overlay">
+            <p class="text-yellow-200 font-bold text-sm mb-1 uppercase tracking-wider">Flash Deal Zone</p>
+            <h2 class="text-white font-extrabold text-3xl md:text-4xl mb-2" style="text-shadow: 0 2px 8px rgba(0,0,0,0.3);">Smartphones<br>Starting $5,999</h2>
+            <p class="text-orange-100 mb-4 text-sm">EMI options available | No cost EMI on HDFC</p>
+            <button class="px-6 py-2.5 rounded-lg font-bold text-sm" style="background:var(--yellow);color:var(--blue-dark);">Grab Now <i class="fas fa-bolt ml-1"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div style="width:100%;height:320px;background:linear-gradient(135deg,#1B5E20,#2E7D32,#43A047);position:relative;">
+          <img src="https://picsum.photos/seed/techsale3/1200/400.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.2;" alt="">
+          <div class="carousel-overlay">
+            <p class="text-yellow-300 font-bold text-sm mb-1 uppercase tracking-wider">New Launches</p>
+            <h2 class="text-white font-extrabold text-3xl md:text-4xl mb-2" style="text-shadow: 0 2px 8px rgba(0,0,0,0.3);">Latest Laptops<br>& Tablets</h2>
+            <p class="text-green-100 mb-4 text-sm">Free delivery + Extended warranty on all new launches</p>
+            <button class="px-6 py-2.5 rounded-lg font-bold text-sm" style="background:var(--yellow);color:var(--blue-dark);">Explore <i class="fas fa-arrow-right ml-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn carousel-prev" onclick="moveCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-btn carousel-next" onclick="moveCarousel(1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="carousel-dots" id="carouselDots">
+      <button class="carousel-dot active" onclick="goToSlide(0)"></button>
+      <button class="carousel-dot" onclick="goToSlide(1)"></button>
+      <button class="carousel-dot" onclick="goToSlide(2)"></button>
+    </div>
+  </div>
+
+  <!-- Category Tiles -->
+  <section class="mb-8">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-bold text-xl" style="color:var(--blue-dark);"><i class="fas fa-th-large mr-2" style="color:var(--orange);"></i>Shop by Category</h2>
+    </div>
+    <div class="cat-tiles-scroll">
+      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+        <div class="cat-tile" onclick="setCategory(document.querySelector('[data-category=mobiles]'), 'mobiles')">
+          <div class="cat-tile-img">📱</div>
+          <h4>Mobiles</h4><p>Up to 60% Off</p>
+        </div>
+        <div class="cat-tile" onclick="setCategory(document.querySelector('[data-category=laptops]'), 'laptops')">
+          <div class="cat-tile-img">💻</div>
+          <h4>Laptops</h4><p>From $18,999</p>
+        </div>
+        <div class="cat-tile" onclick="setCategory(document.querySelector('[data-category=audio]'), 'audio')">
+          <div class="cat-tile-img">🎧</div>
+          <h4>Audio</h4><p>Up to 75% Off</p>
+        </div>
+        <div class="cat-tile" onclick="setCategory(document.querySelector('[data-category=wearables]'), 'wearables')">
+          <div class="cat-tile-img">⌚</div>
+          <h4>Wearables</h4><p>From $999</p>
+        </div>
+        <div class="cat-tile" onclick="setCategory(document.querySelector('[data-category=tablets]'), 'tablets')">
+          <div class="cat-tile-img">📟</div>
+          <h4>Tablets</h4><p>Up to 45% Off</p>
+        </div>
+        <div class="cat-tile" onclick="setCategory(document.querySelector('[data-category=cameras]'), 'cameras')">
+          <div class="cat-tile-img">📷</div>
+          <h4>Cameras</h4><p>From $8,999</p>
+        </div>
+        <div class="cat-tile" onclick="setCategory(document.querySelector('[data-category=gaming]'), 'gaming')">
+          <div class="cat-tile-img">🎮</div>
+          <h4>Gaming</h4><p>Up to 55% Off</p>
+        </div>
+        <div class="cat-tile" onclick="setCategory(document.querySelector('[data-category=storage]'), 'storage')">
+          <div class="cat-tile-img">💾</div>
+          <h4>Storage</h4><p>From $399</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deals of the Day -->
+  <section class="mb-8">
+    <div class="flex flex-wrap items-center justify-between mb-4 gap-2">
+      <div class="flex items-center gap-3">
+        <h2 class="font-bold text-xl" style="color:var(--blue-dark);"><i class="fas fa-fire mr-2" style="color:var(--orange);"></i>Deals of the Day</h2>
+        <div class="countdown-box">
+          <span class="text-xs font-semibold text-gray-500">Ends in</span>
+          <span class="countdown-unit" id="cdHours">08</span>
+          <span class="countdown-sep">:</span>
+          <span class="countdown-unit" id="cdMins">45</span>
+          <span class="countdown-sep">:</span>
+          <span class="countdown-unit" id="cdSecs">30</span>
+        </div>
+      </div>
+      <a href="#products" class="text-sm font-semibold" style="color:var(--blue-primary);">View All <i class="fas fa-chevron-right text-xs"></i></a>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+      <div class="deal-card pulse-deal" style="animation-delay:0s;">
+        <span class="deal-badge">-62%</span>
+        <img src="https://picsum.photos/seed/deal1/300/300.jpg" class="deal-img" alt="">
+        <div class="deal-info">
+          <p class="deal-title">Wireless Earbuds Pro with ANC</p>
+          <div class="deal-price"><span class="price">$1,499</span><span class="mrp">$3,999</span><span class="off">62% off</span></div>
+          <div class="deal-rating"><span class="stars">4.3 ★</span><span class="count">(2,841)</span></div>
+          <button class="add-cart-btn" onclick="addToCart('Wireless Earbuds Pro',1499,this)"><i class="fas fa-cart-plus mr-1"></i>Add to Cart</button>
+        </div>
+      </div>
+      <div class="deal-card pulse-deal" style="animation-delay:0.3s;">
+        <span class="deal-badge">-55%</span>
+        <img src="https://picsum.photos/seed/deal2/300/300.jpg" class="deal-img" alt="">
+        <div class="deal-info">
+          <p class="deal-title">Smart Fitness Band with SpO2</p>
+          <div class="deal-price"><span class="price">$1,799</span><span class="mrp">$3,999</span><span class="off">55% off</span></div>
+          <div class="deal-rating"><span class="stars">4.1 ★</span><span class="count">(5,102)</span></div>
+          <button class="add-cart-btn" onclick="addToCart('Smart Fitness Band',1799,this)"><i class="fas fa-cart-plus mr-1"></i>Add to Cart</button>
+        </div>
+      </div>
+      <div class="deal-card pulse-deal" style="animation-delay:0.6s;">
+        <span class="deal-badge">-71%</span>
+        <img src="https://picsum.photos/seed/deal3/300/300.jpg" class="deal-img" alt="">
+        <div class="deal-info">
+          <p class="deal-title">Portable Bluetooth Speaker 20W</p>
+          <div class="deal-price"><span class="price">$1,149</span><span class="mrp">$3,999</span><span class="off">71% off</span></div>
+          <div class="deal-rating"><span class="stars">4.4 ★</span><span class="count">(1,389)</span></div>
+          <button class="add-cart-btn" onclick="addToCart('Bluetooth Speaker 20W',1149,this)"><i class="fas fa-cart-plus mr-1"></i>Add to Cart</button>
+        </div>
+      </div>
+      <div class="deal-card pulse-deal" style="animation-delay:0.9s;">
+        <span class="deal-badge">-58%</span>
+        <img src="https://picsum.photos/seed/deal4/300/300.jpg" class="deal-img" alt="">
+        <div class="deal-info">
+          <p class="deal-title">20000mAh Power Bank Fast Charge</p>
+          <div class="deal-price"><span class="price">$999</span><span class="mrp">$2,399</span><span class="off">58% off</span></div>
+          <div class="deal-rating"><span class="stars">4.2 ★</span><span class="count">(8,456)</span></div>
+          <button class="add-cart-btn" onclick="addToCart('Power Bank 20000mAh',999,this)"><i class="fas fa-cart-plus mr-1"></i>Add to Cart</button>
+        </div>
+      </div>
+      <div class="deal-card pulse-deal hidden sm:block" style="animation-delay:1.2s;">
+        <span class="deal-badge">-50%</span>
+        <img src="https://picsum.photos/seed/deal5/300/300.jpg" class="deal-img" alt="">
+        <div class="deal-info">
+          <p class="deal-title">Gaming Mouse RGB 7200DPI</p>
+          <div class="deal-price"><span class="price">$749</span><span class="mrp">$1,499</span><span class="off">50% off</span></div>
+          <div class="deal-rating"><span class="stars">4.5 ★</span><span class="count">(3,211)</span></div>
+          <button class="add-cart-btn" onclick="addToCart('Gaming Mouse RGB',749,this)"><i class="fas fa-cart-plus mr-1"></i>Add to Cart</button>
+        </div>
+      </div>
+      <div class="deal-card pulse-deal hidden lg:block" style="animation-delay:1.5s;">
+        <span class="deal-badge">-65%</span>
+        <img src="https://picsum.photos/seed/deal6/300/300.jpg" class="deal-img" alt="">
+        <div class="deal-info">
+          <p class="deal-title">Type-C Hub 7-in-1 Multiport</p>
+          <div class="deal-price"><span class="price">$699</span><span class="mrp">$1,999</span><span class="off">65% off</span></div>
+          <div class="deal-rating"><span class="stars">4.0 ★</span><span class="count">(978)</span></div>
+          <button class="add-cart-btn" onclick="addToCart('Type-C Hub 7-in-1',699,this)"><i class="fas fa-cart-plus mr-1"></i>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bank Offers Strip -->
+  <section class="mb-8">
+    <div class="bank-strip p-4 md:p-5">
+      <div class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+        <div class="flex items-center gap-2">
+          <i class="fas fa-credit-card text-2xl" style="color:var(--green);"></i>
+          <div><p class="font-bold text-sm" style="color:var(--green);">HDFC Bank</p><p class="text-xs text-gray-600">10% Instant Discount on EMI</p></div>
+        </div>
+        <div class="w-px h-10 bg-green-300 hidden md:block"></div>
+        <div class="flex items-center gap-2">
+          <i class="fas fa-university text-2xl" style="color:var(--green);"></i>
+          <div><p class="font-bold text-sm" style="color:var(--green);">SBI Card</p><p class="text-xs text-gray-600">No Cost EMI up to 12 months</p></div>
+        </div>
+        <div class="w-px h-10 bg-green-300 hidden md:block"></div>
+        <div class="flex items-center gap-2">
+          <i class="fas fa-wallet text-2xl" style="color:var(--green);"></i>
+          <div><p class="font-bold text-sm" style="color:var(--green);">ICICI Bank</p><p class="text-xs text-gray-600">$1,500 Off on Credit Card</p></div>
+        </div>
+        <div class="w-px h-10 bg-green-300 hidden md:block"></div>
+        <div class="flex items-center gap-2">
+          <i class="fas fa-money-check-alt text-2xl" style="color:var(--green);"></i>
+          <div><p class="font-bold text-sm" style="color:var(--green);">Axis Bank</p><p class="text-xs text-gray-600">5% Cashback on Debit Card</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="mb-8" id="products">
+    <div class="flex flex-wrap items-center justify-between mb-4 gap-3">
+      <h2 class="font-bold text-xl" style="color:var(--blue-dark);"><i class="fas fa-star mr-2" style="color:var(--yellow);"></i>Featured Products</h2>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button class="filter-btn active" onclick="sortProducts(this,'default')">All</button>
+        <button class="filter-btn" onclick="sortProducts(this,'discount-high')">High Discount</button>
+        <button class="filter-btn" onclick="sortProducts(this,'discount-low')">Low Discount</button>
+        <button class="filter-btn" onclick="sortProducts(this,'price-low')">Price: Low-High</button>
+        <button class="filter-btn" onclick="sortProducts(this,'price-high')">Price: High-Low</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4" id="productsGrid">
+      <!-- Products will be rendered by JS -->
+    </div>
+    <p id="noResults" class="text-center py-8 text-gray-400 font-semibold hidden"><i class="fas fa-search mr-2"></i>No products found matching your criteria</p>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="mb-8">
+    <h2 class="font-bold text-xl text-center mb-6" style="color:var(--blue-dark);"><i class="fas fa-shield-alt mr-2" style="color:var(--orange);"></i>Why Choose IndiaStoreTech?</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="why-card">
+        <div class="why-icon" style="background:#E3F2FD; color:var(--blue-primary);"><i class="fas fa-truck"></i></div>
+        <h4 class="font-bold text-sm mb-1">Free Delivery</h4>
+        <p class="text-xs text-gray-500">On orders above $499 across India</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon" style="background:#FFF3E0; color:var(--orange);"><i class="fas fa-calendar-alt"></i></div>
+        <h4 class="font-bold text-sm mb-1">No Cost EMI</h4>
+        <p class="text-xs text-gray-500">Easy EMI options from $499/month</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon" style="background:#E8F5E9; color:var(--green);"><i class="fas fa-certificate"></i></div>
+        <h4 class="font-bold text-sm mb-1">1 Year Warranty</h4>
+        <p class="text-xs text-gray-500">Brand warranty on all products</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon" style="background:#FCE4EC; color:#C62828;"><i class="fas fa-money-bill-wave"></i></div>
+        <h4 class="font-bold text-sm mb-1">Cash on Delivery</h4>
+        <p class="text-xs text-gray-500">Pay when you receive your order</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="mb-8">
+    <h2 class="font-bold text-xl text-center mb-6" style="color:var(--blue-dark);"><i class="fas fa-quote-left mr-2" style="color:var(--yellow);"></i>What Our Customers Say</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="testi-card">
+        <div class="flex items-center gap-3 mb-3 mt-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background:var(--blue-primary);">AK</div>
+          <div><p class="font-semibold text-sm">Amit Kumar</p><p class="text-xs text-gray-400">Delhi</p></div>
+          <div class="ml-auto text-yellow-400 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+        <p class="text-sm text-gray-600 leading-relaxed">Amazing deals! Got my laptop at 40% off. Delivery was super fast and the EMI option made it so easy. Best tech store in India!</p>
+      </div>
+      <div class="testi-card">
+        <div class="flex items-center gap-3 mb-3 mt-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background:var(--orange);">PS</div>
+          <div><p class="font-semibold text-sm">Priya Sharma</p><p class="text-xs text-gray-400">Mumbai</p></div>
+          <div class="ml-auto text-yellow-400 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        </div>
+        <p class="text-sm text-gray-600 leading-relaxed">The COD option is a lifesaver! Product quality is genuine and the bank offers saved me an extra $2,000. Highly recommend!</p>
+      </div>
+      <div class="testi-card">
+        <div class="flex items-center gap-3 mb-3 mt-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background:var(--green);">RV</div>
+          <div><p class="font-semibold text-sm">Rahul Verma</p><p class="text-xs text-gray-400">Bangalore</p></div>
+          <div class="ml-auto text-yellow-400 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+        <p class="text-sm text-gray-600 leading-relaxed">Bought earbuds and smartwatch together. The warranty support is excellent — they replaced my product no questions asked. Trustworthy!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section rounded-2xl p-8 md:p-12 mb-8 text-center">
+    <h2 class="text-white font-extrabold text-2xl md:text-3xl mb-2">Get Exclusive Deals in Your Inbox!</h2>
+    <p class="text-blue-200 mb-6 text-sm">Subscribe for weekly offers, new launches & cashback alerts</p>
+    <div class="flex max-w-md mx-auto gap-2">
+      <input type="email" id="newsletterEmail" placeholder="Enter your email address" class="flex-1 px-4 py-3 rounded-lg text-sm outline-none border-2 border-transparent focus:border-yellow-400">
+      <button onclick="subscribeNewsletter()" class="px-6 py-3 rounded-lg font-bold text-sm transition hover:scale-105" style="background:var(--yellow);color:var(--blue-dark);">Subscribe <i class="fas fa-paper-plane ml-1"></i></button>
+    </div>
+    <p id="newsletterMsg" class="text-xs text-green-300 mt-2 hidden"></p>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer style="background: linear-gradient(135deg, #0a1628, #0D47A1);">
+  <div class="max-w-7xl mx-auto px-4 py-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--yellow);"><i class="fas fa-bolt" style="color:var(--blue-dark);"></i></div>
+          <span class="text-white font-extrabold text-lg">IndiaStore<span style="color:var(--yellow);">Tech</span></span>
+        </div>
+        <p class="text-blue-200 text-xs leading-relaxed mb-4">India's most vibrant tech marketplace. Genuine products, unbeatable prices, fastest delivery.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-8 h-8 rounded-full bg-blue-700 flex items-center justify-center text-white text-sm hover:bg-blue-600 transition"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-blue-700 flex items-center justify-center text-white text-sm hover:bg-blue-600 transition"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-blue-700 flex items-center justify-center text-white text-sm hover:bg-blue-600 transition"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-blue-700 flex items-center justify-center text-white text-sm hover:bg-blue-600 transition"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">About Us</a></li>
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">Contact Us</a></li>
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">Careers</a></li>
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">Blog</a></li>
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">Affiliate Program</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Customer Service</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">Track Order</a></li>
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">Return Policy</a></li>
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">Warranty Claims</a></li>
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">EMI Options</a></li>
+          <li><a href="#" class="text-blue-200 text-xs hover:text-yellow-300 transition">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Contact</h4>
+        <ul class="space-y-2">
+          <li class="text-blue-200 text-xs"><i class="fas fa-map-marker-alt mr-2" style="color:var(--yellow);"></i>Connaught Place, New Delhi</li>
+          <li class="text-blue-200 text-xs"><i class="fas fa-phone mr-2" style="color:var(--yellow);"></i>1800-123-4567 (Toll Free)</li>
+          <li class="text-blue-200 text-xs"><i class="fas fa-envelope mr-2" style="color:var(--yellow);"></i>support@indiastoretech.in</li>
+          <li class="text-blue-200 text-xs"><i class="fas fa-clock mr-2" style="color:var(--yellow);"></i>24/7 Customer Support</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-blue-800 pt-6 flex flex-wrap items-center justify-between gap-4">
+      <p class="text-blue-300 text-xs">&copy; 2025 IndiaStoreTech. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <span class="text-blue-300 text-xs">We Accept:</span>
+        <div class="flex gap-2 text-lg text-blue-200">
+          <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-amex"></i><i class="fab fa-google-pay"></i><i class="fab fa-cc-paypal"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="p-4 border-b flex items-center justify-between" style="background:linear-gradient(135deg,var(--blue-dark),var(--blue-primary));">
+    <h3 class="text-white font-bold text-lg"><i class="fas fa-shopping-cart mr-2"></i>My Cart (<span id="cartDrawerCount">0</span>)</h3>
+    <button onclick="toggleCart()" class="text-white text-2xl hover:text-yellow-300 transition"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="flex-1 overflow-y-auto p-4" id="cartItems">
+    <div id="emptyCartMsg" class="text-center py-12">
+      <i class="fas fa-shopping-bag text-5xl text-gray-200 mb-4"></i>
+      <p class="text-gray-400 font-semibold">Your cart is empty</p>
+      <p class="text-gray-300 text-sm">Add items to get started!</p>
+    </div>
+  </div>
+  <div class="p-4 border-t bg-gray-50" id="cartFooter" style="display:none;">
+    <div class="flex justify-between items-center mb-2">
+      <span class="text-sm text-gray-500">Subtotal</span>
+      <span class="font-bold text-lg" id="cartTotal">$0</span>
+    </div>
+    <div class="flex justify-between items-center mb-3">
+      <span class="text-xs text-green-600 font-semibold">You save</span>
+      <span class="text-sm text-green-600 font-bold" id="cartSavings">$0</span>
+    </div>
+    <div class="text-xs text-gray-400 mb-3"><i class="fas fa-truck mr-1"></i>Free delivery on orders above $499</div>
+    <button onclick="checkout()" class="w-full py-3 rounded-lg font-bold text-white" style="background:linear-gradient(135deg,var(--orange),var(--orange-light));">Place Order <i class="fas fa-arrow-right ml-1"></i></button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// Products Data
+const products = [
+  { id:1, name:"Samsung Galaxy S24 Ultra 256GB", category:"mobiles", price:109999, mrp:134999, discount:19, rating:4.6, reviews:12543, img:"phone1" },
+  { id:2, name:"Apple MacBook Air M3 8GB 256GB", category:"laptops", price:104990, mrp:119900, discount:12, rating:4.8, reviews:8765, img:"laptop1" },
+  { id:3, name:"Sony WH-1000XM5 Wireless Headphones", category:"audio", price:22990, mrp:34990, discount:34, rating:4.7, reviews:6543, img:"headphone1" },
+  { id:4, name:"Apple Watch Series 9 GPS 41mm", category:"wearables", price:35999, mrp:41900, discount:14, rating:4.5, reviews:4321, img:"watch1" },
+  { id:5, name:"iPad Air M2 11-inch WiFi 128GB", category:"tablets", price:59900, mrp:69900, discount:14, rating:4.6, reviews:3456, img:"tablet1" },
+  { id:6, name:"Canon EOS R50 Mirrorless Camera", category:"cameras", price:62990, mrp:74990, discount:16, rating:4.4, reviews:1234, img:"camera1" },
+  { id:7, name:"boAt Airdopes 141 TWS Earbuds", category:"audio", price:999, mrp:4490, discount:78, rating:4.1, reviews:98765, img:"earbuds1" },
+  { id:8, name:"Lenovo IdeaPad Slim 3 Intel i5", category:"laptops", price:47990, mrp:69990, discount:31, rating:4.3, reviews:5678, img:"laptop2" },
+  { id:9, name:"Redmi Note 13 Pro 5G 8GB 128GB", category:"mobiles", price:17999, mrp:23999, discount:25, rating:4.2, reviews:45678, img:"phone2" },
+  { id:10, name:"Fire-Boltt Phoenix Ultra Smartwatch", category:"wearables", price:1499, mrp:8999, discount:83, rating:4.0, reviews:76543, img:"watch2" },
+  { id:11, name:"Samsung 1TB T7 Portable SSD", category:"storage", price:5999, mrp:8999, discount:33, rating:4.5, reviews:8765, img:"ssd1" },
+  { id:12, name:"Logitech G502 Hero Gaming Mouse", category:"gaming", price:3495, mrp:4995, discount:30, rating:4.6, reviews:23456, img:"mouse1" },
+];
+
+let cart = [];
+let currentCategory = 'all';
+let currentSort = 'default';
+let currentSearch = '';
+
+// Format price in USD
+function formatPrice(num) {
+  return '$' + num.toLocaleString('en-US');
+}
+
+// Render Products
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const noResults = document.getElementById('noResults');
+  
+  let filtered = products.filter(p => {
+    const catMatch = currentCategory === 'all' || p.category === currentCategory;
+    const searchMatch = currentSearch === '' || p.name.toLowerCase().includes(currentSearch.toLowerCase());
+    return catMatch && searchMatch;
+  });
+
+  // Sort
+  switch(currentSort) {
+    case 'discount-high': filtered.sort((a,b) => b.discount - a.discount); break;
+    case 'discount-low': filtered.sort((a,b) => a.discount - b.discount); break;
+    case 'price-low': filtered.sort((a,b) => a.price - b.price); break;
+    case 'price-high': filtered.sort((a,b) => b.price - a.price); break;
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noResults.classList.remove('hidden');
+    return;
+  }
+  noResults.classList.add('hidden');
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="deal-card" data-id="${p.id}">
+      <span class="deal-badge">-${p.discount}%</span>
+      <img src="https://picsum.photos/seed/${p.img}/400/400.jpg" class="deal-img" alt="${p.name}">
+      <div class="deal-info">
+        <p class="deal-title">${p.name}</p>
+        <div class="deal-price">
+          <span class="price">${formatPrice(p.price)}</span>
+          <span class="mrp">${formatPrice(p.mrp)}</span>
+          <span class="off">${p.discount}% off</span>
+        </div>
+        <div class="deal-rating">
+          <span class="stars">${p.rating} ★</span>
+          <span class="count">(${p.reviews.toLocaleString('en-US')})</span>
+        </div>
+        <button class="add-cart-btn" onclick="addToCart('${p.name.replace(/'/g,"\\'")}',${p.price},${p.mrp},this)"><i class="fas fa-cart-plus mr-1"></i>Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Category Filter
+function setCategory(el, cat) {
+  document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  currentCategory = cat;
+  renderProducts();
+  document.getElementById('products').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// Search Filter
+function filterProducts() {
+  currentSearch = document.getElementById('searchInput').value.trim();
+  renderProducts();
+}
+
+// Sort
+function sortProducts(btn, sort) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentSort = sort;
+  renderProducts();
+}
+
+// Add to Cart
+function addToCart(name, price, mrp, btn) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, mrp, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`${name.substring(0,25)}... added to cart!`);
+  
+  // Button animation
+  if (btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check mr-1"></i>Added!';
+    btn.style.background = 'linear-gradient(135deg, #43A047, #2E7D32)';
+    btn.style.color = 'white';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.style.color = ''; }, 1000);
+  }
+}
+
+// Remove from cart
+function removeFromCart(name) {
+  cart = cart.filter(i => i.name !== name);
+  updateCartUI();
+}
+
+// Change qty
+function changeQty(name, delta) {
+  const item = cart.find(i => i.name === name);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) {
+      removeFromCart(name);
+      return;
+    }
+  }
+  updateCartUI();
+}
+
+// Update Cart UI
+function updateCartUI() {
+  const countEl = document.getElementById('cartCount');
+  const drawerCount = document.getElementById('cartDrawerCount');
+  const cartItems = document.getElementById('cartItems');
+  const emptyMsg = document.getElementById('emptyCartMsg');
+  const footer = document.getElementById('cartFooter');
+  const totalEl = document.getElementById('cartTotal');
+  const savingsEl = document.getElementById('cartSavings');
+
+  const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+  const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const totalMRP = cart.reduce((s, i) => s + i.mrp * i.qty, 0);
+  const savings = totalMRP - totalPrice;
+
+  countEl.textContent = totalQty;
+  countEl.style.display = totalQty > 0 ? 'flex' : 'none';
+  drawerCount.textContent = totalQty;
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = `<div id="emptyCartMsg" class="text-center py-12">
+      <i class="fas fa-shopping-bag text-5xl text-gray-200 mb-4"></i>
+      <p class="text-gray-400 font-semibold">Your cart is empty</p>
+      <p class="text-gray-300 text-sm">Add items to get started!</p>
+    </div>`;
+    footer.style.display = 'none';
+  } else {
+    cartItems.innerHTML = cart.map(item => `
+      <div class="cart-item-row">
+        <div class="cart-item-img flex items-center justify-center"><i class="fas fa-box text-2xl text-gray-300"></i></div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-semibold leading-tight truncate">${item.name}</p>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="font-bold text-sm">${formatPrice(item.price)}</span>
+            <span class="text-xs text-gray-400 line-through">${formatPrice(item.mrp)}</span>
+          </div>
+          <div class="flex items-center gap-2 mt-1.5">
+            <button onclick="changeQty('${item.name.replace(/'/g,"\\'")}',-1)" class="w-6 h-6 rounded border border-gray-300 flex items-center justify-center text-xs hover:bg-gray-100">−</button>
+            <span class="text-sm font-semibold w-6 text-center">${item.qty}</span>
+            <button onclick="changeQty('${item.name.replace(/'/g,"\\'")}',1)" class="w-6 h-6 rounded border border-gray-300 flex items-center justify-center text-xs hover:bg-gray-100">+</button>
+            <button onclick="removeFromCart('${item.name.replace(/'/g,"\\'")}' )" class="ml-auto text-xs text-red-500 hover:text-red-700"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    footer.style.display = 'block';
+    totalEl.textContent = formatPrice(totalPrice);
+    savingsEl.textContent = formatPrice(savings);
+  }
+}
+
+// Toggle Cart
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+// Checkout
+function checkout() {
+  if (cart.length === 0) return;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  showToast(`Order placed! Total: ${formatPrice(total)} 🎉`);
+  cart = [];
+  updateCartUI();
+  toggleCart();
+}
+
+// Toast
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// Carousel
+let currentSlide = 0;
+const totalSlides = 3;
+let carouselInterval;
+
+function moveCarousel(dir) {
+  currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+  updateCarousel();
+  resetCarouselTimer();
+}
+
+function goToSlide(idx) {
+  currentSlide = idx;
+  updateCarousel();
+  resetCarouselTimer();
+}
+
+function updateCarousel() {
+  document.getElementById('carouselTrack').style.transform = `translateX(-${currentSlide * 100}%)`;
+  document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === currentSlide);
+  });
+}
+
+function resetCarouselTimer() {
+  clearInterval(carouselInterval);
+  carouselInterval = setInterval(() => moveCarousel(1), 5000);
+}
+
+carouselInterval = setInterval(() => moveCarousel(1), 5000);
+
+// Countdown Timer
+function startCountdown() {
+  let totalSeconds = 8 * 3600 + 45 * 60 + 30;
+  
+  function update() {
+    if (totalSeconds <= 0) { totalSeconds = 9 * 3600 + 30 * 60; } // Reset
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    totalSeconds--;
+  }
+  
+  update();
+  setInterval(update, 1000);
+}
+
+// Newsletter
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletterEmail').value.trim();
+  const msgEl = document.getElementById('newsletterMsg');
+  if (email && email.includes('@') && email.includes('.')) {
+    msgEl.textContent = '✅ Subscribed successfully! Check your inbox for exclusive deals.';
+    msgEl.classList.remove('hidden');
+    document.getElementById('newsletterEmail').value = '';
+  } else {
+    msgEl.textContent = '❌ Please enter a valid email address.';
+    msgEl.style.color = '#ff8a80';
+    msgEl.classList.remove('hidden');
+  }
+  setTimeout(() => { msgEl.classList.add('hidden'); msgEl.style.color = ''; }, 4000);
+}
+
+// Init
+renderProducts();
+startCountdown();
+</script>
+
+<div style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111827;color:#fff;padding:10px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)">Demo theme by IndiaStoreTech — sample products &amp; prices. <a href="/quote.html" style="color:#facc15;text-decoration:none">Get yours &rarr;</a> &middot; <a href="/intelligence/index.html" style="color:#93c5fd;text-decoration:none">All demos</a></div></body>
+</html>
