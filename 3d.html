@@ -17,7 +17,7 @@ footer{text-align:center;padding:40px;color:#94a3b8}</style></head><body>
 <h1>BUILD REAL <i>3D</i><br>WEBSITES THAT SELL</h1>
 <p style="color:#cbd5e1;max-width:560px">Jo dikhta hai, wahi bikta hai. Your shop, salon or restaurant — in stunning 3D, with chatbot and WhatsApp orders.</p>
 <div class="scene"><div class="card3d" id="c"><div class="coin">🪙</div><b>Your Business Here</b><span>Move your mouse — it moves in 3D</span></div></div>
-<a class="btn" href="mailto:hello@indiastoretech.com?subject=Free%203D%20website%20demo">Get My Free Demo →</a></section>
+<a class="btn" href="/contact.html">Get My Free Demo →</a></section>
 <div class="grid">
 <div class="tile"><h3>🍽️ Restaurant 3D</h3><p>Menu, booking, WhatsApp order.</p><div class="price">$99</div></div>
 <div class="tile"><h3>💇 Salon 3D</h3><p>Styles gallery, appointment form.</p><div class="price">$99</div></div>
@@ -44,7 +44,7 @@ footer{text-align:center;padding:40px;color:#94a3b8}</style></head><body>
 <select id="bt" style="width:100%;padding:12px;margin:6px 0;border-radius:10px"><option>Restaurant</option><option>Salon</option><option>Shop</option><option>App</option><option>Other</option></select>
 <select id="bm" style="width:100%;padding:12px;margin:6px 0;border-radius:10px"><option>3D Website $99</option><option>2D Website $49</option><option>App - talk to us</option></select>
 <input id="bc" placeholder="WhatsApp / Email" style="width:100%;padding:12px;margin:6px 0;border-radius:10px">
-<button class="btn" onclick="location.href='mailto:hello@indiastoretech.com?subject='+encodeURIComponent('Website order: '+bn.value)+'&body='+encodeURIComponent(bt.value+' | '+bm.value+' | Contact: '+bc.value)">Send →</button>
+<button class="btn" onclick="window.open('https://mail.google.com/mail/?view=cm&to=hello@indiastoretech.com&su='+encodeURIComponent('Website order: '+bn.value)+'&body='+encodeURIComponent(bt.value+' | '+bm.value+' | Contact: '+bc.value))">Send →</button>
 </div></div>
 <footer>IndiaStoreTech · hello@indiastoretech.com · <a href="/" style="color:#7dd3fc">indiastoretech.com</a></footer>
 <script>const c=document.getElementById('c');addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*24,y=(e.clientY/innerHeight-.5)*-18;c.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`})</script>

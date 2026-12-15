@@ -14,7 +14,7 @@ h1{font-size:clamp(40px,8vw,84px);line-height:1;margin:16px 0;text-transform:upp
 <section class="hero"><div class="badge">NEW 3D DESIGNS ADDED DAILY</div><h1>Build Real <i>3D Websites</i> With AI</h1><p style="color:#9ca3af">100+ designs coming. Free demo, then we build it for you.</p></section>
 <div class="filters"><button>All</button><button>Food</button><button>Salon</button><button>Shop</button><button>Game</button><button>Free</button><button>Premium</button></div>
 <div class="gallery" id="g"></div>
-<div class="bar">🔥 Launch Offer — 3D Website $99 (was $149) <a href="mailto:hello@indiastoretech.com?subject=3D%20website%20order">Order Karo</a></div>
+<div class="bar">🔥 Launch Offer — 3D Website $99 (was $149) <a href="/contact.html">Order Karo</a></div>
 <script>
 const designs=[
 ["Taste The Sky","Food","linear-gradient(135deg,#0ea5e9,#14532d)","🍪",1],
@@ -26,5 +26,5 @@ const designs=[
 ["Game World","Game","linear-gradient(135deg,#1e3a8a,#020617)","🎮",1],
 ["Mountain Calm","Travel","linear-gradient(135deg,#7dd3fc,#14532d)","🏔️",0],
 ["Grandma Dot","Brand","linear-gradient(135deg,#065f46,#111827)","👵💰",0]];
-g.innerHTML=designs.map(d=>`<div class="card"><div class="thumb" style="background:${d[2]}">${d[4]?'<div class="crown">👑</div>':''}<div style="font-size:64px">${d[3]}</div><h3>${d[0]}</h3><button class="unlock" onclick="location.href='mailto:hello@indiastoretech.com?subject='+encodeURIComponent('Design chahiye: ${d[0]}')">${d[4]?'Unlock Design':'Free Demo'}</button></div><div class="meta"><b>${d[0]}</b><span>${d[1]}</span></div></div>`).join('');
+g.innerHTML=designs.map(d=>`<div class="card"><div class="thumb" style="background:${d[2]}">${d[4]?'<div class="crown">👑</div>':''}<div style="font-size:64px">${d[3]}</div><h3>${d[0]}</h3><button class="unlock" onclick="window.open('https://mail.google.com/mail/?view=cm&to=hello@indiastoretech.com&su='+encodeURIComponent('Design: ${d[0]}'))">${d[4]?'Unlock Design':'Free Demo'}</button></div><div class="meta"><b>${d[0]}</b><span>${d[1]}</span></div></div>`).join('');
 </script></body></html>
