@@ -1,9 +1,135 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>☕ Cafe Demo — IndiaStoreTech</title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
-<style>body{margin:0;font-family:system-ui;background:#78350f;color:#fff}header{text-align:center;padding:60px 20px}h1{font-size:54px;margin:0}.wrap{max-width:800px;margin:auto;padding:20px}.card{background:#00000033;border-radius:20px;padding:26px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}a.btn{background:#facc15;color:#111;padding:15px 28px;border-radius:12px;font-weight:800;text-decoration:none;display:inline-block}</style></head>
-<body><header><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&q=80" style="width:100%;max-height:420px;object-fit:cover;border-radius:20px"><small>LIVE DEMO</small><h1>☕ Cafe</h1><p>Coffee, snacks & cozy vibes</p><p>⭐ 4.9 · 2,300+ happy customers</p><a class="btn" href="/contact.html">I Want This Theme</a></header>
-<div class="wrap"><div class="card"><h2>Popular</h2><div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff33"><span>Cappuccino</span><b>₹149</b></div><div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff33"><span>Cold Coffee</span><b>₹199</b></div><div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff33"><span>Sandwich</span><b>₹129</b></div><div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff33"><span>Cake</span><b>₹99</b></div></div><div class="grid"><div style="background:#ffffff22;border-radius:14px;padding:18px">☕ Menu</div><div style="background:#ffffff22;border-radius:14px;padding:18px">📍 Location</div><div style="background:#ffffff22;border-radius:14px;padding:18px">📶 Free WiFi</div><div style="background:#ffffff22;border-radius:14px;padding:18px">⭐ Reviews</div></div>
-<div class="card"><h2>Your Business Here</h2><p>We customize this theme with your name, photos, prices, WhatsApp and chatbot. From $49.</p><a class="btn" href="/contact.html">Order This Theme</a></div>
-<p style="text-align:center"><a href="/designs.html" style="color:#fff">← All designs</a></p></div><div class="wrap"><div class="card"><h2>Why customers love us</h2><p>⭐⭐⭐⭐⭐ "Best experience, fast service, beautiful place!" — Happy Customer</p><p>⭐⭐⭐⭐⭐ "Booked online in 1 minute. Highly recommended."</p></div>
-<div class="card"><h2>Gallery</h2><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&q=80" style="width:100%;max-height:420px;object-fit:cover;border-radius:20px"></div>
-<div class="card"><h2>Questions?</h2><p>Chat with us, book on WhatsApp, or order this theme for your business from $49.</p><a class="btn" href="/contact.html">Get This Theme</a></div></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean &amp; Bloom | Specialty coffee cafe</title>
+<meta name="description" content="Specialty coffee, fresh bakes and a quiet place to sit. Bring a book or a laptop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Serif+Text&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0907;--c1:#c8793a;--c2:#f0b56a;--c3:#fff0c9;--ink:#f6f3ff;--mute:#aaa5c2;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.15);
+--display:'DM Serif Display',Georgia,'Times New Roman',serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--c2);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+header{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 22px;border:1px solid var(--edge);border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.logo{font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
+.links{display:flex;gap:30px;font-size:.95rem;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;border-radius:999px;font-weight:600;font-size:1rem;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s}
+.btn.hot{background:linear-gradient(110deg,var(--c2),var(--c1));color:#fff;box-shadow:0 10px 40px -8px color-mix(in srgb,var(--c1) 70%,transparent)}
+.btn.hot:hover{transform:translateY(-2px);box-shadow:0 16px 50px -6px color-mix(in srgb,var(--c1) 90%,transparent)}
+.btn.ghost{border-color:var(--edge);background:var(--glass)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.sm{padding:10px 20px;font-size:.92rem}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:130px 0 90px;isolation:isolate}
+.stage{position:absolute;inset:0;z-index:-1;display:grid;place-items:center;perspective:1100px;pointer-events:none}
+.halo{position:absolute;width:min(110vw,1100px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c1) 40%,transparent),color-mix(in srgb,var(--c2) 12%,transparent) 42%,transparent 68%);filter:blur(30px)}
+.orb-wrap{position:relative;width:min(72vw,540px);aspect-ratio:1;transform-style:preserve-3d;will-change:transform}
+.orb{position:absolute;inset:8%;border-radius:50%;
+background:radial-gradient(circle at var(--lx,32%) var(--ly,28%),rgba(255,255,255,.95) 0,color-mix(in srgb,var(--c3) 70%,#fff) 7%,transparent 26%),radial-gradient(circle at 70% 78%,var(--c2),transparent 48%),radial-gradient(circle at 40% 40%,color-mix(in srgb,var(--c1) 85%,#fff),var(--c1) 50%,color-mix(in srgb,var(--c1) 22%,#000) 100%);
+box-shadow:0 0 90px 10px color-mix(in srgb,var(--c1) 65%,transparent),0 0 220px 40px color-mix(in srgb,var(--c2) 30%,transparent),inset -30px -40px 80px rgba(0,0,0,.55),inset 20px 20px 60px rgba(255,255,255,.12)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 18px);mix-blend-mode:overlay}
+.ring{position:absolute;inset:-2%;border-radius:50%;border:1.5px solid rgba(255,255,255,.26);box-shadow:0 0 24px color-mix(in srgb,var(--c2) 40%,transparent)}
+.ring.a{transform:rotateX(74deg);animation:spinA 16s linear infinite}
+.ring.b{inset:-12%;border-color:color-mix(in srgb,var(--c2) 45%,transparent);transform:rotateX(74deg) rotateY(38deg);animation:spinB 24s linear infinite}
+.ring::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px var(--c3)}
+@keyframes spinA{to{transform:rotateX(74deg) rotateZ(360deg)}}
+@keyframes spinB{to{transform:rotateX(74deg) rotateY(38deg) rotateZ(-360deg)}}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:8px 18px;border:1px solid var(--edge);border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);font-size:.9rem;color:var(--mute);margin-bottom:26px;animation:rise .9s .1s both}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--c3);box-shadow:0 0 12px var(--c3)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,10.5vw,8.8rem);line-height:.94;letter-spacing:-.04em;max-width:1000px;margin-inline:auto;text-shadow:0 8px 60px color-mix(in srgb,var(--bg) 85%,transparent);animation:rise 1s .2s both}
+.sub{max-width:580px;margin:28px auto 38px;font-size:clamp(1.02rem,1.6vw,1.2rem);color:#d0cbe8;animation:rise 1s .35s both}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:rise 1s .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+section{padding:clamp(70px,10vw,130px) 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,5.2vw,4rem);line-height:1;letter-spacing:-.035em;max-width:16ch}
+.lede{color:var(--mute);max-width:520px;margin-top:18px;font-size:1.06rem}
+.head{margin-bottom:50px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1200px}
+.card{position:relative;display:flex;flex-direction:column;padding:30px;border-radius:26px;border:1px solid var(--edge);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c2) 24%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:rgba(255,255,255,.32)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card h3{font-family:var(--display);font-size:1.35rem;font-weight:600;letter-spacing:-.015em;margin-bottom:8px}
+.card p{color:var(--mute);font-size:.97rem;flex:1}
+.price{margin-top:22px;display:inline-block;align-self:flex-start;padding:7px 16px;border-radius:999px;font-weight:600;background:color-mix(in srgb,var(--c1) 28%,transparent);border:1px solid color-mix(in srgb,var(--c2) 45%,transparent)}
+.quotes .card p{color:#e2def5;font-size:1.04rem;line-height:1.65}
+.who{margin-top:22px;font-weight:600}
+.who span{display:block;font-weight:400;color:var(--mute);font-size:.9rem}
+.final{text-align:center;padding:clamp(60px,9vw,110px) 24px;border-radius:40px;border:1px solid var(--edge);background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--c2) 42%,transparent),transparent 60%),radial-gradient(ellipse at 20% -10%,color-mix(in srgb,var(--c1) 45%,transparent),transparent 55%),rgba(255,255,255,.04);backdrop-filter:blur(20px)}
+.final h2{margin:0 auto 20px;max-width:14ch}
+.final p{color:#d0cbe8;max-width:470px;margin:0 auto 34px}
+footer{padding:44px 0 56px;color:var(--mute);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.btn{width:100%}.btn.sm{width:auto}.cta-row{flex-direction:column;padding-inline:6px}.orb-wrap{width:92vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav class="nav" aria-label="Main">
+<a class="logo" href="#top">Bean &amp; Bloom</a>
+<div class="links"><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#start">Contact</a></div>
+<a class="btn hot sm" href="/quote.html">I Want This Theme</a>
+</nav></div></header>
+<main>
+<section class="hero" id="top">
+<div class="stage" aria-hidden="true"><div class="halo"></div>
+<div class="orb-wrap" id="orbWrap"><div class="ring b"></div><div class="orb" id="orb"></div><div class="ring a"></div></div></div>
+<div class="wrap">
+<div class="pill"><b></b>Fresh beans roasted this morning</div>
+<h1>Slow coffee, warm corners.</h1>
+<p class="sub">Specialty coffee, fresh bakes and a quiet place to sit. Bring a book or a laptop.</p>
+<div class="cta-row"><a class="btn hot" href="/quote.html">I Want This Theme</a><a class="btn ghost" href="#menu">See the menu</a></div>
+</div>
+</section>
+<section id="menu"><div class="wrap">
+<div class="head"><h2>Brews and bakes.</h2><p class="lede">Made to order, served until we run out.</p></div>
+<div class="grid">
+<article class="card"><h3>Filter coffee</h3><p>South Indian style, stronger and sweeter.</p><span class="price">₹150</span></article>
+<article class="card"><h3>Flat white</h3><p>Double shot, silky milk.</p><span class="price">₹220</span></article>
+<article class="card"><h3>Cold brew</h3><p>Steeped for 18 hours.</p><span class="price">₹240</span></article>
+<article class="card"><h3>Cardamom croissant</h3><p>Baked every morning.</p><span class="price">₹190</span></article>
+<article class="card"><h3>Banana walnut loaf</h3><p>A thick slice, lightly toasted.</p><span class="price">₹170</span></article>
+<article class="card"><h3>Masala chai pot</h3><p>Serves two, with biscuits.</p><span class="price">₹210</span></article>
+</div></div></section>
+<section id="reviews" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>Regulars say.</h2></div>
+<div class="grid quotes">
+<article class="card"><p>“My Sunday spot. The cold brew is the best in the area.”</p><div class="who">Tara<span>Weekly regular</span></div></article>
+<article class="card"><p>“Quiet enough to work, and the loaf is dangerous.”</p><div class="who">Karan<span>Remote worker</span></div></article>
+<article class="card"><p>“Friendly baristas who remember your order.”</p><div class="who">Shreya<span>Neighbour</span></div></article>
+</div></div></section>
+<section id="start" style="padding-top:0"><div class="wrap"><div class="final">
+<h2>Pull up a chair.</h2><p>Want a site like this for your cafe? Menu, hours and pre-orders, all in one page.</p>
+<a class="btn hot" href="/quote.html">I Want This Theme</a>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>Bean &amp; Bloom: demo theme by IndiaStoreTech</span><span>Names, prices and reviews are sample content. Replace with your own.</span></div></footer>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var wrap=document.getElementById('orbWrap'),orb=document.getElementById('orb');
+var tx=0,ty=0,cx=0,cy=0,t0=performance.now();
+window.addEventListener('pointermove',function(e){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+function f(n){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;var b=Math.sin((n-t0)/1600)*10;
+wrap.style.transform='translate3d('+(cx*38)+'px,'+(cy*26+b)+'px,0) rotateY('+(cx*16)+'deg) rotateX('+(-cy*16)+'deg)';
+orb.style.setProperty('--lx',(32+cx*14)+'%');orb.style.setProperty('--ly',(28+cy*14)+'%');requestAnimationFrame(f)}
+if(!reduce)requestAnimationFrame(f);
+if(!reduce&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.card').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');
+c.style.transform='rotateY('+((px-.5)*9)+'deg) rotateX('+((.5-py)*9)+'deg)'});
+c.addEventListener('pointerleave',function(){c.style.transform=''})})}
+})();
+</script>
+</body>
+</html>
