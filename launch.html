@@ -30,6 +30,13 @@ footer{text-align:center;color:#64748b;padding:30px}
 <div class="filters" id="filters"></div>
 <div id="board"></div>
 
+
+<h2>🏆 Top launches this week</h2>
+<div class="grid">
+<div class="price"><h3>Popular this week</h3><p>1. 🔮 AstraMind AI<br>2. 🦁 Jungle Grid<br>3. 🪙 Coin Catch<br>4. 📋 WhatsApp Form Builder<br>5. 👵 Grandma Dot Saves</p></div>
+<div class="price"><h3>💸 For Sale</h3><p>Founders can list their startup <b>for sale</b> with verified revenue. Buyers contact by email. No fake numbers.</p></div>
+<div class="price"><h3>♻️ Revive a dead startup</h3><p>Old startups that closed, new chance: form builders, tutor finders, couples money apps. Pick an idea, build it, list it here free.</p></div>
+</div>
 <h2>💰 How founders earn here</h2>
 <div class="grid">
 <div class="price"><h3>Free Listing</h3><b>$0</b><p>✓ Launch page<br>✓ Category listing<br>✓ Backlink to your site<br>✓ Revenue badge after check</p></div>
@@ -68,7 +75,7 @@ function render(){
  const q=document.getElementById('q').value.toLowerCase();
  const list=data.filter(d=>(cat=="All"||d.cat==cat)&&(d.name+d.pitch).toLowerCase().includes(q));
  document.getElementById('count').textContent=data.length;
- document.getElementById('board').innerHTML=list.length?list.map(d=>`<div class="card"><div class="logo">${d.icon}</div><div style="flex:1;min-width:200px"><h3>${d.name} ${d.verified?'<span class="badge">✓ Revenue verified</span>':''}</h3><p>${d.pitch}</p><small>${d.cat}</small> · <a href="${d.url}" target="_blank" rel="noopener">Visit →</a></div><div class="rev"><b>${d.rev}</b><small>revenue</small></div></div>`).join(''):'<p>No launches found. Be the first to submit!</p>';
+ document.getElementById('board').innerHTML=list.length?list.map(d=>`<div class="card"><div class="logo">${d.icon}</div><div style="flex:1;min-width:200px"><h3>${d.name} ${d.verified?'<span class="badge">✓ Revenue verified</span>':''}</h3><p>${d.pitch}</p><small>${d.cat} · Founder: ${d.founder||'IndiaStoreTech'}</small> · <a href="${d.url}" target="_blank" rel="noopener">Visit →</a></div><div class="rev"><b>${d.rev}</b><small>revenue</small></div></div>`).join(''):'<p>No launches found. Be the first to submit!</p>';
 }
 function sendForm(e){e.preventDefault();
  const g=id=>document.getElementById(id).value;const body=encodeURIComponent(`Name: ${g('name')}\nURL: ${g('url')}\nCategory: ${g('cat')}\nPitch: ${g('pitch')}\nRevenue: ${g('rev')}\nEmail: ${g('email')}`);
