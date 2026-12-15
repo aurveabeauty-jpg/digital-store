@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090f">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="IndiaStoreTech creates modern websites and online stores, with website care and support. Explore our services and plans, and request a quote for your project.">
+  <title>IndiaStoreTech — Your Next Chapter, Online</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2309090f'/%3E%3Cpath d='m20 5 4.5 10.5L35 20l-10.5 4.5L20 35l-4.5-10.5L5 20l10.5-4.5Z' fill='%23b9a4ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #09090f;
+      --surface: #101017;
+      --text: #f0eef6;
+      --muted: #9996a8;
+      --subtle: #827e92;
+      --accent: #bba7ff;
+      --accent-light: #ded3ff;
+      --line: rgba(228, 218, 255, .09);
+      --font: "Manrope", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      opacity: .035;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23noise)' opacity='.48' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+    }
+    ::selection { background: #bba7ff; color: #171025; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    button, a, summary { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    h1, h2, h3, p, figure { margin: 0; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    svg { display: block; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+    main { overflow: hidden; }
+    section[id] { scroll-margin-top: 98px; }
+    .container { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 20px;
+      z-index: 300;
+      padding: 10px 18px;
+      background: var(--accent-light);
+      color: #15111e;
+      border-radius: 8px;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .section-number {
+      color: #8e859f;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+    .eyebrow-rule { width: 26px; height: 1px; background: #75618b; }
+    .section-heading {
+      font-size: clamp(34px, 3.5vw, 48px);
+      font-weight: 500;
+      line-height: 1.17;
+      letter-spacing: -.045em;
+    }
+    .muted-heading { color: #9690a8; }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 52px;
+      margin-bottom: 48px;
+    }
+    .section-header .eyebrow { margin-bottom: 20px; }
+    .section-description {
+      max-width: 355px;
+      padding-bottom: 3px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 51px;
+      padding: 13px 23px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      transition: background .25s, border-color .25s, box-shadow .25s, transform .25s var(--ease);
+    }
+    .btn .icon { width: 17px; height: 17px; transition: transform .25s var(--ease); }
+    .btn-primary {
+      background: #bca8f8;
+      color: #191224;
+      box-shadow: 0 0 24px rgba(168, 128, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .25);
+    }
+    .btn-primary:hover {
+      background: #d0bfff;
+      box-shadow: 0 5px 30px rgba(168, 128, 255, .19);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, .025);
+      border-color: rgba(230, 218, 255, .14);
+      color: #e8e2f2;
+    }
+    .btn-outline:hover {
+      background: rgba(192, 166, 255, .07);
+      border-color: rgba(192, 166, 255, .35);
+      transform: translateY(-2px);
+    }
+    .btn:hover .arrow-diagonal { transform: translate(2px, -2px); }
+    .btn:hover .arrow-down { transform: translateY(2px); }
+    .btn:active { transform: translateY(0); }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .text-link .icon { width: 16px; height: 16px; transition: transform .25s; }
+    .text-link:hover { color: var(--accent-light); }
+    .text-link:hover .icon { transform: translate(2px, -2px); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(220, 204, 255, .065);
+      background: rgba(9, 9, 15, .8);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      transition: background .3s, box-shadow .3s;
+    }
+    .site-header.is-scrolled {
+      background: rgba(9, 9, 15, .94);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .15);
+    }
+    .header-inner {
+      min-height: 83px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 25px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -.7px;
+    }
+    .brand-mark { width: 31px; height: 31px; flex-shrink: 0; transition: transform .6s var(--ease); }
+    .brand:hover .brand-mark { transform: rotate(90deg); }
+    .site-nav { display: flex; align-items: center; gap: 31px; }
+    .nav-link {
+      position: relative;
+      padding: 12px 0;
+      color: #a4a0af;
+      font-size: 12px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      bottom: 4px;
+      left: calc(50% - 1.5px);
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity .25s, transform .25s;
+    }
+    .nav-link:hover, .nav-link[aria-current] { color: #f0eaf8; }
+    .nav-link[aria-current]::after { opacity: 1; transform: translateY(0); }
+    .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+    .header-cta {
+      min-height: 40px;
+      padding: 10px 16px;
+      gap: 15px;
+      font-size: 11px;
+      background: #e5def5;
+      color: #191421;
+      border-radius: 8px;
+    }
+    .header-cta:hover { background: #f1ebff; }
+    .header-cta .icon { width: 15px; height: 15px; }
+    .menu-toggle {
+      display: none;
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .025);
+      flex-shrink: 0;
+    }
+    .menu-toggle::before, .menu-toggle::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      height: 1.5px;
+      background: #e7e0f4;
+      transition: transform .25s;
+    }
+    .menu-toggle::before { top: 14px; }
+    .menu-toggle::after { top: 21px; }
+    .menu-open .menu-toggle::before { transform: translateY(3.5px) rotate(45deg); }
+    .menu-open .menu-toggle::after { transform: translateY(-3.5px) rotate(-45deg); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding-top: 24px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 70px;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(180, 153, 245, .027) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 153, 245, .027) 1px, transparent 1px);
+      background-size: 80px 80px;
+      -webkit-mask-image: radial-gradient(ellipse at 75% 43%, #000 0, transparent 66%);
+      mask-image: radial-gradient(ellipse at 75% 43%, #000 0, transparent 66%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 800px;
+      height: 700px;
+      right: -80px;
+      top: -30px;
+      pointer-events: none;
+      background: radial-gradient(ellipse, rgba(111, 58, 196, .075), transparent 67%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      align-items: center;
+      min-height: 636px;
+      gap: 4px;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 28px 0 44px;
+      animation: enter-up .9s var(--ease) both;
+    }
+    .hero-eyebrow { font-size: 9px; letter-spacing: .18em; margin-bottom: 26px; }
+    .hero-eyebrow .icon { width: 13px; height: 13px; }
+    .hero h1 {
+      font-size: clamp(44px, 5.35vw, 78px);
+      font-weight: 500;
+      line-height: 1.105;
+      letter-spacing: -.063em;
+    }
+    .hero h1 > span { display: block; white-space: nowrap; }
+    .hero h1 .hero-serif {
+      padding-right: 10px;
+      margin-top: 1px;
+      font-family: var(--serif);
+      font-size: 1.16em;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.04;
+      letter-spacing: -.035em;
+      color: #c6b3f7;
+      background: linear-gradient(105deg, #ddceff 5%, #a491dd 66%, #cfb7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-description {
+      max-width: 430px;
+      margin-top: 26px;
+      color: #a19bab;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 12px; margin-top: 29px; }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      color: #898393;
+      font-size: 10px;
+      letter-spacing: .01em;
+    }
+    .hero-note .icon { width: 13px; height: 13px; color: #a396b9; }
+
+    /* Procedural 3D artwork, with an animated CSS fallback */
+    .hero-visual {
+      position: relative;
+      width: calc(100% + 86px);
+      height: 620px;
+      margin-left: -29px;
+      min-width: 0;
+      isolation: isolate;
+    }
+    .orb-art, .orb-mount, .orb-fallback { position: absolute; inset: 0; }
+    .orb-art { pointer-events: none; }
+    .orb-ambience {
+      position: absolute;
+      inset: 3% -4%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 49% 49%, rgba(128, 78, 238, .13), rgba(106, 54, 202, .035) 46%, transparent 68%);
+    }
+    .orb-mount { z-index: 2; opacity: 0; transition: opacity 1s; }
+    .orb-mount canvas { display: block; width: 100%; height: 100%; }
+    .orb-fallback { z-index: 1; transition: opacity .8s, visibility .8s; }
+    .is-ready .orb-mount { opacity: 1; }
+    .is-ready .orb-fallback { opacity: 0; visibility: hidden; }
+    .fallback-sphere {
+      position: absolute;
+      z-index: 2;
+      width: 66%;
+      aspect-ratio: 1;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(ellipse at 29% 21%, rgba(240, 215, 255, .75), transparent 36%),
+        radial-gradient(ellipse at 72% 76%, rgba(8, 3, 25, .95), transparent 61%),
+        repeating-radial-gradient(ellipse at 40% -15%, transparent 0 8%, rgba(190, 154, 255, .27) 9%, transparent 12% 18%),
+        radial-gradient(circle at 34% 28%, #b38ce6, #6543bd 38%, #2a1558 71%, #110b22);
+      box-shadow:
+        inset -18px -12px 40px rgba(4, 2, 13, .6),
+        inset 4px 2px 18px rgba(241, 214, 255, .6),
+        0 0 3px rgba(218, 178, 255, .8),
+        0 0 45px rgba(157, 88, 255, .2),
+        0 0 100px rgba(104, 55, 203, .13);
+      animation: fallback-float 9s ease-in-out infinite;
+    }
+    .fallback-sphere::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(221, 188, 255, .4);
+      background: radial-gradient(ellipse at 39% 25%, rgba(243, 229, 255, .22), transparent 29%);
+    }
+    .fallback-ring {
+      position: absolute;
+      z-index: 1;
+      width: 91%;
+      height: 30%;
+      left: 50%;
+      top: 51%;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      border: 1px solid rgba(198, 166, 255, .38);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(177, 119, 255, .07);
+    }
+    .fallback-ring.ring-front { z-index: 3; clip-path: inset(50% 0 0); }
+    .fallback-speck {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #e2c9ff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px 2px rgba(183, 134, 255, .35);
+    }
+    .speck-one { top: 26%; left: 13%; }
+    .speck-two { top: 67%; right: 10%; width: 4px; height: 4px; }
+    .speck-three { top: 83%; left: 36%; width: 2px; height: 2px; }
+    .orb-label {
+      position: absolute;
+      z-index: 3;
+      top: 76px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border: 1px solid rgba(222, 203, 255, .12);
+      border-radius: 30px;
+      background: rgba(29, 24, 41, .45);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: #c0b4d2;
+      font-size: 10px;
+      letter-spacing: .02em;
+      animation: label-float 8s ease-in-out infinite;
+    }
+    .orb-label .icon { width: 13px; height: 13px; color: var(--accent); }
+    .scene-mark { position: absolute; color: #746383; opacity: .65; }
+    .scene-mark .icon { width: 15px; height: 15px; stroke-width: 1; }
+    .mark-one { top: 103px; left: 70px; }
+    .mark-two { bottom: 119px; right: 49px; }
+    .orb-caption {
+      position: absolute;
+      z-index: 3;
+      left: 62px;
+      bottom: 34px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #92859f;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 9px;
+      line-height: 1.5;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+    }
+    .orb-caption::before { content: ""; width: 24px; height: 1px; background: #69577f; }
+    .orb-motion {
+      position: absolute;
+      z-index: 4;
+      right: 35px;
+      bottom: 25px;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(210, 187, 255, .12);
+      background: rgba(24, 18, 35, .5);
+      color: #a295b6;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .orb-motion:hover { color: #eee3ff; border-color: #76628f; background: #251d33; }
+    .orb-motion .icon { width: 12px; height: 12px; }
+    .orb-motion .play-icon { display: none; }
+    .is-paused .orb-motion .play-icon { display: block; }
+    .is-paused .orb-motion .pause-icon { display: none; }
+    .is-paused .orb-label, .is-paused .fallback-sphere { animation-play-state: paused; }
+    .hero-principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: 25px;
+    }
+    .principle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding-inline: 16px;
+      color: #a9a2b4;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .principle + .principle { border-left: 1px solid var(--line); }
+    .principle .icon { width: 18px; height: 18px; color: #b6a3ce; stroke-width: 1.3; }
+
+    /* Services */
+    .services-section { position: relative; padding: 108px 0 106px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 29px;
+      overflow: hidden;
+      border: 1px solid rgba(220, 203, 255, .095);
+      border-radius: 17px;
+      background: linear-gradient(140deg, rgba(228, 206, 255, .045), rgba(227, 213, 255, .018));
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: border-color .35s, box-shadow .35s;
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(370px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(165, 117, 244, .09), transparent 65%);
+      transition: opacity .35s;
+    }
+    .service-card:hover { border-color: rgba(196, 158, 255, .23); box-shadow: 0 14px 40px rgba(0, 0, 0, .13); }
+    .service-card:hover::before { opacity: 1; }
+    .service-card > * { position: relative; }
+    .service-card-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 47px;
+      height: 47px;
+      border: 1px solid rgba(199, 166, 255, .12);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(174, 137, 232, .11), rgba(122, 84, 183, .03));
+      color: #c4adf5;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+    }
+    .service-icon .icon { width: 23px; height: 23px; stroke-width: 1.3; transition: transform .35s var(--ease); }
+    .service-card:hover .service-icon .icon { transform: translateY(-2px); }
+    .card-number {
+      padding-top: 3px;
+      color: #80758d;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10px;
+    }
+    .service-card h3 { margin-top: 27px; font-size: 18px; line-height: 1.4; font-weight: 600; letter-spacing: -.5px; }
+    .service-card p { flex: 1; margin-top: 13px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .service-footer {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-top: 19px;
+      margin-top: 25px;
+      border-top: 1px solid var(--line);
+      color: #a89ab9;
+      font-size: 10px;
+    }
+    .service-footer::before { content: ""; width: 4px; height: 4px; background: #9b7ac0; border-radius: 50%; }
+
+    /* Process */
+    .process-section {
+      padding: 87px 0 90px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(232, 215, 255, .017), rgba(232, 215, 255, .006));
+    }
+    .process-section .section-heading { font-size: clamp(32px, 3.25vw, 44px); }
+    .process-section .section-header { margin-bottom: 49px; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .process-step { position: relative; }
+    .process-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      height: 1px;
+      left: 59px;
+      right: -21px;
+      top: 21px;
+      background: linear-gradient(90deg, rgba(179, 143, 222, .23), rgba(179, 143, 222, .06));
+    }
+    .step-number {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border: 1px solid rgba(190, 156, 231, .17);
+      border-radius: 50%;
+      color: #b9a2d7;
+      background: #14101d;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+    }
+    .step-content { margin-top: 25px; }
+    .step-content h3 { font-size: 16px; font-weight: 600; letter-spacing: -.3px; }
+    .step-content p { max-width: 335px; margin-top: 11px; font-size: 13px; line-height: 1.85; color: var(--muted); }
+
+    /* Pricing */
+    .pricing-section { position: relative; padding: 108px 0 102px; }
+    .centered-header { text-align: center; margin-bottom: 50px; }
+    .centered-header .eyebrow { justify-content: center; margin-bottom: 20px; }
+    .centered-header p:last-child { max-width: 495px; margin: 20px auto 0; font-size: 13px; line-height: 1.9; color: var(--muted); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 29px;
+      border-radius: 17px;
+      border: 1px solid rgba(222, 205, 255, .11);
+      background: linear-gradient(145deg, rgba(233, 216, 255, .033), rgba(233, 216, 255, .012));
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .price-card:hover { border-color: rgba(190, 161, 235, .27); }
+    .price-card.featured {
+      border-color: rgba(174, 137, 235, .62);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(148, 102, 226, .14), transparent 65%),
+        linear-gradient(160deg, #181220, #100e17 75%);
+      box-shadow: 0 0 0 4px rgba(173, 127, 246, .035), 0 12px 50px rgba(67, 25, 117, .12);
+    }
+    .price-card.featured::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      height: 1px;
+      left: 22%;
+      right: 22%;
+      background: linear-gradient(90deg, transparent, #e0bfff, transparent);
+    }
+    .plan-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .plan-title-row h3 { font-size: 18px; font-weight: 600; letter-spacing: -.4px; }
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(191, 150, 251, .2);
+      background: rgba(184, 143, 246, .09);
+      color: #d2b8f4;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 1.5;
+    }
+    .featured-badge .icon { width: 10px; height: 10px; }
+    .plan-description { margin-top: 8px; color: var(--muted); font-size: 11px; }
+    .price {
+      display: flex;
+      align-items: flex-start;
+      gap: 3px;
+      margin: 28px 0 27px;
+      color: #f3eff9;
+      line-height: 1;
+    }
+    .price .currency { margin-top: 8px; font-size: 25px; font-weight: 400; color: #c4b9d4; }
+    .price .amount { font-size: 61px; font-weight: 500; letter-spacing: -.065em; }
+    .plan-divider { height: 1px; margin-bottom: 25px; background: var(--line); }
+    .plan-inclusions { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+    .plan-inclusions li { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; line-height: 1.6; color: #b6afc1; }
+    .plan-inclusions .icon { width: 15px; height: 15px; margin-top: 2px; color: #9e88b8; stroke-width: 1.7; }
+    .featured .plan-inclusions .icon { color: #c4a6ee; }
+    .plan-cta { width: 100%; justify-content: space-between; min-height: 46px; margin-top: 31px; padding-inline: 17px; font-size: 11px; }
+    .pricing-note {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+      max-width: 690px;
+      margin: 26px auto 0;
+      color: #8f859b;
+      font-size: 10px;
+      text-align: center;
+      line-height: 1.8;
+    }
+    .pricing-note .icon { width: 13px; height: 13px; margin-top: 2px; }
+
+    /* FAQ */
+    .faq-section { padding: 96px 0 108px; border-top: 1px solid var(--line); }
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; align-items: start; }
+    .faq-intro .eyebrow { margin-bottom: 20px; }
+    .faq-intro .section-heading { font-size: clamp(34px, 3.3vw, 45px); }
+    .faq-intro p:not(.eyebrow) { max-width: 270px; color: var(--muted); font-size: 13px; margin-top: 20px; line-height: 1.85; }
+    .faq-intro .text-link { margin-top: 27px; font-size: 11px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 0;
+      color: #d6cede;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.65;
+      list-style: none;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover, .faq-item[open] summary { color: #f3ecfb; }
+    .faq-toggle {
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+      color: #a28bb9;
+      transition: transform .3s var(--ease), color .3s;
+    }
+    .faq-toggle .icon { width: 16px; height: 16px; stroke-width: 1.2; }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); color: #d5b8f5; }
+    .faq-answer { padding: 0 38px 25px 0; color: #9b91a8; font-size: 12px; line-height: 1.9; }
+    .faq-item[open] .faq-answer { animation: answer-in .35s var(--ease); }
+
+    /* Closing invitation */
+    .final-cta-section { padding-bottom: 95px; }
+    .cta-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: center;
+      gap: 55px;
+      padding: 60px 63px;
+      border-radius: 20px;
+      border: 1px solid rgba(184, 146, 237, .19);
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 95% 85%, rgba(109, 55, 166, .12), transparent 62%),
+        linear-gradient(110deg, #15101e, #0f0d16);
+    }
+    .cta-panel::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      right: -235px;
+      border: 1px solid rgba(193, 146, 250, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(193, 146, 250, .026), 0 0 0 110px rgba(193, 146, 250, .018), 0 0 0 165px rgba(193, 146, 250, .012);
+      transform: rotate(-28deg) scaleX(.9);
+    }
+    .cta-panel .eyebrow { margin-bottom: 19px; font-size: 9px; }
+    .cta-panel h2 { font-size: clamp(34px, 3.6vw, 49px); letter-spacing: -.045em; font-weight: 500; line-height: 1.18; }
+    .cta-panel h2 em { color: #cdb4ed; font-family: var(--serif); font-size: 1.18em; font-weight: 400; letter-spacing: -.025em; }
+    .cta-details { justify-self: center; max-width: 290px; }
+    .cta-details p { color: #aaa0b6; font-size: 13px; line-height: 1.9; }
+    .cta-details .btn { margin-top: 24px; }
+    .cta-spark { position: absolute; top: 25px; right: 26px; color: #6b4c8d; }
+    .cta-spark .icon { width: 17px; height: 17px; stroke-width: 1; }
+
+    /* Footer */
+    .site-footer { padding: 47px 0 26px; border-top: 1px solid var(--line); }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; padding-bottom: 36px; }
+    .footer-brand .brand { font-size: 16px; }
+    .footer-brand .brand-mark { width: 27px; height: 27px; }
+    .footer-brand p { margin-top: 14px; font-size: 11px; color: #8b8295; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 30px; padding-top: 6px; }
+    .footer-nav a { font-size: 11px; color: #a095ac; transition: color .2s; }
+    .footer-nav a:hover { color: #f0e6fc; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+      color: #827889;
+      font-size: 10px;
+    }
+    .back-top { display: flex; align-items: center; gap: 9px; color: #a093ad; }
+    .back-top:hover { color: #e1c9f8; }
+    .back-top .icon { width: 13px; height: 13px; }
+
+    @keyframes enter-up {
+      from { opacity: 0; transform: translateY(21px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes answer-in {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes label-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes fallback-float {
+      0%, 100% { transform: translate(-50%, -50%); }
+      50% { transform: translate(-50%, calc(-50% - 8px)); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal.is-visible { animation: enter-up .8s var(--ease) both; }
+    }
+
+    /* Tablet */
+    @media (max-width: 1100px) {
+      .container { width: calc(100% - 72px); }
+      .hero-grid { min-height: 585px; }
+      .hero-visual { width: calc(100% + 62px); height: 570px; margin-left: -23px; }
+      .hero-eyebrow { font-size: 8px; }
+      .hero-description { font-size: 13px; max-width: 360px; }
+      .hero h1 { letter-spacing: -.06em; }
+      .orb-label { right: 16px; top: 76px; font-size: 9px; }
+      .orb-caption { left: 42px; }
+      .service-card, .price-card { padding: 24px; }
+      .service-card h3 { font-size: 16px; }
+      .service-card p { font-size: 12px; }
+      .service-footer { font-size: 9px; }
+      .services-grid, .pricing-grid { gap: 15px; }
+      .plan-title-row h3 { font-size: 16px; }
+      .featured-badge { font-size: 7px; padding: 4px 6px; }
+      .plan-inclusions li { font-size: 11px; gap: 8px; }
+      .plan-description { font-size: 10px; }
+      .faq-grid { gap: 60px; }
+      .cta-panel { padding: 49px; gap: 40px; }
+    }
+    @media (max-width: 900px) {
+      .header-inner { gap: 16px; }
+      .brand { font-size: 16px; gap: 8px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .site-nav { gap: 23px; }
+      .header-cta { padding-inline: 13px; gap: 10px; }
+      .hero-actions .btn { padding-inline: 18px; font-size: 11px; gap: 13px; min-height: 48px; }
+      .hero-note { font-size: 9px; }
+      .hero-eyebrow { letter-spacing: .13em; }
+      .principle { font-size: 10px; gap: 9px; padding-inline: 9px; }
+      .section-header { gap: 35px; }
+      .section-description { max-width: 300px; font-size: 12px; }
+      .process-grid { gap: 27px; }
+      .step-content h3 { font-size: 14px; }
+      .step-content p { font-size: 12px; }
+      .pricing-grid { gap: 12px; }
+      .price-card { padding: 22px 19px; }
+      .featured-badge { gap: 3px; letter-spacing: .035em; }
+      .featured-badge .icon { width: 8px; height: 8px; }
+      .plan-inclusions li { font-size: 10px; }
+      .plan-title-row { gap: 5px; }
+      .faq-grid { gap: 40px; }
+      .cta-panel { padding: 44px 38px; gap: 32px; }
+    }
+
+    /* Stacked layouts */
+    @media (max-width: 780px) {
+      .container { width: calc(100% - 48px); }
+      .header-inner { min-height: 72px; display: flex; justify-content: space-between; gap: 16px; }
+      .brand { font-size: 18px; }
+      .brand-mark { width: 29px; height: 29px; }
+      .menu-toggle { display: block; }
+      .header-cta { min-height: 39px; padding-inline: 15px; font-size: 11px; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 24px;
+        right: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        padding: 12px;
+        border: 1px solid rgba(210, 179, 255, .15);
+        border-radius: 13px;
+        background: rgba(19, 16, 27, .98);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, .35);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity .2s, transform .2s, visibility .2s;
+      }
+      .menu-open .site-nav { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+      .nav-link { padding: 12px 14px; font-size: 13px; border-radius: 7px; }
+      .nav-link[aria-current] { background: rgba(194, 157, 255, .065); }
+      .nav-link::after { bottom: calc(50% - 1.5px); left: auto; right: 15px; }
+      .hero { padding-top: 48px; }
+      .hero-grid { grid-template-columns: 1fr; min-height: auto; gap: 0; }
+      .hero-copy { padding: 0; text-align: center; }
+      .hero-eyebrow { justify-content: center; font-size: 9px; margin-bottom: 24px; }
+      .hero h1 { font-size: clamp(46px, 8.6vw, 67px); letter-spacing: -.055em; }
+      .hero-description { max-width: 415px; margin: 24px auto 0; font-size: 14px; line-height: 1.85; }
+      .hero-actions { justify-content: center; margin-top: 26px; }
+      .hero-actions .btn { min-height: 50px; padding-inline: 22px; font-size: 12px; gap: 16px; }
+      .hero-note { justify-content: center; font-size: 10px; margin-top: 20px; }
+      .hero-visual {
+        left: 50%;
+        width: calc(100% + 40px);
+        max-width: 600px;
+        height: 490px;
+        margin: -8px 0 0;
+        transform: translateX(-50%);
+      }
+      .orb-label { top: 49px; right: 29px; font-size: 10px; }
+      .orb-caption { bottom: 29px; left: 45px; }
+      .orb-motion { bottom: 21px; right: 33px; }
+      .mark-one { top: 65px; left: 42px; }
+      .mark-two { bottom: 105px; right: 25px; }
+      .hero-principles { padding-block: 22px; }
+      .services-section { padding: 78px 0; }
+      .section-header { margin-bottom: 34px; }
+      .section-heading { font-size: 36px; }
+      .section-description { max-width: 260px; }
+      .services-grid { grid-template-columns: 1fr; gap: 16px; }
+      .service-card { padding: 27px; }
+      .service-card h3 { font-size: 20px; margin-top: 24px; }
+      .service-card p { font-size: 14px; max-width: 580px; }
+      .service-footer { margin-top: 23px; font-size: 11px; padding-top: 18px; }
+      .service-icon { width: 48px; height: 48px; }
+      .process-section { padding: 73px 0; }
+      .process-section .section-heading { font-size: 35px; }
+      .process-section .section-header { margin-bottom: 37px; }
+      .process-grid { grid-template-columns: 1fr; gap: 31px; }
+      .process-step { display: grid; grid-template-columns: 43px 1fr; gap: 23px; }
+      .process-step:not(:last-child)::after {
+        top: 58px;
+        left: 21px;
+        right: auto;
+        width: 1px;
+        height: calc(100% - 43px + 19px);
+        background: linear-gradient(180deg, rgba(179, 143, 222, .23), rgba(179, 143, 222, .06));
+      }
+      .step-content { margin-top: 7px; }
+      .step-content h3 { font-size: 16px; }
+      .step-content p { max-width: 550px; font-size: 13px; margin-top: 9px; }
+      .pricing-section { padding: 78px 0; }
+      .centered-header { margin-bottom: 35px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 22px; max-width: 440px; margin-inline: auto; }
+      .price-card { padding: 30px; }
+      .plan-title-row h3 { font-size: 21px; }
+      .plan-description { font-size: 12px; }
+      .featured-badge { font-size: 8px; padding: 5px 9px; gap: 6px; letter-spacing: .06em; }
+      .featured-badge .icon { width: 11px; height: 11px; }
+      .plan-inclusions li { font-size: 13px; gap: 12px; }
+      .plan-inclusions { gap: 14px; }
+      .plan-cta { font-size: 12px; min-height: 49px; }
+      .pricing-note { max-width: 420px; font-size: 10px; }
+      .faq-section { padding: 76px 0 78px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 34px; }
+      .faq-intro .section-heading { font-size: 36px; }
+      .faq-intro p:not(.eyebrow) { max-width: 420px; }
+      .faq-intro .text-link { margin-top: 20px; font-size: 12px; }
+      .faq-item summary { font-size: 14px; }
+      .faq-answer { font-size: 13px; }
+      .final-cta-section { padding-bottom: 72px; }
+      .cta-panel { padding: 40px 32px; grid-template-columns: 1fr; gap: 26px; }
+      .cta-panel h2 { font-size: 42px; }
+      .cta-details { justify-self: start; max-width: 430px; }
+      .cta-details p { font-size: 13px; }
+      .cta-details .btn { margin-top: 23px; }
+      .footer-nav { gap: 22px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 40px); }
+      .header-inner { gap: 10px; }
+      .brand { font-size: 15px; gap: 8px; letter-spacing: -.5px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .header-actions { gap: 9px; }
+      .header-cta { padding: 9px 12px; min-height: 37px; font-size: 10px; }
+      .header-cta .icon { display: none; }
+      .menu-toggle { width: 35px; height: 37px; }
+      .menu-toggle::before, .menu-toggle::after { left: 8px; right: 8px; }
+      .site-nav { left: 20px; right: 20px; }
+      .hero { padding-top: 43px; }
+      .hero-eyebrow { font-size: 8px; gap: 9px; letter-spacing: .14em; }
+      .hero-eyebrow .icon { width: 11px; height: 11px; }
+      .hero h1 { font-size: clamp(36px, 10.5vw, 58px); }
+      .hero-description { max-width: 360px; font-size: 12px; margin-top: 23px; padding-inline: 7px; }
+      .hero-actions { gap: 10px; margin-top: 25px; }
+      .hero-actions .btn { min-height: 47px; padding-inline: 18px; font-size: 11px; gap: 12px; }
+      .hero-actions .icon { width: 15px; height: 15px; }
+      .hero-note { font-size: 9px; margin-top: 19px; }
+      .hero-visual { height: clamp(330px, 92vw, 470px); margin-top: 2px; }
+      .orb-label { top: 23px; right: 24px; font-size: 8px; padding: 8px 10px; }
+      .orb-label .icon { width: 11px; height: 11px; }
+      .orb-caption { left: 27px; bottom: 22px; font-size: 7px; gap: 8px; }
+      .orb-caption::before { width: 17px; }
+      .orb-motion { right: 24px; bottom: 14px; width: 29px; height: 29px; }
+      .scene-mark { display: none; }
+      .hero-principles { padding-block: 20px; }
+      .principle { flex-direction: column; gap: 9px; padding-inline: 7px; text-align: center; font-size: 8px; line-height: 1.7; }
+      .principle .icon { width: 17px; height: 17px; }
+      .section-header { display: block; }
+      .section-description { max-width: 370px; margin-top: 21px; font-size: 12px; }
+      .section-heading, .process-section .section-heading, .faq-intro .section-heading { font-size: 34px; }
+      .eyebrow { font-size: 9px; }
+      .section-header .eyebrow, .faq-intro .eyebrow { margin-bottom: 17px; }
+      .services-section { padding: 68px 0; }
+      .service-card { padding: 25px; border-radius: 14px; }
+      .service-card h3 { font-size: 18px; }
+      .service-card p { font-size: 12px; line-height: 1.9; }
+      .service-footer { font-size: 10px; }
+      .process-section { padding: 65px 0; }
+      .process-grid { gap: 29px; }
+      .process-step { gap: 18px; }
+      .step-content h3 { font-size: 14px; }
+      .step-content p { font-size: 12px; }
+      .pricing-section { padding: 68px 0; }
+      .centered-header .section-heading { font-size: 33px; }
+      .centered-header p:last-child { font-size: 12px; max-width: 330px; margin-top: 17px; }
+      .price-card { padding: 28px; border-radius: 14px; }
+      .plan-title-row h3 { font-size: 20px; }
+      .plan-description { font-size: 11px; }
+      .plan-inclusions li { font-size: 12px; }
+      .pricing-note { text-align: left; font-size: 9px; margin-top: 24px; padding-inline: 3px; }
+      .faq-section { padding: 65px 0 70px; }
+      .faq-item summary { font-size: 12px; padding: 23px 0; gap: 17px; }
+      .faq-answer { font-size: 12px; padding-right: 23px; }
+      .cta-panel { padding: 35px 27px; border-radius: 16px; }
+      .cta-panel h2 { font-size: 35px; }
+      .cta-panel .eyebrow { font-size: 8px; }
+      .cta-details p { font-size: 12px; max-width: 290px; }
+      .cta-spark { top: 22px; right: 20px; }
+      .final-cta-section { padding-bottom: 64px; }
+      .site-footer { padding-top: 36px; }
+      .footer-top { flex-direction: column; gap: 24px; padding-bottom: 29px; }
+      .footer-nav { gap: 28px; padding-top: 0; }
+      .footer-bottom { font-size: 9px; gap: 18px; }
+      .footer-brand p { font-size: 10px; }
+    }
+    @media (max-width: 360px) {
+      .container { width: calc(100% - 32px); }
+      .brand { font-size: 13px; gap: 6px; }
+      .brand-mark { width: 25px; height: 25px; }
+      .header-actions { gap: 7px; }
+      .header-cta { padding-inline: 10px; font-size: 9px; }
+      .hero-eyebrow { font-size: 7px; }
+      .hero-actions .btn { padding-inline: 15px; font-size: 10px; gap: 10px; }
+      .hero-note { font-size: 8px; }
+      .price-card { padding: 24px; }
+      .section-heading, .process-section .section-heading, .faq-intro .section-heading { font-size: 31px; }
+      .cta-panel { padding-inline: 23px; }
+      .cta-panel h2 { font-size: 31px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e3d5ff"/>
+        <stop offset=".5" stop-color="#b79be9"/>
+        <stop offset="1" stop-color="#8964ce"/>
+      </linearGradient>
+    </defs>
+    <symbol id="brand-symbol" viewBox="0 0 36 36">
+      <path d="m18 2 4.8 11.2L34 18l-11.2 4.8L18 34l-4.8-11.2L2 18l11.2-4.8Z" fill="url(#brand-gradient)"/>
+      <path d="M18 2v16H2l11.2-4.8L18 2Z" fill="#f1e8ff" fill-opacity=".45"/>
+      <path d="m18 18 4.8 4.8L18 34V18Z" fill="#7855b7" fill-opacity=".55"/>
+    </symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M6 6h12v12"/>
+    </symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14m-5-5 5 5 5-5"/>
+    </symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19V5m-5 5 5-5 5 5"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8 12 2.5 2.5L16 9"/>
+    </symbol>
+    <symbol id="responsive" viewBox="0 0 24 24">
+      <rect x="2.5" y="4" width="14" height="11" rx="1.8"/>
+      <path d="M7 19h5m-2.5-4v4"/>
+      <rect x="15" y="9" width="6.5" height="12" rx="1.3"/>
+      <path d="M17.5 18.5h1.5"/>
+    </symbol>
+    <symbol id="layers" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>
+    </symbol>
+    <symbol id="route" viewBox="0 0 24 24">
+      <circle cx="5" cy="5" r="2"/>
+      <circle cx="19" cy="19" r="2"/>
+      <path d="M9 5h6a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h6"/>
+    </symbol>
+    <symbol id="website" viewBox="0 0 24 24">
+      <rect x="2.5" y="4" width="19" height="16" rx="2.2"/>
+      <path d="M2.5 9h19M6 6.5h.1m2.9 0h.1M7 13h4m-4 3.5h9"/>
+    </symbol>
+    <symbol id="store" viewBox="0 0 24 24">
+      <path d="m4 8 1-5h14l1 5M4 8v12h16V8M8.5 20v-6h7v6"/>
+      <path d="M3 8h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0V8Zm5-5-.5 5M16 3l.5 5"/>
+    </symbol>
+    <symbol id="care" viewBox="0 0 24 24">
+      <path d="M20 8.5A8.5 8.5 0 0 0 5 5L2.5 7.5M4 15.5A8.5 8.5 0 0 0 19 19l2.5-2.5"/>
+      <path d="M2.5 3v4.5H7m10 9h4.5V21"/>
+      <path d="m12 7 1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5Z"/>
+    </symbol>
+    <symbol id="info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v6m0-10v.2"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24">
+      <path d="M8 5v14M16 5v14" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24">
+      <path d="m8 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="IndiaStoreTech home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#brand-symbol"/></svg>
+        <span>IndiaStoreTech</span>
+      </a>
+
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a class="nav-link" href="#home" data-nav="home" aria-current="location">Home</a>
+        <a class="nav-link" href="#services" data-nav="services">Services</a>
+        <a class="nav-link" href="#pricing" data-nav="pricing">Pricing</a>
+        <a class="nav-link" href="#faq" data-nav="faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn header-cta" href="/quote.html">
+          Get a Quote
+          <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+              Your next chapter starts here
+            </p>
+            <h1 id="hero-title">
+              <span>Modern websites.</span>
+              <span>Online stores.</span>
+              <span class="hero-serif">Made for you.</span>
+            </h1>
+            <p class="hero-description">Thoughtfully designed websites and online stores, built around your business and the people you want to reach.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/quote.html">
+                Get a Quote
+                <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+              </a>
+              <a class="btn btn-outline" href="#pricing">
+                View Pricing
+                <svg class="icon arrow-down" aria-hidden="true"><use href="#arrow-down"/></svg>
+              </a>
+            </div>
+            <p class="hero-note">
+              <svg class="icon" aria-hidden="true"><use href="#check-circle"/></svg>
+              A clear plan, before the first pixel.
+            </p>
+          </div>
+
+          <div class="hero-visual" id="hero-visual">
+            <div class="orb-art" aria-hidden="true">
+              <div class="orb-ambience"></div>
+              <div class="orb-fallback">
+                <div class="fallback-ring"></div>
+                <div class="fallback-sphere"></div>
+                <div class="fallback-ring ring-front"></div>
+                <span class="fallback-speck speck-one"></span>
+                <span class="fallback-speck speck-two"></span>
+                <span class="fallback-speck speck-three"></span>
+              </div>
+              <div class="orb-mount" id="orb-mount"></div>
+              <span class="scene-mark mark-one"><svg class="icon"><use href="#plus"/></svg></span>
+              <span class="scene-mark mark-two"><svg class="icon"><use href="#plus"/></svg></span>
+            </div>
+            <div class="orb-label" aria-hidden="true">
+              <svg class="icon"><use href="#spark"/></svg>
+              A new perspective
+            </div>
+            <div class="orb-caption" aria-hidden="true">Ideas, taking shape.</div>
+            <button class="orb-motion" id="orb-motion" type="button" aria-label="Pause orb animation" aria-pressed="false" title="Pause orb animation">
+              <svg class="icon pause-icon" aria-hidden="true"><use href="#pause"/></svg>
+              <svg class="icon play-icon" aria-hidden="true"><use href="#play"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-principles">
+          <div class="principle">
+            <svg class="icon" aria-hidden="true"><use href="#layers"/></svg>
+            <span>A considered approach</span>
+          </div>
+          <div class="principle">
+            <svg class="icon" aria-hidden="true"><use href="#responsive"/></svg>
+            <span>Responsive by design</span>
+          </div>
+          <div class="principle">
+            <svg class="icon" aria-hidden="true"><use href="#route"/></svg>
+            <span>A clear path to launch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow"><span class="section-number">01</span><span class="eyebrow-rule" aria-hidden="true"></span>What we do</p>
+            <h2 class="section-heading" id="services-heading">Good ideas.<br><span class="muted-heading">Thoughtfully built.</span></h2>
+          </div>
+          <p class="section-description">A website, a storefront, or support for what comes next. Choose the help that fits your project.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card spotlight-card reveal">
+            <div class="service-card-top">
+              <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#website"/></svg></div>
+              <span class="card-number" aria-hidden="true">01</span>
+            </div>
+            <h3>Website Design</h3>
+            <p>Responsive page layouts, clear navigation, and a contact form. A website shaped around your content and the people using it.</p>
+            <div class="service-footer">Your content, clearly presented</div>
+          </article>
+
+          <article class="service-card spotlight-card reveal">
+            <div class="service-card-top">
+              <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#store"/></svg></div>
+              <span class="card-number" aria-hidden="true">02</span>
+            </div>
+            <h3>Online Store Setup</h3>
+            <p>Product pages, collections, cart, and checkout configuration. The practical foundations for a storefront of your own.</p>
+            <div class="service-footer">From browse to checkout</div>
+          </article>
+
+          <article class="service-card spotlight-card reveal">
+            <div class="service-card-top">
+              <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#care"/></svg></div>
+              <span class="card-number" aria-hidden="true">03</span>
+            </div>
+            <h3>Website Care &amp; Support</h3>
+            <p>Content changes, routine updates, and help with website issues. We agree on what you need and the scope of support.</p>
+            <div class="service-footer">Support, scoped to your needs</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow"><span class="section-number">02</span><span class="eyebrow-rule" aria-hidden="true"></span>How it works</p>
+            <h2 class="section-heading" id="process-heading">A simple path<br><span class="muted-heading">from idea to online.</span></h2>
+          </div>
+          <p class="section-description">Three straightforward steps, with room to talk through the details along the way.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step reveal">
+            <div class="step-number" aria-hidden="true">01</div>
+            <div class="step-content">
+              <h3>Share your requirements</h3>
+              <p>Tell us about your business, the pages or products you need, and any ideas you already have.</p>
+            </div>
+          </article>
+          <article class="process-step reveal">
+            <div class="step-number" aria-hidden="true">02</div>
+            <div class="step-content">
+              <h3>Review the plan and quote</h3>
+              <p>We work through the scope, proposed approach, and price before you decide to move ahead.</p>
+            </div>
+          </article>
+          <article class="process-step reveal">
+            <div class="step-number" aria-hidden="true">03</div>
+            <div class="step-content">
+              <h3>Build and launch</h3>
+              <p>Once the plan is agreed, we build your website, review the details together, and prepare for launch.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="centered-header reveal">
+          <p class="eyebrow"><span class="section-number">03</span><span class="eyebrow-rule" aria-hidden="true"></span>The starting point</p>
+          <h2 class="section-heading" id="pricing-heading">A clear place to start.</h2>
+          <p>Choose a starting point. We’ll confirm the scope, details, and fit for your project in your quote.</p>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <article class="price-card" aria-labelledby="essential-title">
+            <div class="plan-title-row">
+              <h3 id="essential-title">Essential</h3>
+            </div>
+            <p class="plan-description">Your first home online.</p>
+            <div class="price"><span class="currency">$</span><span class="amount">49</span></div>
+            <div class="plan-divider" aria-hidden="true"></div>
+            <ul class="plan-inclusions">
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Single-page website</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Responsive layout</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Your text and images</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Contact section</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Basic page settings</li>
+            </ul>
+            <a class="btn btn-outline plan-cta" href="/quote.html" aria-label="Get a Quote for the Essential plan">
+              Get a Quote
+              <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+            </a>
+          </article>
+
+          <article class="price-card featured" aria-labelledby="business-title">
+            <div class="plan-title-row">
+              <h3 id="business-title">Business</h3>
+              <span class="featured-badge"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>FEATURED</span>
+            </div>
+            <p class="plan-description">More room for your business.</p>
+            <div class="price"><span class="currency">$</span><span class="amount">99</span></div>
+            <div class="plan-divider" aria-hidden="true"></div>
+            <ul class="plan-inclusions">
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Multi-page website</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Responsive page layouts</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Navigation &amp; contact form</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Page titles &amp; descriptions</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Launch walkthrough</li>
+            </ul>
+            <a class="btn btn-primary plan-cta" href="/quote.html" aria-label="Get a Quote for the Business plan">
+              Get a Quote
+              <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+            </a>
+          </article>
+
+          <article class="price-card" aria-labelledby="commerce-title">
+            <div class="plan-title-row">
+              <h3 id="commerce-title">Commerce</h3>
+            </div>
+            <p class="plan-description">A storefront of your own.</p>
+            <div class="price"><span class="currency">$</span><span class="amount">149</span></div>
+            <div class="plan-divider" aria-hidden="true"></div>
+            <ul class="plan-inclusions">
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Online store setup</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Product page layouts</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Cart &amp; checkout configuration</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Responsive storefront</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Store management walkthrough</li>
+            </ul>
+            <a class="btn btn-outline plan-cta" href="/quote.html" aria-label="Get a Quote for the Commerce plan">
+              Get a Quote
+              <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+            </a>
+          </article>
+        </div>
+        <p class="pricing-note">
+          <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
+          Each quote sets out the agreed scope, timing, and any third-party requirements before work begins.
+        </p>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <p class="eyebrow"><span class="section-number">04</span><span class="eyebrow-rule" aria-hidden="true"></span>A little clarity</p>
+          <h2 class="section-heading" id="faq-heading">Good questions.<br><span class="muted-heading">Straight answers.</span></h2>
+          <p>A few things to know before we start. Every project begins with a conversation.</p>
+          <a class="text-link" href="/quote.html">Let’s talk about your idea<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" name="project-faq" open>
+            <summary>
+              <span>How do I get a quote?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+            </summary>
+            <div class="faq-answer">Open the quote page using any Get a Quote button and share a little about your project. Your requirements help us work out a suitable scope and plan.</div>
+          </details>
+          <details class="faq-item" name="project-faq">
+            <summary>
+              <span>What information should I share?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+            </summary>
+            <div class="faq-answer">Tell us about your business or idea, the kind of website or store you need, and any pages or features you have in mind. If you have content, reference links, a budget, or a preferred timeframe, include those too.</div>
+          </details>
+          <details class="faq-item" name="project-faq">
+            <summary>
+              <span>What happens after I request a quote?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+            </summary>
+            <div class="faq-answer">We review the requirements, clarify any open questions, and outline the proposed scope, price, and timing. You can review the plan before deciding to proceed.</div>
+          </details>
+          <details class="faq-item" name="project-faq">
+            <summary>
+              <span>Can you help after the website launches?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span>
+            </summary>
+            <div class="faq-answer">Website Care &amp; Support can cover content changes, routine updates, and troubleshooting. Tell us what help you need so we can discuss and agree on the scope of support.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="cta-spark" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></span>
+          <div>
+            <p class="eyebrow">Let’s make a start</p>
+            <h2 id="cta-heading">Your idea.<br><em>Let’s give it a home.</em></h2>
+          </div>
+          <div class="cta-details">
+            <p>Have a website or online store in mind? Tell us a little about it and request a quote.</p>
+            <a class="btn btn-primary" href="/quote.html">
+              Get a Quote
+              <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="IndiaStoreTech home">
+            <svg class="brand-mark" aria-hidden="true"><use href="#brand-symbol"/></svg>
+            <span>IndiaStoreTech</span>
+          </a>
+          <p>Thoughtful websites. Practical support.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> IndiaStoreTech. All rights reserved.</p>
+        <a class="back-top" href="#home">Back to top<svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const header = document.getElementById("site-header");
+      const menuButton = document.getElementById("menu-toggle");
+      const navigation = document.getElementById("site-navigation");
+      const navLinks = Array.from(navigation.querySelectorAll("[data-nav]"));
+      const sections = navLinks.map(link => document.getElementById(link.dataset.nav));
+
+      function setMenu(open, focusFirst = false) {
+        header.classList.toggle("menu-open", open);
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        if (open && focusFirst) {
+          requestAnimationFrame(() => navLinks[0].focus());
+        }
+      }
+
+      menuButton.addEventListener("click", () => {
+        const open = menuButton.getAttribute("aria-expanded") !== "true";
+        setMenu(open, open);
+      });
+
+      navLinks.forEach(link => link.addEventListener("click", () => setMenu(false)));
+
+      document.addEventListener("pointerdown", event => {
+        if (!header.contains(event.target)) setMenu(false);
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          menuButton.focus();
+        }
+      });
+
+      const desktopQuery = window.matchMedia("(min-width: 781px)");
+      desktopQuery.addEventListener("change", event => {
+        if (event.matches) setMenu(false);
+      });
+
+      let scrollScheduled = false;
+      function updateScrollState() {
+        scrollScheduled = false;
+        header.classList.toggle("is-scrolled", window.scrollY > 12);
+        let current = "home";
+        const threshold = Math.min(window.innerHeight * .3, 230);
+        sections.forEach(section => {
+          if (section && section.getBoundingClientRect().top <= threshold) current = section.id;
+        });
+        navLinks.forEach(link => {
+          if (link.dataset.nav === current) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }
+
+      function scheduleScrollUpdate() {
+        if (!scrollScheduled) {
+          scrollScheduled = true;
+          requestAnimationFrame(updateScrollState);
+        }
+      }
+
+      window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+      window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+      updateScrollState();
+
+      // Content stays visible if scripts or intersection observers are unavailable.
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              if (!reducedMotion.matches) entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .06, rootMargin: "0px 0px 24px 0px" });
+        document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+      }
+
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".spotlight-card").forEach(card => {
+          card.addEventListener("pointermove", event => {
+            const bounds = card.getBoundingClientRect();
+            card.style.setProperty("--mouse-x", `${event.clientX - bounds.left}px`);
+            card.style.setProperty("--mouse-y", `${event.clientY - bounds.top}px`);
+          });
+        });
+      }
+
+      // Fallback for browsers without exclusive native details groups.
+      const faqItems = Array.from(document.querySelectorAll(".faq-item"));
+      faqItems.forEach(item => {
+        item.addEventListener("toggle", () => {
+          if (item.open) faqItems.forEach(other => {
+            if (other !== item && other.open) other.open = false;
+          });
+        });
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const visual = document.getElementById("hero-visual");
+      const motionButton = document.getElementById("orb-motion");
+      let motionPaused = reducedMotion.matches;
+      let orbEngine = null;
+
+      function syncMotionControl() {
+        visual.classList.toggle("is-paused", motionPaused);
+        motionButton.setAttribute("aria-pressed", String(motionPaused));
+        const label = motionPaused ? "Play orb animation" : "Pause orb animation";
+        motionButton.setAttribute("aria-label", label);
+        motionButton.title = label;
+        if (orbEngine) orbEngine.setPaused(motionPaused);
+      }
+
+      motionButton.addEventListener("click", () => {
+        motionPaused = !motionPaused;
+        syncMotionControl();
+      });
+
+      reducedMotion.addEventListener("change", event => {
+        motionPaused = event.matches;
+        syncMotionControl();
+      });
+
+      syncMotionControl();
+
+      function initializeOrb() {
+        if (!window.THREE) return;
+
+        const THREE = window.THREE;
+        const mount = document.getElementById("orb-mount");
+        let renderer;
+
+        try {
+          renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true,
+            powerPreference: "high-performance"
+          });
+          renderer.setClearColor(0x000000, 0);
+          renderer.outputColorSpace = THREE.SRGBColorSpace;
+          renderer.toneMapping = THREE.NoToneMapping;
+          renderer.domElement.setAttribute("aria-hidden", "true");
+          mount.appendChild(renderer.domElement);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(38, 1, .1, 50);
+          camera.position.set(0, 0, 6.2);
+
+          const universe = new THREE.Group();
+          scene.add(universe);
+
+          const uniforms = { uTime: { value: 0 } };
+          const orbMaterial = new THREE.ShaderMaterial({
+            uniforms,
+            vertexShader: `
+              varying vec3 vObjectPosition;
+              varying vec3 vSurfaceNormal;
+              varying vec3 vViewPosition;
+
+              void main() {
+                vObjectPosition = position;
+                vSurfaceNormal = normalize(normalMatrix * normal);
+                vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+                vViewPosition = -viewPosition.xyz;
+                gl_Position = projectionMatrix * viewPosition;
+              }
+            `,
+            fragmentShader: `
+              uniform float uTime;
+              varying vec3 vObjectPosition;
+              varying vec3 vSurfaceNormal;
+              varying vec3 vViewPosition;
+
+              float hash3(vec3 p) {
+                p = fract(p * 0.1031);
+                p += dot(p, p.yzx + 33.33);
+                return fract((p.x + p.y) * p.z);
+              }
+
+              float noise3(vec3 p) {
+                vec3 i = floor(p);
+                vec3 f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return mix(
+                  mix(
+                    mix(hash3(i), hash3(i + vec3(1.0, 0.0, 0.0)), f.x),
+                    mix(hash3(i + vec3(0.0, 1.0, 0.0)), hash3(i + vec3(1.0, 1.0, 0.0)), f.x),
+                    f.y
+                  ),
+                  mix(
+                    mix(hash3(i + vec3(0.0, 0.0, 1.0)), hash3(i + vec3(1.0, 0.0, 1.0)), f.x),
+                    mix(hash3(i + vec3(0.0, 1.0, 1.0)), hash3(i + vec3(1.0, 1.0, 1.0)), f.x),
+                    f.y
+                  ),
+                  f.z
+                );
+              }
+
+              float fbm(vec3 p) {
+                float value = 0.5 * noise3(p);
+                p = p * 2.01 + vec3(1.7, 9.2, 4.1);
+                value += 0.25 * noise3(p);
+                p = p * 2.03 + vec3(8.3, 2.8, 5.2);
+                value += 0.125 * noise3(p);
+                return value / 0.875;
+              }
+
+              void main() {
+                vec3 N = normalize(vSurfaceNormal);
+                vec3 V = normalize(vViewPosition);
+                vec3 L = normalize(vec3(-0.6, 0.85, 1.3));
+                vec3 p = vObjectPosition * 1.55;
+                float t = uTime * 0.07;
+
+                float flow = fbm(p + vec3(t, -t * 0.4, t * 0.2));
+                float detail = fbm(p * 1.8 + flow * 2.8 + vec3(-t * 0.3, t, 0.0));
+                float wave = 0.5 + 0.5 * sin(p.y * 6.5 + p.x * 2.4 + flow * 11.0 + detail * 5.0);
+                float ribbons = pow(wave, 7.0);
+
+                vec3 color = mix(
+                  vec3(0.018, 0.009, 0.055),
+                  vec3(0.19, 0.08, 0.46),
+                  smoothstep(0.2, 0.8, detail)
+                );
+                color = mix(color, vec3(0.42, 0.26, 0.75), smoothstep(0.58, 0.86, detail) * 0.75);
+                color += ribbons * vec3(0.20, 0.13, 0.40) * (0.55 + 0.45 * flow);
+
+                float diffuse = max(dot(N, L), 0.0);
+                color *= 0.27 + 0.86 * diffuse;
+
+                float sheen = pow(max(dot(N, normalize(vec3(-0.7, 0.8, 1.2))), 0.0), 8.0);
+                color += sheen * vec3(0.32, 0.25, 0.46);
+
+                float specular = pow(max(dot(N, normalize(L + V)), 0.0), 45.0);
+                color += specular * vec3(0.35, 0.30, 0.42);
+
+                float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.2);
+                color += fresnel * mix(
+                  vec3(0.12, 0.10, 0.45),
+                  vec3(0.42, 0.23, 0.69),
+                  N.y * 0.5 + 0.5
+                );
+                color += pow(fresnel, 3.0) * vec3(0.18, 0.14, 0.28);
+                color += (1.0 - diffuse) * vec3(0.008, 0.009, 0.026);
+
+                gl_FragColor = vec4(color, 1.0);
+                #include <colorspace_fragment>
+              }
+            `,
+            toneMapped: false
+          });
+
+          const orb = new THREE.Mesh(new THREE.SphereGeometry(1.55, 96, 64), orbMaterial);
+          orb.rotation.z = -.22;
+          universe.add(orb);
+
+          function makeGlowTexture(isHalo) {
+            const canvas = document.createElement("canvas");
+            canvas.width = canvas.height = isHalo ? 256 : 64;
+            const context = canvas.getContext("2d");
+            const center = canvas.width / 2;
+            const gradient = context.createRadialGradient(center, center, 0, center, center, center);
+            if (isHalo) {
+              gradient.addColorStop(0, "rgba(163,100,255,0.44)");
+              gradient.addColorStop(.28, "rgba(147,78,240,0.30)");
+              gradient.addColorStop(.45, "rgba(128,62,224,0.13)");
+              gradient.addColorStop(.7, "rgba(91,43,172,0.03)");
+              gradient.addColorStop(1, "rgba(73,29,136,0)");
+            } else {
+              gradient.addColorStop(0, "rgba(255,255,255,1)");
+              gradient.addColorStop(.16, "rgba(249,237,255,0.95)");
+              gradient.addColorStop(.4, "rgba(216,180,255,0.35)");
+              gradient.addColorStop(1, "rgba(181,126,255,0)");
+            }
+            context.fillStyle = gradient;
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            return texture;
+          }
+
+          const haloTexture = makeGlowTexture(true);
+          const dotTexture = makeGlowTexture(false);
+
+          const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: haloTexture,
+            transparent: true,
+            opacity: .9,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          }));
+          halo.position.z = -.65;
+          halo.scale.set(6.8, 6.8, 1);
+          universe.add(halo);
+
+          function ring(radius, thickness, color, opacity) {
+            return new THREE.Mesh(
+              new THREE.TorusGeometry(radius, thickness, 6, 240),
+              new THREE.MeshBasicMaterial({
+                color,
+                transparent: true,
+                opacity,
+                depthWrite: false
+              })
+            );
+          }
+
+          const orbitA = new THREE.Group();
+          orbitA.rotation.set(1.12, .15, -.35);
+          orbitA.add(ring(2.04, .0038, 0xc1a8f5, .49));
+          orbitA.add(ring(2.085, .0019, 0x9d81d1, .19));
+          universe.add(orbitA);
+
+          const orbitB = new THREE.Group();
+          orbitB.rotation.set(.97, -.29, .62);
+          orbitB.add(ring(2.21, .0022, 0x9275bc, .22));
+          universe.add(orbitB);
+
+          const satellites = [];
+          const satelliteGeometry = new THREE.SphereGeometry(.021, 12, 12);
+          const satelliteMaterial = new THREE.MeshBasicMaterial({ color: 0xf0dbff });
+
+          for (let i = 0; i < 3; i++) {
+            const node = new THREE.Group();
+            node.add(new THREE.Mesh(satelliteGeometry, satelliteMaterial));
+
+            const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+              map: dotTexture,
+              color: 0xd6b2ff,
+              transparent: true,
+              opacity: .85,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            }));
+            glow.scale.set(.16, .16, 1);
+            node.add(glow);
+            const angle = .5 + i * 2.12;
+            node.position.set(Math.cos(angle) * 2.04, Math.sin(angle) * 2.04, 0);
+            orbitA.add(node);
+            satellites.push({ node, angle });
+          }
+
+          let seed = 87;
+          function random() {
+            seed = seed * 16807 % 2147483647;
+            return (seed - 1) / 2147483646;
+          }
+
+          const particleCount = window.innerWidth < 700 ? 90 : 140;
+          const particlePositions = new Float32Array(particleCount * 3);
+
+          for (let i = 0; i < particleCount; i++) {
+            const radius = 1.95 + random() * 1.3;
+            const theta = random() * Math.PI * 2;
+            const phi = Math.acos(2 * random() - 1);
+            particlePositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+            particlePositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * .85;
+            particlePositions[i * 3 + 2] = radius * Math.cos(phi) * .7;
+          }
+
+          const particleGeometry = new THREE.BufferGeometry();
+          particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+          const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({
+            color: 0xc1a2f4,
+            size: .026,
+            map: dotTexture,
+            transparent: true,
+            opacity: .64,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            sizeAttenuation: true
+          }));
+          universe.add(particles);
+
+          let targetX = 0;
+          let targetY = 0;
+          let elapsed = 0;
+          let previousTime = performance.now();
+          let frame = 0;
+          let inView = true;
+          let paused = motionPaused;
+          let contextAvailable = true;
+
+          visual.addEventListener("pointermove", event => {
+            if (event.pointerType === "touch" || paused) return;
+            const bounds = visual.getBoundingClientRect();
+            targetX = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
+            targetY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
+          }, { passive: true });
+
+          visual.addEventListener("pointerleave", () => {
+            targetX = 0;
+            targetY = 0;
+          });
+
+          function requestFrame() {
+            if (!frame && !paused && inView && !document.hidden && contextAvailable) {
+              frame = requestAnimationFrame(animate);
+            }
+          }
+
+          function stopFrames() {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+          }
+
+          function animate(now) {
+            frame = 0;
+            if (paused || !inView || document.hidden || !contextAvailable) return;
+
+            const delta = Math.min((now - previousTime) / 1000, .04);
+            previousTime = now;
+            elapsed += delta;
+
+            uniforms.uTime.value = elapsed;
+            orb.rotation.y = elapsed * .052;
+            universe.rotation.y += (targetX * .15 - universe.rotation.y) * .045;
+            universe.rotation.x += (targetY * .09 - universe.rotation.x) * .045;
+            universe.position.y = Math.sin(elapsed * .45) * .035;
+            particles.rotation.y = elapsed * .014;
+            particles.rotation.z = elapsed * .006;
+
+            satellites.forEach(satellite => {
+              const angle = satellite.angle + elapsed * .065;
+              satellite.node.position.set(Math.cos(angle) * 2.04, Math.sin(angle) * 2.04, 0);
+            });
+
+            renderer.render(scene, camera);
+            requestFrame();
+          }
+
+          function resize() {
+            const width = mount.clientWidth;
+            const height = mount.clientHeight;
+            if (!width || !height || !contextAvailable) return;
+            const pixelLimit = window.innerWidth < 700 ? 1.3 : 1.65;
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelLimit));
+            renderer.setSize(width, height, false);
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.render(scene, camera);
+          }
+
+          orbEngine = {
+            setPaused(value) {
+              paused = value;
+              if (paused) stopFrames();
+              else {
+                previousTime = performance.now();
+                requestFrame();
+              }
+            }
+          };
+
+          if ("ResizeObserver" in window) {
+            const resizeObserver = new ResizeObserver(resize);
+            resizeObserver.observe(mount);
+          } else {
+            window.addEventListener("resize", resize, { passive: true });
+          }
+
+          if ("IntersectionObserver" in window) {
+            const visibilityObserver = new IntersectionObserver(entries => {
+              inView = entries[0].isIntersecting;
+              if (inView) {
+                previousTime = performance.now();
+                requestFrame();
+              } else stopFrames();
+            }, { rootMargin: "80px" });
+            visibilityObserver.observe(visual);
+          }
+
+          document.addEventListener("visibilitychange", () => {
+            if (document.hidden) stopFrames();
+            else {
+              previousTime = performance.now();
+              requestFrame();
+            }
+          });
+
+          renderer.domElement.addEventListener("webglcontextlost", event => {
+            event.preventDefault();
+            contextAvailable = false;
+            stopFrames();
+            visual.classList.remove("is-ready");
+          });
+
+          renderer.domElement.addEventListener("webglcontextrestored", () => {
+            contextAvailable = true;
+            resize();
+            visual.classList.add("is-ready");
+            previousTime = performance.now();
+            requestFrame();
+          });
+
+          resize();
+          visual.classList.add("is-ready");
+          requestFrame();
+        } catch (error) {
+          // The CSS orb remains available when WebGL cannot be initialized.
+          if (renderer) {
+            renderer.dispose();
+            renderer.domElement.remove();
+          }
+          orbEngine = null;
+          visual.classList.remove("is-ready");
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeOrb, { once: true });
+      } else {
+        initializeOrb();
+      }
+    })();
+  </script>
+</body>
+</html>
