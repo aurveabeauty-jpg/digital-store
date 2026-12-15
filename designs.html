@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Website Designs — IndiaStoreTech</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0a0a0a;color:#fff}nav{display:flex;justify-content:space-between;padding:18px 24px}nav b{font-size:20px}
+.hero{text-align:center;padding:40px 20px}.badge{display:inline-block;border:1px solid #f97316;color:#fdba74;padding:6px 14px;border-radius:99px;font-size:12px}
+h1{font-size:clamp(40px,8vw,84px);line-height:1;margin:16px 0;text-transform:uppercase}h1 i{background:linear-gradient(90deg,#fdba74,#f9a8d4,#c4b5fd);-webkit-background-clip:text;color:transparent}
+.filters{text-align:center}.filters button{background:#1f2937;color:#fff;border:0;padding:9px 16px;border-radius:99px;margin:4px;cursor:pointer}
+.gallery{columns:3;column-gap:16px;padding:24px}@media(max-width:800px){.gallery{columns:2}}@media(max-width:500px){.gallery{columns:1}}
+.card{break-inside:avoid;margin-bottom:22px}.thumb{border-radius:16px;padding:40px 24px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;transition:.3s}.thumb:hover{transform:scale(1.02)}
+.crown{position:absolute;top:14px;left:14px;background:#000a;border-radius:50%;padding:8px}.meta{display:flex;justify-content:space-between;padding:10px 4px}.meta span{color:#9ca3af;font-size:13px}
+.unlock{background:#fff;color:#111;border:0;padding:10px 18px;border-radius:99px;font-weight:800;cursor:pointer}
+.bar{position:sticky;bottom:0;background:#111;border-top:1px solid #333;text-align:center;padding:14px}.bar a{background:#fff;color:#111;padding:10px 20px;border-radius:99px;font-weight:800;text-decoration:none}</style></head><body>
+<nav><b>IndiaStoreTech</b><span>Sites · Apps · <a href="/apps.html" style="color:#7dd3fc">Samples</a></span></nav>
+<section class="hero"><div class="badge">NEW 3D DESIGNS ADDED DAILY</div><h1>Build Real <i>3D Websites</i> With AI</h1><p style="color:#9ca3af">100+ designs coming. Free demo, then we build it for you.</p></section>
+<div class="filters"><button>All</button><button>Food</button><button>Salon</button><button>Shop</button><button>Game</button><button>Free</button><button>Premium</button></div>
+<div class="gallery" id="g"></div>
+<div class="bar">🔥 Launch Offer — 3D Website $99 (was $149) <a href="mailto:hello@indiastoretech.com?subject=3D%20website%20order">Order Karo</a></div>
+<script>
+const designs=[
+["Taste The Sky","Food","linear-gradient(135deg,#0ea5e9,#14532d)","🍪",1],
+["Jelly Garden","Food","linear-gradient(135deg,#fef3c7,#f97316)","🍋🍉",1],
+["Nature Capsule","Health","linear-gradient(135deg,#84cc16,#14532d)","🌿",1],
+["Forge Forest","Creative","linear-gradient(135deg,#052e16,#166534)","🌲",1],
+["Salon Glow","Salon","linear-gradient(135deg,#f9a8d4,#581c87)","💇",0],
+["Shop Pop","Shop","linear-gradient(135deg,#facc15,#dc2626)","🛍️",0],
+["Game World","Game","linear-gradient(135deg,#1e3a8a,#020617)","🎮",1],
+["Mountain Calm","Travel","linear-gradient(135deg,#7dd3fc,#14532d)","🏔️",0],
+["Grandma Dot","Brand","linear-gradient(135deg,#065f46,#111827)","👵💰",0]];
+g.innerHTML=designs.map(d=>`<div class="card"><div class="thumb" style="background:${d[2]}">${d[4]?'<div class="crown">👑</div>':''}<div style="font-size:64px">${d[3]}</div><h3>${d[0]}</h3><button class="unlock" onclick="location.href='mailto:hello@indiastoretech.com?subject='+encodeURIComponent('Design chahiye: ${d[0]}')">${d[4]?'Unlock Design':'Free Demo'}</button></div><div class="meta"><b>${d[0]}</b><span>${d[1]}</span></div></div>`).join('');
+</script></body></html>
