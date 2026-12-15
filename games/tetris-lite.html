@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Tetris Lite — IndiaStoreTech Games</title>
+<meta name="description" content="Play Tetris Lite free online. Stack blocks, clear lines, beat your best score. Mobile and keyboard friendly, no download.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{background:radial-gradient(900px 600px at 50% -10%,#312e81 0,#030712 55%);color:#e0e7ff;min-height:100vh;text-align:center;padding:16px 12px 28px}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:.5px;text-shadow:0 0 22px #6366f1}
+p.sub{opacity:.85;margin:6px 0 12px}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}
+.pill{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);padding:8px 16px;border-radius:999px;font-weight:700;border:1px solid rgba(129,140,248,.45)}
+.wrap{display:flex;gap:14px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+canvas#board{background:#0b1120;border:3px solid #6366f1;border-radius:14px;box-shadow:0 0 34px rgba(99,102,241,.55);max-width:92vw;height:auto;touch-action:none}
+.side{background:rgba(255,255,255,.06);border:1px solid rgba(129,140,248,.4);border-radius:14px;padding:12px}
+button{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border:0;padding:13px 30px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;margin:14px 6px;box-shadow:0 6px 20px rgba(99,102,241,.5)}
+button:active{transform:scale(.97)}
+#pad{display:grid;grid-template-columns:repeat(4,64px);gap:6px;justify-content:center;margin:4px}
+#pad button{margin:0;padding:14px 0;font-size:20px;background:rgba(99,102,241,.35);border:1px solid #6366f1;box-shadow:none}
+.cta{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px}
+footer{margin-top:14px;opacity:.75;font-size:14px}footer a{color:#a5b4fc}
+</style></head><body>
+<h1>🧱 Tetris Lite</h1><p class="sub">Stack the blocks, clear lines, don't reach the top!<br>← → move · ↑ rotate · ↓ soft drop · Space hard drop · swipe / tap on mobile</p>
+<div id="hud"><span class="pill">Score: <span id="score">0</span></span><span class="pill">Lines: <span id="lines">0</span></span><span class="pill">Level: <span id="level">1</span></span><span class="pill">Best: <span id="best">0</span></span></div>
+<div class="wrap">
+<canvas id="board" width="300" height="600"></canvas>
+<div class="side"><div style="font-weight:800;margin-bottom:8px">NEXT</div><canvas id="next" width="120" height="120"></canvas></div>
+</div>
+<button id="btn">▶ Start Game</button>
+<div id="pad"><button data-a="left">⬅</button><button data-a="rotate">⟳</button><button data-a="right">➡</button><button data-a="down">⬇</button></div>
+<div id="pad2"><button id="dropBtn" style="padding:12px 34px;font-size:16px">⤓ Hard Drop</button></div>
+<br><a class="cta" href="/quote.html">🚀 Want a game / website like this? Get a Free Quote</a>
+<footer>More free games at <a href="/games/">IndiaStoreTech Games</a> · <a href="/">indiastoretech.com</a></footer>
+<script>
+const COLS=10,ROWS=20,S=30,cv=document.getElementById('board'),x=cv.getContext('2d');
+const nv=document.getElementById('next'),nx=nv.getContext('2d');
+const SHAPES={I:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],J:[[1,0,0],[1,1,1],[0,0,0]],L:[[0,0,1],[1,1,1],[0,0,0]],O:[[1,1],[1,1]],S:[[0,1,1],[1,1,0],[0,0,0]],T:[[0,1,0],[1,1,1],[0,0,0]],Z:[[1,1,0],[0,1,1],[0,0,0]]};
+const COLORS={I:'#22d3ee',J:'#3b82f6',L:'#f97316',O:'#facc15',S:'#22c55e',T:'#a855f7',Z:'#ef4444'};
+let grid,cur,nextPiece,score=0,lines=0,level=1,playing=false,dropMs=700,last=0,acc=0,best=+localStorage.getItem('tetrisBest')||0;
+document.getElementById('best').textContent=best;
+const emptyGrid=()=>Array.from({length:ROWS},()=>Array(COLS).fill(null));
+function randPiece(){const k=Object.keys(SHAPES)[Math.floor(Math.random()*7)];
+ return{type:k,shape:SHAPES[k].map(r=>r.slice()),px:Math.floor(COLS/2)-Math.ceil(SHAPES[k][0].length/2),py:k==='I'?-1:0};}
+function collide(p,shape,px,py){for(let r=0;r<shape.length;r++)for(let c=0;c<shape[r].length;c++){if(!shape[r][c])continue;
+ const gx=px+c,gy=py+r;if(gx<0||gx>=COLS||gy>=ROWS)return true;if(gy>=0&&grid[gy][gx])return true;}return false;}
+function rotate(shape){return shape[0].map((_,i)=>shape.map(r=>r[i]).reverse());}
+function tryRotate(){if(!playing)return;const r=rotate(cur.shape);
+ for(const kick of[0,-1,1,-2,2]){if(!collide(cur,r,cur.px+kick,cur.py)){cur.shape=r;cur.px+=kick;draw();return;}}}
+function move(dx){if(playing&&!collide(cur,cur.shape,cur.px+dx,cur.py)){cur.px+=dx;draw();}}
+function lock(){cur.shape.forEach((row,r)=>row.forEach((v,c)=>{if(v){const gy=cur.py+r,gx=cur.px+c;
+ if(gy<0){gameOver();}else grid[gy][gx]=cur.type;}}));if(!playing)return;
+ let cleared=0;grid=grid.filter(row=>{if(row.every(v=>v)){cleared++;return false;}return true;});
+ while(grid.length<ROWS)grid.unshift(Array(COLS).fill(null));
+ if(cleared){lines+=cleared;score+=[0,100,300,500,800][cleared]*level;
+  level=Math.floor(lines/10)+1;dropMs=Math.max(90,700-(level-1)*65);updateHud();}
+ spawn();}
+function spawn(){cur=nextPiece||randPiece();nextPiece=randPiece();drawNext();
+ if(collide(cur,cur.shape,cur.px,cur.py)){gameOver();}draw();}
+function stepDown(){if(!playing)return false;
+ if(!collide(cur,cur.shape,cur.px,cur.py+1)){cur.py++;draw();return true;}lock();return false;}
+function hardDrop(){if(!playing)return;let d=0;while(!collide(cur,cur.shape,cur.px,cur.py+1)){cur.py++;d++;}
+ score+=d*2;updateHud();lock();}
+function gameOver(){playing=false;if(score>best){best=score;localStorage.setItem('tetrisBest',best);
+ document.getElementById('best').textContent=best;}draw();
+ document.getElementById('btn').textContent='↻ Play Again';}
+function updateHud(){scoreEl.textContent=score;linesEl.textContent=lines;levelEl.textContent=level;}
+const scoreEl=document.getElementById('score'),linesEl=document.getElementById('lines'),levelEl=document.getElementById('level');
+function cell(ctx,gx,gy,size,type){ctx.fillStyle=COLORS[type];ctx.shadowColor=COLORS[type];ctx.shadowBlur=8;
+ ctx.beginPath();ctx.roundRect(gx*size+1.5,gy*size+1.5,size-3,size-3,5);ctx.fill();ctx.shadowBlur=0;
+ ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(gx*size+4,gy*size+4,size-8,5);}
+function draw(){x.fillStyle='#0b1120';x.fillRect(0,0,300,600);
+ x.strokeStyle='rgba(99,102,241,.14)';for(let i=1;i<COLS;i++){x.beginPath();x.moveTo(i*S,0);x.lineTo(i*S,600);x.stroke();}
+ for(let i=1;i<ROWS;i++){x.beginPath();x.moveTo(0,i*S);x.lineTo(300,i*S);x.stroke();}
+ grid.forEach((row,r)=>row.forEach((v,c)=>{if(v)cell(x,c,r,S,v);}));
+ if(cur){ // ghost
+  let gy=cur.py;while(!collide(cur,cur.shape,cur.px,gy+1))gy++;
+  cur.shape.forEach((row,r)=>row.forEach((v,c)=>{if(v&&gy+r>=0){x.strokeStyle=COLORS[cur.type];x.globalAlpha=.4;
+   x.strokeRect((cur.px+c)*S+3,(gy+r)*S+3,S-6,S-6);x.globalAlpha=1;}}));
+  cur.shape.forEach((row,r)=>row.forEach((v,c)=>{if(v&&cur.py+r>=0)cell(x,cur.px+c,cur.py+r,S,cur.type);}));}
+ if(!playing){x.fillStyle='rgba(3,7,18,.72)';x.fillRect(0,0,300,600);x.fillStyle='#fff';x.textAlign='center';
+  x.font='bold 30px system-ui';x.fillText(score?'Game Over!':'Ready?',150,285);
+  x.font='20px system-ui';x.fillText(score?'Score: '+score:'Press Start',150,322);}}
+function drawNext(){nx.fillStyle='#0b1120';nx.fillRect(0,0,120,120);if(!nextPiece)return;
+ const sh=nextPiece.shape,off=(4-sh[0].length)/2;
+ sh.forEach((row,r)=>row.forEach((v,c)=>{if(v)cell(nx,c+off,r+0.6,28,nextPiece.type);}));}
+function loop(ts){if(!playing)return;if(!last)last=ts;acc+=ts-last;last=ts;
+ if(acc>=dropMs){acc=0;stepDown();}if(playing)requestAnimationFrame(loop);}
+function start(){grid=emptyGrid();score=0;lines=0;level=1;dropMs=700;acc=0;last=0;playing=true;
+ nextPiece=randPiece();updateHud();document.getElementById('btn').textContent='↻ Restart';spawn();requestAnimationFrame(loop);}
+document.getElementById('btn').onclick=start;
+document.addEventListener('keydown',e=>{if(!playing&&(e.key===' '||e.key==='Enter')){e.preventDefault();start();return;}
+ const k=e.key;if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(k))e.preventDefault();
+ if(k==='ArrowLeft'||k==='a')move(-1);else if(k==='ArrowRight'||k==='d')move(1);
+ else if(k==='ArrowUp'||k==='w')tryRotate();else if(k==='ArrowDown'||k==='s'){if(stepDown()){score+=1;updateHud();}}
+ else if(k===' ')hardDrop();});
+document.querySelectorAll('#pad button').forEach(b=>b.addEventListener('touchstart',e=>{e.preventDefault();act(b.dataset.a);},{passive:false}));
+document.querySelectorAll('#pad button').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.getElementById('dropBtn').onclick=hardDrop;
+function act(a){if(a==='left')move(-1);else if(a==='right')move(1);else if(a==='rotate')tryRotate();
+ else if(a==='down'){if(stepDown()){score+=1;updateHud();}}}
+let tx,ty,tt;cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;tt=Date.now();},{passive:true});
+cv.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+ if(Math.abs(dx)<18&&Math.abs(dy)<18){tryRotate();return;}
+ if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);else if(dy>55)hardDrop();else if(dy>0)act('down');});
+grid=emptyGrid();cur=null;nextPiece=randPiece();draw();drawNext();
+</script></body></html>

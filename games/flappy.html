@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Flappy Bird — IndiaStoreTech Games</title>
+<meta name="description" content="Play Flappy free online. Tap, click or press Space to fly through the pipes. Mobile and keyboard friendly, no download.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{background:radial-gradient(900px 600px at 50% -10%,#134e4a 0,#030712 55%);color:#ccfbf1;min-height:100vh;text-align:center;padding:16px 12px 28px}
+h1{font-size:clamp(30px,6vw,46px);text-shadow:0 0 22px #14b8a6}
+p.sub{opacity:.85;margin:6px 0 12px}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}
+.pill{background:rgba(255,255,255,.07);padding:8px 16px;border-radius:999px;font-weight:700;border:1px solid rgba(45,212,191,.45)}
+canvas{background:linear-gradient(#082f49,#0f172a);border:3px solid #14b8a6;border-radius:16px;box-shadow:0 0 34px rgba(20,184,166,.5);max-width:94vw;height:auto;display:block;margin:auto;touch-action:none;cursor:pointer}
+button{background:linear-gradient(135deg,#14b8a6,#22c55e);color:#fff;border:0;padding:13px 30px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;margin:14px 6px;box-shadow:0 6px 20px rgba(20,184,166,.5)}
+button:active{transform:scale(.97)}
+.cta{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px}
+footer{margin-top:14px;opacity:.75;font-size:14px}footer a{color:#5eead4}
+</style></head><body>
+<h1>🐤 Flappy</h1><p class="sub">Tap, click, or press <b>Space / ↑</b> to flap. Fly through the pipes!</p>
+<div id="hud"><span class="pill">Score: <span id="score">0</span></span><span class="pill">Best: <span id="best">0</span></span></div>
+<canvas id="c" width="400" height="520"></canvas>
+<button id="btn">▶ Start Game</button>
+<br><a class="cta" href="/quote.html">🚀 Want a game / website like this? Get a Free Quote</a>
+<footer>More free games at <a href="/games/">IndiaStoreTech Games</a> · <a href="/">indiastoretech.com</a></footer>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),W=400,H=520,GROUND=44;
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
+let bird,pipes,score=0,playing=false,dead=false,frame=0,raf,best=+localStorage.getItem('flappyBest')||0;
+bestEl.textContent=best;
+function reset(){bird={x:82,y:230,vy:0,r:15};pipes=[];score=0;frame=0;dead=false;scoreEl.textContent=0;}
+function addPipe(px){const gap=138,min=60,max=H-GROUND-gap-60;
+ pipes.push({x:px,w:66,gapY:min+Math.random()*(max-min),gap:gap,passed:false});}
+function flap(){if(!playing){start();return;}bird.vy=-7.6;}
+function start(){reset();playing=true;document.getElementById('btn').textContent='↻ Restart';
+ addPipe(460);addPipe(460+215);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);bird.vy=-7.6;}
+function gameOver(){playing=false;dead=true;cancelAnimationFrame(raf);
+ if(score>best){best=score;localStorage.setItem('flappyBest',best);bestEl.textContent=best;}
+ document.getElementById('btn').textContent='↻ Play Again';draw();}
+function step(){frame++;bird.vy+=0.42;bird.y+=bird.vy;
+ const speed=2.6+Math.min(1.4,score*0.04);
+ pipes.forEach(p=>p.x-=speed);
+ if(pipes.length&&pipes[pipes.length-1].x<W-40)addPipe(pipes[pipes.length-1].x+215);
+ pipes=pipes.filter(p=>p.x+p.w>-10);
+ pipes.forEach(p=>{if(!p.passed&&p.x+p.w<bird.x-bird.r){p.passed=true;score++;scoreEl.textContent=score;}});
+ // collisions: ground / ceiling / pipes (circle vs rect approx)
+ if(bird.y+bird.r>=H-GROUND||bird.y-bird.r<=0){bird.y=Math.min(bird.y,H-GROUND-bird.r);gameOver();return;}
+ for(const p of pipes){const inX=bird.x+bird.r-3>p.x&&bird.x-bird.r+3<p.x+p.w;
+  if(inX&&(bird.y-bird.r+3<p.gapY||bird.y+bird.r-3>p.gapY+p.gap)){gameOver();return;}}}
+function draw(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#082f49');g.addColorStop(1,'#0f172a');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.75)';[[60,70],[300,50],[190,110],[350,140]].forEach(([cx,cy],i)=>{
+  const ox=((cx-frame*0.3)%(W+80)+W+80)%(W+80)-40;x.beginPath();
+  x.ellipse(ox,cy,30,13,0,0,7);x.ellipse(ox+20,cy+4,22,10,0,0,7);x.fill();});
+ pipes.forEach(p=>{x.fillStyle='#16a34a';x.strokeStyle='#14532d';x.lineWidth=2;
+  x.shadowColor='#22c55e';x.shadowBlur=10;
+  x.beginPath();x.roundRect(p.x,-4,p.w,p.gapY+4,6);x.fill();x.stroke();
+  x.beginPath();x.roundRect(p.x,p.gapY+p.gap,p.w,H-GROUND-(p.gapY+p.gap)+4,6);x.fill();x.stroke();
+  x.shadowBlur=0;x.fillStyle='#22c55e';
+  x.fillRect(p.x-3,p.gapY-24,p.w+6,24);x.fillRect(p.x-3,p.gapY+p.gap,p.w+6,24);});
+ x.fillStyle='#78350f';x.fillRect(0,H-GROUND,W,GROUND);x.fillStyle='#22c55e';x.fillRect(0,H-GROUND,W,10);
+ // bird
+ x.save();x.translate(bird.x,bird.y);x.rotate(Math.max(-0.45,Math.min(1.1,bird.vy*0.07)));
+ x.font='34px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🐤',0,2);x.restore();
+ x.fillStyle='#fff';x.font='bold 44px system-ui';x.textAlign='center';
+ x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.fillText(score,W/2,64);x.shadowBlur=0;
+ if(!playing){x.fillStyle='rgba(3,7,18,.62)';x.fillRect(0,0,W,H);x.fillStyle='#fff';
+  x.font='bold 32px system-ui';x.fillText(dead?'Game Over!':'Ready?',W/2,225);
+  x.font='20px system-ui';x.fillText(dead?'Score: '+score+'  ·  Best: '+best:'Tap / Space to flap',W/2,262);}}
+function loop(){if(!playing)return;step();if(playing){draw();raf=requestAnimationFrame(loop);}}
+document.getElementById('btn').onclick=e=>{e.stopPropagation();start();};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();flap();});
+document.addEventListener('keydown',e=>{if([' ','ArrowUp','w','W'].includes(e.key)){e.preventDefault();flap();}});
+reset();draw();
+</script></body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing Speed Test — IndiaStoreTech Games</title>
+<meta name="description" content="Free 60-second typing speed test. Measure your WPM and accuracy. Works on mobile and keyboard, no download.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{background:radial-gradient(900px 600px at 50% -10%,#581c87 0,#030712 55%);color:#f3e8ff;min-height:100vh;text-align:center;padding:16px 12px 28px}
+h1{font-size:clamp(30px,6vw,46px);text-shadow:0 0 22px #a855f7}
+p.sub{opacity:.85;margin:6px 0 12px}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}
+.pill{background:rgba(255,255,255,.07);padding:8px 16px;border-radius:999px;font-weight:700;border:1px solid rgba(192,132,252,.45)}
+.card{max-width:760px;margin:14px auto;background:rgba(255,255,255,.06);border:1px solid rgba(192,132,252,.4);border-radius:18px;padding:22px;box-shadow:0 0 34px rgba(168,85,247,.35)}
+#text{font-size:clamp(20px,4.4vw,27px);line-height:1.75;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3px;word-break:break-word}
+#text .ok{color:#4ade80}#text .bad{color:#f87171;background:rgba(248,113,113,.18);border-radius:3px}
+#text .cur{border-bottom:3px solid #c084fc;color:#fff}
+#text span{color:#94a3b8}
+input{width:100%;max-width:760px;margin-top:16px;padding:15px 18px;font-size:19px;border-radius:14px;border:2px solid #a855f7;background:#0b1120;color:#fff;outline:none}
+input:focus{box-shadow:0 0 0 4px rgba(168,85,247,.35)}
+#barWrap{max-width:760px;height:10px;background:rgba(255,255,255,.12);border-radius:99px;margin:14px auto 0;overflow:hidden}
+#bar{height:100%;width:100%;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .25s linear}
+button{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;border:0;padding:13px 30px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;margin:16px 6px;box-shadow:0 6px 20px rgba(168,85,247,.5)}
+button:active{transform:scale(.97)}
+#result{font-size:20px;font-weight:700;min-height:28px}
+.cta{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px}
+footer{margin-top:14px;opacity:.75;font-size:14px}footer a{color:#d8b4fe}
+</style></head><body>
+<h1>⌨️ Typing Speed</h1><p class="sub">Type the text as fast and accurately as you can — 60 seconds!</p>
+<div id="hud"><span class="pill">⏱ Time: <span id="time">60</span>s</span><span class="pill">Speed: <span id="wpm">0</span> WPM</span><span class="pill">Accuracy: <span id="acc">100</span>%</span><span class="pill">Score: <span id="score">0</span></span><span class="pill">Best: <span id="best">0</span> WPM</span></div>
+<div class="card"><div id="text"></div></div>
+<input id="inp" type="text" placeholder="Press Start, then type here…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled>
+<div id="barWrap"><div id="bar"></div></div>
+<div id="result"></div>
+<button id="btn">▶ Start Game</button>
+<br><a class="cta" href="/quote.html">🚀 Want a game / website like this? Get a Free Quote</a>
+<footer>More free games at <a href="/games/">IndiaStoreTech Games</a> · <a href="/">indiastoretech.com</a></footer>
+<script>
+const SENTENCES=[
+"The quick brown fox jumps over the lazy dog near the river bank at sunrise.",
+"Practice makes perfect and small steps every day lead to big results over time.",
+"Technology is changing the world faster than ever and learning new skills matters.",
+"A journey of a thousand miles begins with a single brave step forward today.",
+"Good design is simple honest and useful for every person who uses the product.",
+"The sun rises in the east and sets in the west painting the sky with colors.",
+"Reading books opens new doors and fills the mind with fresh ideas and dreams.",
+"Teamwork and clear communication help small teams build amazing things together.",
+"Music brings people together across languages cultures and distant places worldwide.",
+"Healthy habits like walking drinking water and sleeping well keep the body strong.",
+"Creativity grows when we stay curious ask questions and try new things daily.",
+"Success comes to those who work hard stay patient and never give up hope."];
+const $=id=>document.getElementById(id);
+let target='',typed='',playing=false,timeLeft=60,timer=null,startAt=0,totalTyped=0,totalCorrect=0,best=+localStorage.getItem('typingBest')||0;
+$('best').textContent=best;
+function newSentence(){let s;do{s=SENTENCES[Math.floor(Math.random()*SENTENCES.length)];}while(s===target);target=s;typed='';$('inp').value='';render();}
+function render(){let h='';for(let i=0;i<target.length;i++){let cls='';
+ if(i<typed.length)cls=typed[i]===target[i]?'ok':'bad';else if(i===typed.length)cls='cur';
+ h+='<span class="'+cls+'">'+(target[i]===' '?'&nbsp;':target[i])+'</span>';}
+ $('text').innerHTML=h;updateStats();}
+function stats(){const mins=Math.max((Date.now()-startAt)/60000,1/600);
+ const wpm=playing||totalTyped?Math.round((totalCorrect/5)/mins):0;
+ const acc=totalTyped?Math.round(totalCorrect/totalTyped*100):100;
+ return{wpm:Math.max(0,wpm),acc};}
+function updateStats(){const s=stats();$('wpm').textContent=s.wpm;$('acc').textContent=s.acc;
+ $('score').textContent=totalCorrect*10;}
+function start(){playing=true;timeLeft=60;totalTyped=0;totalCorrect=0;startAt=Date.now();
+ $('time').textContent=60;$('bar').style.width='100%';$('result').textContent='';
+ $('inp').disabled=false;$('btn').textContent='↻ Restart';newSentence();$('inp').focus();
+ clearInterval(timer);timer=setInterval(()=>{timeLeft--;$('time').textContent=timeLeft;
+  $('bar').style.width=(timeLeft/60*100)+'%';updateStats();if(timeLeft<=0)finish();},1000);}
+function finish(){playing=false;clearInterval(timer);$('inp').disabled=true;
+ const s=stats();if(s.wpm>best){best=s.wpm;localStorage.setItem('typingBest',best);$('best').textContent=best;}
+ $('result').textContent='🏁 Time up! '+s.wpm+' WPM · '+s.acc+'% accuracy · Score '+(totalCorrect*10);
+ $('btn').textContent='↻ Play Again';}
+$('inp').addEventListener('input',e=>{if(!playing)return;const val=e.target.value;
+ // count only newly added characters for accuracy
+ if(val.length>typed.length){for(let i=typed.length;i<val.length;i++){totalTyped++;
+  if(val[i]===target[i])totalCorrect++;}}
+ typed=val.slice(0,target.length);if(val.length>target.length)e.target.value=typed;
+ render();
+ if(typed.length===target.length){newSentence();}}); // next sentence, timer keeps running
+$('btn').onclick=start;
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!playing)start();});
+target=SENTENCES[0];render();
+</script></body></html>
