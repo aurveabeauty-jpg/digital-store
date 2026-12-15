@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21 Interactive 3D Website Categories | IndiaStoreTech</title>
+<meta name="description" content="Explore 21 interactive 3D website demo categories — real estate, food, fashion, gaming, AI and more. Free demo first, websites from $49.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070812;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--txt:#f5f3ff;--mut:#b8b3d9;--acc:#8b5cf6;--gold:#f5c542}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#2b1b5e 0,transparent 60%),radial-gradient(800px 500px at -10% 30%,#0e2a4a 0,transparent 55%),var(--bg);color:var(--txt);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(7,8,18,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:.5px}.logo span{color:var(--gold)}
+nav a{margin-left:18px;color:var(--mut);font-size:14px}nav a:hover{color:#fff}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,var(--acc),#ec4899);color:#fff;font-weight:700;border:0;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(139,92,246,.45)}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.hero{padding:56px 5vw 10px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.05;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),#ec4899,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:720px;margin:16px auto 0;font-size:17px;line-height:1.6}
+.stage-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;padding:28px 5vw;align-items:stretch}
+#stage{position:relative;min-height:460px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(600px 380px at 50% 40%,rgba(139,92,246,.25),transparent 70%),var(--panel);overflow:hidden;cursor:grab;touch-action:none}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;width:100%;height:100%}
+.stage-hint{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--mut);background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;pointer-events:none}
+.panel{border:1px solid var(--line);border-radius:26px;background:var(--panel);backdrop-filter:blur(12px);padding:28px;display:flex;flex-direction:column;gap:14px}
+.num{font-size:52px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:1}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(245,197,66,.15);color:var(--gold);border:1px solid rgba(245,197,66,.4)}
+.panel h2{font-size:32px;line-height:1.15}
+.panel p{color:var(--mut);line-height:1.65}
+.panel .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.controls{padding:8px 5vw 4px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.controls input{flex:1;min-width:220px;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:15px;outline:none}
+.controls input:focus{border-color:var(--acc)}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-weight:700}
+.chip.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:22px 5vw 40px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--panel);cursor:pointer;transition:.25s;text-align:left;color:var(--txt);font:inherit}
+.card:hover{transform:translateY(-5px);border-color:var(--c,#8b5cf6);box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.card.sel{border-color:var(--c,#8b5cf6);background:rgba(255,255,255,.1)}
+.card .n{font-size:13px;color:var(--mut);font-weight:800;letter-spacing:1px}
+.card h3{margin:8px 0 6px;font-size:19px}
+.card p{color:var(--mut);font-size:13.5px;line-height:1.55}
+.card .t{display:inline-block;margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--c,#c4b5fd)}
+.cta{margin:0 5vw 50px;padding:40px;border-radius:26px;text-align:center;background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(236,72,153,.18));border:1px solid var(--line)}
+.cta h2{font-size:clamp(24px,4vw,38px);margin-bottom:10px}.cta p{color:var(--mut);margin-bottom:20px}
+footer{padding:26px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(3,3,10,.78);backdrop-filter:blur(6px);padding:20px}
+.modal.open{display:flex}
+.modal-box{max-width:560px;width:100%;background:#12122a;border:1px solid var(--line);border-radius:24px;padding:34px;position:relative}
+.modal-box h2{font-size:28px;margin:10px 0}.modal-box p{color:var(--mut);line-height:1.65;margin-bottom:14px}
+.modal-box ul{margin:0 0 20px 18px;color:var(--mut);line-height:1.9}
+.x{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:860px){.stage-wrap{grid-template-columns:1fr}#stage{min-height:340px}nav a{margin-left:10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/">India<span>Store</span>Tech</a>
+  <nav><a href="/designs.html">Designs</a><a href="/category/index.html">Categories</a><a href="/games/">Games</a><a href="/quote.html">Get Free Quote</a></nav>
+</header>
+
+<section class="hero">
+  <h1>21 Categories.<br><em>One Interactive 3D Stage.</em></h1>
+  <p>Move your mouse, drag the stage, scroll the page — then pick a category. The 3D scene changes its shape, colour and mood for every business type. Free demo first, websites from $49.</p>
+</section>
+
+<section class="stage-wrap">
+  <div id="stage" aria-label="Interactive 3D stage"><div class="stage-hint">Drag to rotate · Move mouse to tilt · Scroll for motion</div></div>
+  <aside class="panel" id="panel">
+    <div class="num" id="pNum">01</div>
+    <span class="tag" id="pTag">3D</span>
+    <h2 id="pName">Real Estate</h2>
+    <p id="pDesc"></p>
+    <div class="row">
+      <button class="btn" id="previewBtn">Preview Demo</button>
+      <a class="btn ghost" href="/quote.html">I Want This Website</a>
+    </div>
+  </aside>
+</section>
+
+<section class="controls">
+  <input id="search" type="search" placeholder="Search 21 categories… (e.g. gaming, food, AI)" aria-label="Search categories">
+  <button class="chip on" data-f="All">All</button>
+  <button class="chip" data-f="3D">3D</button>
+  <button class="chip" data-f="Interactive">Interactive</button>
+  <button class="chip" data-f="Scroll-Driven">Scroll-Driven</button>
+</section>
+
+<main class="grid" id="grid"></main>
+
+<section class="cta">
+  <h2>Like a category? We build it for your business.</h2>
+  <p>Starter $49 · Business $99 · Store / App $149+ — free demo first, pay only if you like it.</p>
+  <a class="btn" href="/quote.html">Get My Free Demo</a>
+</section>
+
+<footer>
+  <span>© IndiaStoreTech — Demo showcase. Sample categories, no fake reviews or stats.</span>
+  <span><a href="/designs.html">All Themes</a> · <a href="/category/index.html">Category Demos</a> · <a href="/contact.html">Contact</a></span>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="x" id="closeModal" aria-label="Close">×</button>
+    <span class="tag" id="mTag">3D</span>
+    <h2 id="mName"></h2>
+    <p id="mDesc"></p>
+    <ul id="mList"></ul>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" id="mLive" href="/quote.html">Open Live Demo</a>
+      <a class="btn ghost" href="/quote.html">Get Free Quote — from $49</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var CATS=[
+["Real Estate","3D","Property tours that feel like walking through the home — orbit views, floor-plan glow and lead capture built in.","#f5c542","box","/category/realestate.html"],
+["Food & Drink","Interactive","Menus you can play with: dish cards flip, specials glow, and ordering is one tap away.","#fb923c","torus","/category/restaurant.html"],
+["Portfolios","Scroll-Driven 3D","Your work unfolds as visitors scroll — chapters, parallax depth and a story that sells you.","#38bdf8","knot","/designs.html"],
+["Stores & Fashion","3D","Products float, spin and shine. A storefront that feels like a runway, not a catalogue.","#ec4899","torus","/category/clothing.html"],
+["Cars & Industry","3D","Machines and vehicles in motion — spec highlights, 360-style rotation and enquiry forms.","#94a3b8","cylinder","/category/car-repair.html"],
+["SaaS & Tech","Interactive","Dashboards, feature tours and pricing that reacts — software explained by touching it.","#818cf8","icosa","/apps.html"],
+["Finance & Crypto","3D","Charts with depth, trust-first design and clear numbers — money pages that feel premium.","#34d399","octa","/loan.html"],
+["Agency & Creative","Interactive","Bold type, moving galleries and case studies with attitude — the showroom for showrooms.","#f472b6","knot","/agency.html"],
+["AI Products","3D","Chatbots, agents and smart tools presented with a living, glowing AI core.","#a78bfa","icosa","/ai/chatbot.html"],
+["Health & Wellness","Interactive","Calm colours, booking flows and trust signals — care that starts on the homepage.","#2dd4bf","sphere","/category/hospital.html"],
+["Travel & Hotels","3D","Destinations you can orbit before you book — rooms, routes and dream-first design.","#60a5fa","sphere","/category/travel.html"],
+["Space & Cosmos","3D","Stars, orbits and deep-space depth for astronomy, science and cosmic brands.","#c084fc","sphere","/3d.html"],
+["Gaming & Esports","Interactive","Neon energy, live scores and playable teasers — pages as exciting as the game.","#4ade80","octa","/games/"],
+["Architecture & Interiors","3D","Spaces in true depth — materials, light and layout explored from every angle.","#d6c7a8","box","/demo3/interior.html"],
+["Music & Audio","Interactive","Waveforms that dance, players that invite a tap — sound you can almost see.","#facc15","torus","/games/"],
+["Art & Sculptures","3D","Gallery-grade presentation: slow rotation, museum lighting, nothing competing with the art.","#e7e5e4","knot","/designs.html"],
+["Robotics & Hardware","3D","Precision parts, exploded views and engineering pride — hardware shown like sculpture.","#7dd3fc","cylinder","/apps.html"],
+["Education & Learning","Interactive","Courses, quizzes and progress that motivates — learning pages students actually finish.","#fda4af","box","/category/school.html"],
+["Sustainability & Nature","3D","Green, calm and alive — impact stories with organic motion and honest numbers.","#86efac","cone","/designs.html"],
+["Events & Experiences","Interactive","Countdowns, line-ups and ticket flows with festival energy from the first second.","#fbbf24","cone","/launch.html"],
+["Editorial & Design Systems","3D","Magazine rhythm meets system thinking — grids, type and motion in perfect order.","#f5f3ff","octa","/blog/"]
+];
+var grid=document.getElementById('grid'),selected=0,filter='All',query='';
+function pad(n){return (n<10?'0':'')+n}
+function render(){
+  grid.innerHTML='';
+  CATS.forEach(function(c,i){
+    if(filter!=='All'&&c[1].indexOf(filter)===-1)return;
+    if(query&&(c[0]+' '+c[1]+' '+c[2]).toLowerCase().indexOf(query)===-1)return;
+    var b=document.createElement('button');
+    b.className='card'+(i===selected?' sel':'');b.style.setProperty('--c',c[3]);
+    b.innerHTML='<div class="n">'+pad(i+1)+' / 21</div><h3>'+c[0]+'</h3><p>'+c[2]+'</p><span class="t">'+c[1]+' · WebGL</span>';
+    b.onclick=function(){select(i,true)};
+    b.onmouseenter=function(){select(i,false)};
+    grid.appendChild(b);
+  });
+  if(!grid.children.length)grid.innerHTML='<p style="color:var(--mut)">No category matches — try another search.</p>';
+}
+function select(i,scroll){
+  selected=i;var c=CATS[i];
+  document.getElementById('pNum').textContent=pad(i+1);
+  document.getElementById('pTag').textContent=c[1];
+  document.getElementById('pName').textContent=c[0];
+  document.getElementById('pDesc').textContent=c[2];
+  setScene(c);
+  render();
+  if(scroll)document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('search').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render()});
+document.querySelectorAll('.chip').forEach(function(ch){ch.onclick=function(){
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+  ch.classList.add('on');filter=ch.dataset.f;render();
+}});
+var modal=document.getElementById('modal');
+document.getElementById('previewBtn').onclick=function(){
+  var c=CATS[selected];
+  document.getElementById('mTag').textContent=pad(selected+1)+' · '+c[1];
+  document.getElementById('mName').textContent=c[0]+' Website Demo';
+  document.getElementById('mDesc').textContent=c[2];
+  document.getElementById('mList').innerHTML='<li>Mouse-reactive 3D hero, tuned for '+c[0].toLowerCase()+'</li><li>Mobile-friendly, fast loading, English content</li><li>Free demo first — from $49 if you love it</li>';
+  document.getElementById('mLive').href=c[5];
+  modal.classList.add('open');
+};
+document.getElementById('closeModal').onclick=function(){modal.classList.remove('open')};
+modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('open')});
+
+/* ---- Three.js stage ---- */
+var stage=document.getElementById('stage'),renderer,scene,camera,mesh,ring,points;
+var mx=0,my=0,tx=0,ty=0,dragging=false,px=0,py=0,ry=0,rx=0,scrollBoost=0,targetColor=null;
+function geometry(kind){
+  switch(kind){
+    case 'box':return new THREE.BoxGeometry(1.7,1.7,1.7,2,2,2);
+    case 'sphere':return new THREE.SphereGeometry(1.35,42,42);
+    case 'torus':return new THREE.TorusGeometry(1.15,.42,24,90);
+    case 'knot':return new THREE.TorusKnotGeometry(.95,.32,160,24);
+    case 'icosa':return new THREE.IcosahedronGeometry(1.45,1);
+    case 'octa':return new THREE.OctahedronGeometry(1.55,0);
+    case 'cone':return new THREE.ConeGeometry(1.25,2.3,42);
+    case 'cylinder':return new THREE.CylinderGeometry(1,1,2.1,42);
+    default:return new THREE.IcosahedronGeometry(1.4,1);
+  }
+}
+function setScene(c){
+  if(!mesh)return;
+  mesh.geometry.dispose();mesh.geometry=geometry(c[4]);
+  targetColor=new THREE.Color(c[3]);
+  ring.material.color.set(c[3]);
+}
+function init3D(){
+  if(typeof THREE==='undefined'){stage.innerHTML='<p style="padding:40px;color:var(--mut)">3D could not load — the 21 categories below still work.</p>';return}
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  stage.appendChild(renderer.domElement);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(45,1,.1,100);camera.position.z=6.2;
+  scene.add(new THREE.AmbientLight(0xffffff,.45));
+  var key=new THREE.PointLight(0xffffff,1.4);key.position.set(4,4,5);scene.add(key);
+  var rim=new THREE.PointLight(0x8b5cf6,1.6);rim.position.set(-5,-2,3);scene.add(rim);
+  mesh=new THREE.Mesh(geometry(CATS[0][4]),new THREE.MeshStandardMaterial({color:CATS[0][3],roughness:.25,metalness:.55,flatShading:true}));
+  targetColor=new THREE.Color(CATS[0][3]);scene.add(mesh);
+  var wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.15,1),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.12}));
+  wire.name='wire';scene.add(wire);
+  ring=new THREE.Mesh(new THREE.TorusGeometry(2.35,.035,12,140),new THREE.MeshBasicMaterial({color:CATS[0][3]}));
+  ring.rotation.x=Math.PI/2.4;scene.add(ring);
+  var pg=new THREE.BufferGeometry(),pos=[];
+  for(var i=0;i<420;i++)pos.push((Math.random()-.5)*11,(Math.random()-.5)*7,(Math.random()-.5)*5-1);
+  pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  points=new THREE.Points(pg,new THREE.PointsMaterial({color:0xc4b5fd,size:.035,transparent:true,opacity:.8}));
+  scene.add(points);
+  function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  size();window.addEventListener('resize',size);
+  var t=0;
+  (function loop(){
+    requestAnimationFrame(loop);t+=.008;
+    tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
+    if(!dragging)ry+=.006+scrollBoost;
+    scrollBoost*=.94;
+    mesh.rotation.y=ry+tx*.7;mesh.rotation.x=rx+ty*.5+Math.sin(t)*.08;
+    mesh.position.y=Math.sin(t*1.4)*.14;
+    var s=1+Math.min(scrollBoost*2,.18);mesh.scale.set(s,s,s);
+    if(targetColor)mesh.material.color.lerp(targetColor,.07);
+    ring.rotation.z=t*.5;points.rotation.y=t*.05;
+    scene.getObjectByName('wire').rotation.y=-t*.25;
+    camera.position.x=tx*.7;camera.position.y=-ty*.5;camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+  })();
+}
+stage.addEventListener('pointermove',function(e){
+  var r=stage.getBoundingClientRect();
+  mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;
+  if(dragging){ry+=(e.clientX-px)*.01;rx+=(e.clientY-py)*.008;rx=Math.max(-1.1,Math.min(1.1,rx));px=e.clientX;py=e.clientY}
+});
+stage.addEventListener('pointerdown',function(e){dragging=true;px=e.clientX;py=e.clientY;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointerup',function(){dragging=false});
+stage.addEventListener('pointerleave',function(){mx=0;my=0;dragging=false});
+var lastY=window.scrollY;
+window.addEventListener('scroll',function(){scrollBoost=Math.min(Math.abs(window.scrollY-lastY)*.0006,.05);lastY=window.scrollY},{passive:true});
+init3D();select(0,false);
+</script>
+</body>
+</html>
