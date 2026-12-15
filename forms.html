@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Form Builder — IndiaStoreTech</title>
+<meta name="description" content="Build a free order or enquiry form for your shop in minutes. Answers come straight to your WhatsApp. No coding, no signup.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0b1220;color:#e8eefc;line-height:1.5}
+.wrap{max-width:1100px;margin:auto;padding:24px}
+h1{font-size:2rem;margin:.2em 0} h2{font-size:1.25rem;margin:.2em 0 .6em}
+.card{background:#131c30;border:1px solid #26355a;border-radius:14px;padding:20px;margin:16px 0}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:11px;border-radius:9px;border:1px solid #33477a;background:#0b1220;color:#fff;font:inherit}
+button,.btn{background:#22c55e;color:#04120a;border:0;padding:12px 20px;border-radius:10px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin:8px 8px 0 0;font:inherit}
+button:hover,.btn:hover{filter:brightness(1.08)}
+.btn2{background:#38bdf8;color:#04121f}
+.btn-ghost{background:#1e2c4d;color:#e8eefc;border:1px solid #33477a}
+.btn-small{padding:7px 12px;font-size:.9rem;margin:4px 4px 0 0}
+a{color:#7dd3fc}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.field-row{border:1px solid #26355a;border-radius:12px;padding:14px;margin:12px 0;background:#0f1930}
+.field-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.field-head b{text-transform:capitalize}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:600}
+.check input{width:auto}
+#preview{background:#fff;color:#111;border-radius:12px;padding:22px;min-height:200px}
+#preview h2{margin-top:0}
+#preview label{color:#111}
+#preview input,#preview textarea,#preview select{background:#fff;color:#111;border:1px solid #cbd5e1}
+#preview .send{width:100%;text-align:center;font-size:1.05rem}
+.muted{color:#9fb0d0;font-size:.95rem}
+code{background:#0b1220;border:1px solid #26355a;border-radius:6px;padding:2px 6px;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#22c55e;color:#04120a;font-weight:800;padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:9;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.step{background:#0f1930;border:1px solid #26355a;border-radius:12px;padding:14px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.price{grid-template-columns:1fr}}
+footer{color:#9fb0d0;font-size:.9rem;padding:10px 0 30px}
+.hidden{display:none!important}
+</style><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PNX8L1LYF8');
+</script>
+</head><body><div class="wrap">
+<p><a href="/">← IndiaStoreTech</a></p>
+
+<div id="builder">
+<h1>📝 Free Form Builder</h1>
+<p>Make an order or enquiry form for your shop in minutes. When a customer fills it, the answers open in <b>your WhatsApp</b> — no coding, no signup, completely free.</p>
+
+<div class="steps">
+  <div class="step"><b>1. Build</b><br><span class="muted">Add your questions below.</span></div>
+  <div class="step"><b>2. Share</b><br><span class="muted">Copy your form link or embed code.</span></div>
+  <div class="step"><b>3. Get orders</b><br><span class="muted">Answers arrive on your WhatsApp.</span></div>
+</div>
+
+<div class="grid">
+<div>
+  <div class="card">
+    <h2>Your form</h2>
+    <label for="ftitle">Form title</label>
+    <input id="ftitle" value="Order Form">
+    <label for="fsub">Short description (optional)</label>
+    <input id="fsub" value="Fill this form and we will reply on WhatsApp.">
+    <label for="fwa">Your WhatsApp number (with country code)</label>
+    <input id="fwa" inputmode="tel" placeholder="e.g. 919876543210" value="">
+    <p class="muted">Digits only, with country code. Example: India <code>91</code> + number, Finland <code>358</code> + number.</p>
+    <label for="fbtn">Send button text</label>
+    <input id="fbtn" value="Send on WhatsApp">
+    <label for="fcolor">Button colour</label>
+    <input id="fcolor" type="color" value="#22c55e" style="height:48px;padding:4px">
+  </div>
+
+  <div class="card">
+    <h2>Questions</h2>
+    <div id="fields"></div>
+    <p>
+      <button type="button" class="btn-ghost btn-small" data-add="text">+ Text</button>
+      <button type="button" class="btn-ghost btn-small" data-add="phone">+ Phone</button>
+      <button type="button" class="btn-ghost btn-small" data-add="email">+ Email</button>
+      <button type="button" class="btn-ghost btn-small" data-add="dropdown">+ Dropdown</button>
+      <button type="button" class="btn-ghost btn-small" data-add="textarea">+ Long answer</button>
+    </p>
+  </div>
+</div>
+
+<div>
+  <div class="card">
+    <h2>Live preview</h2>
+    <div id="preview"></div>
+    <p class="muted">Try it: fill the preview and tap send. It opens WhatsApp with the answers ready.</p>
+  </div>
+
+  <div class="card">
+    <h2>Share your form</h2>
+    <button type="button" id="copyLink">🔗 Copy form link</button>
+    <button type="button" id="copyEmbed" class="btn2">Copy embed code</button>
+    <button type="button" id="download" class="btn2">⬇ Download form (HTML)</button>
+    <p class="muted"><b>Form link:</b> send it to customers on WhatsApp, Instagram or Facebook.<br>
+    <b>Embed code:</b> paste it into your website to show the form there.<br>
+    <b>Download:</b> one HTML file you can put on any website. It sends answers to your WhatsApp.</p>
+  </div>
+</div>
+</div>
+
+<div class="card">
+  <h2>Free vs Pro</h2>
+  <div class="price">
+    <div class="step"><b>Free — $0</b><br><span class="muted">Unlimited forms, WhatsApp answers, share link, embed code and HTML download.</span></div>
+    <div class="step"><b>Pro — $9/month</b> <span class="muted">(coming soon)</span><br><span class="muted">Save answers in a sheet, email notifications, your own logo and colours, no IndiaStoreTech credit line.</span></div>
+  </div>
+  <p class="muted">Want Pro, or want us to build your whole shop website? Email <a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></p>
+</div>
+</div>
+
+<div id="fillmode" class="hidden">
+  <div class="card" style="max-width:560px;margin:24px auto">
+    <div id="fillform"></div>
+  </div>
+  <p style="text-align:center" class="muted">Form by <a href="https://indiastoretech.com/forms.html">IndiaStoreTech Free Form Builder</a></p>
+</div>
+
+<footer>© IndiaStoreTech · <a href="/">Home</a> · <a href="/builder.html">Website Builder</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a></footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+function digits(s){return String(s||"").replace(/\D/g,"")}
+
+var fields=[
+  {type:"text",label:"Your name",placeholder:"e.g. Rahul Sharma",required:true,options:""},
+  {type:"phone",label:"Phone number",placeholder:"e.g. 98765 43210",required:true,options:""},
+  {type:"dropdown",label:"What do you want?",placeholder:"",required:true,options:"Product A, Product B, Product C"},
+  {type:"textarea",label:"Message",placeholder:"Anything we should know?",required:false,options:""}
+];
+var typeNames={text:"Text",phone:"Phone",email:"Email",dropdown:"Dropdown",textarea:"Long answer"};
+
+function config(){
+  return {title:$("ftitle").value.trim()||"Form",sub:$("fsub").value.trim(),
+    wa:digits($("fwa").value),btn:$("fbtn").value.trim()||"Send on WhatsApp",
+    color:$("fcolor").value,fields:fields};
+}
+function encodeConfig(c){return btoa(unescape(encodeURIComponent(JSON.stringify(c))))}
+function decodeConfig(s){return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function formLink(){return location.origin+location.pathname+"#f="+encodeConfig(config())}
+
+/* ---------- field editor ---------- */
+function renderEditor(){
+  var box=$("fields");box.innerHTML="";
+  fields.forEach(function(f,i){
+    var d=document.createElement("div");d.className="field-row";
+    var opts=f.type==="dropdown"
+      ? '<label>Choices (separate with commas)</label><input data-k="options" value="'+esc(f.options)+'" placeholder="Small, Medium, Large">'
+      : '<label>Hint text inside the box</label><input data-k="placeholder" value="'+esc(f.placeholder)+'">';
+    d.innerHTML=
+      '<div class="field-head"><b>'+(i+1)+'. '+esc(typeNames[f.type]||f.type)+'</b><span>'+
+      '<button type="button" class="btn-ghost btn-small" data-act="up" '+(i===0?"disabled":"")+'>↑</button>'+
+      '<button type="button" class="btn-ghost btn-small" data-act="down" '+(i===fields.length-1?"disabled":"")+'>↓</button>'+
+      '<button type="button" class="btn-ghost btn-small" data-act="del">Delete</button></span></div>'+
+      '<label>Question</label><input data-k="label" value="'+esc(f.label)+'">'+opts+
+      '<label class="check"><input type="checkbox" data-k="required" '+(f.required?"checked":"")+'> Must be answered</label>';
+    d.querySelectorAll("[data-k]").forEach(function(el){
+      el.addEventListener("input",function(){
+        var k=el.getAttribute("data-k");
+        f[k]=(el.type==="checkbox")?el.checked:el.value;
+        renderPreview();
+      });
+    });
+    d.querySelectorAll("[data-act]").forEach(function(el){
+      el.addEventListener("click",function(){
+        var act=el.getAttribute("data-act");
+        if(act==="del"){if(fields.length<=1){toast("Keep at least one question.");return}fields.splice(i,1)}
+        if(act==="up"&&i>0){fields.splice(i-1,0,fields.splice(i,1)[0])}
+        if(act==="down"&&i<fields.length-1){fields.splice(i+1,0,fields.splice(i,1)[0])}
+        renderEditor();renderPreview();
+      });
+    });
+    box.appendChild(d);
+  });
+}
+
+/* ---------- form rendering (preview + fill mode) ---------- */
+function fieldHTML(f,i){
+  var req=f.required?" required":"",star=f.required?' <span style="color:#dc2626">*</span>':"";
+  var id="q"+i,inner="";
+  if(f.type==="textarea"){
+    inner='<textarea id="'+id+'" rows="3" placeholder="'+esc(f.placeholder)+'"'+req+'></textarea>';
+  }else if(f.type==="dropdown"){
+    var opts=String(f.options||"").split(",").map(function(s){return s.trim()}).filter(Boolean);
+    inner='<select id="'+id+'"'+req+'><option value="">Choose…</option>'+
+      opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join("")+'</select>';
+  }else{
+    var t=f.type==="phone"?"tel":(f.type==="email"?"email":"text");
+    inner='<input id="'+id+'" type="'+t+'" placeholder="'+esc(f.placeholder)+'"'+req+'>';
+  }
+  return '<label for="'+id+'">'+esc(f.label)+star+'</label>'+inner;
+}
+function formHTML(c){
+  return '<h2>'+esc(c.title)+'</h2>'+
+    (c.sub?'<p style="color:#475569;margin-top:0">'+esc(c.sub)+'</p>':"")+
+    c.fields.map(fieldHTML).join("")+
+    '<button type="button" class="send" style="background:'+esc(c.color||"#22c55e")+'">'+esc(c.btn)+'</button>';
+}
+function wireSend(root,c){
+  var btn=root.querySelector(".send");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    if(!c.wa){toast("Add your WhatsApp number first.");return}
+    var lines=["*"+c.title+"*"],ok=true;
+    c.fields.forEach(function(f,i){
+      var el=root.querySelector("#q"+i),v=el?el.value.trim():"";
+      if(f.required&&!v){ok=false;if(el){el.style.borderColor="#dc2626";el.focus()}}
+      lines.push(f.label+": "+(v||"-"));
+    });
+    if(!ok){toast("Please fill the marked questions.");return}
+    window.open("https://wa.me/"+c.wa+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+  });
+}
+function renderPreview(){
+  var c=config(),p=$("preview");
+  p.innerHTML=formHTML(c);
+  wireSend(p,c);
+}
+
+/* ---------- share / download ---------- */
+function copyText(text,msg){
+  function done(){toast(msg)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done()}catch(e){prompt("Copy this:",text)}
+    document.body.removeChild(ta);
+  }
+}
+function standaloneHTML(c){
+  var fieldsJS=JSON.stringify(c.fields);
+  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'+
+  '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+  '<title>'+esc(c.title)+'</title><style>'+
+  'body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f1f5f9;color:#111}'+
+  '.box{max-width:560px;margin:24px auto;background:#fff;border-radius:14px;padding:24px}'+
+  'label{display:block;margin:14px 0 4px;font-weight:600}'+
+  'input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;box-sizing:border-box;font:inherit}'+
+  'button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;font-weight:800;font-size:1.05rem;cursor:pointer;background:'+esc(c.color||"#22c55e")+'}'+
+  '.muted{color:#64748b;font-size:.9rem;text-align:center}</style></head><body>'+
+  '<div class="box">'+formHTML(c)+'</div>'+
+  '<p class="muted">Form by <a href="https://indiastoretech.com/forms.html">IndiaStoreTech</a></p>'+
+  '<script>var FIELDS='+fieldsJS+',WA='+JSON.stringify(c.wa)+',TITLE='+JSON.stringify(c.title)+';'+
+  'document.querySelector(".send").addEventListener("click",function(){'+
+  'var lines=["*"+TITLE+"*"],ok=true;'+
+  'FIELDS.forEach(function(f,i){var el=document.getElementById("q"+i),v=el?el.value.trim():"";'+
+  'if(f.required&&!v){ok=false;if(el){el.style.borderColor="#dc2626";el.focus()}}'+
+  'lines.push(f.label+": "+(v||"-"))});'+
+  'if(!ok){alert("Please fill the marked questions.");return}'+
+  'window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\\n")),"_blank")});<\/script>'+
+  '</body></html>';
+}
+
+/* ---------- init ---------- */
+var hashMatch=location.hash.match(/#f=([A-Za-z0-9+/=]+)/);
+if(hashMatch){
+  try{
+    var c=decodeConfig(hashMatch[1]);
+    document.title=c.title+" — IndiaStoreTech";
+    $("builder").classList.add("hidden");
+    $("fillmode").classList.remove("hidden");
+    var ff=$("fillform");
+    ff.innerHTML='<div id="preview" style="padding:0">'+formHTML(c)+'</div>';
+    wireSend(ff,c);
+  }catch(e){/* bad link: show builder */}
+}else{
+  ["ftitle","fsub","fwa","fbtn","fcolor"].forEach(function(id){
+    $(id).addEventListener("input",renderPreview);
+  });
+  document.querySelectorAll("[data-add]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var t=el.getAttribute("data-add");
+      fields.push({type:t,label:typeNames[t]==="Long answer"?"Your message":"New question",
+        placeholder:"",required:false,options:t==="dropdown"?"Option 1, Option 2":""});
+      renderEditor();renderPreview();
+    });
+  });
+  $("copyLink").addEventListener("click",function(){
+    if(!config().wa){toast("Add your WhatsApp number first.");$("fwa").focus();return}
+    copyText(formLink(),"Form link copied. Send it to your customers.");
+  });
+  $("copyEmbed").addEventListener("click",function(){
+    if(!config().wa){toast("Add your WhatsApp number first.");$("fwa").focus();return}
+    copyText('<iframe src="'+formLink()+'" width="100%" height="640" style="border:0;border-radius:14px" title="'+esc(config().title)+'"></iframe>',
+      "Embed code copied. Paste it into your website.");
+  });
+  $("download").addEventListener("click",function(){
+    var c=config();
+    if(!c.wa){toast("Add your WhatsApp number first.");$("fwa").focus();return}
+    var blob=new Blob([standaloneHTML(c)],{type:"text/html"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=c.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-form.html";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    toast("Form downloaded. Put the file on any website.");
+  });
+  renderEditor();renderPreview();
+}
+</script>
+</body></html>
