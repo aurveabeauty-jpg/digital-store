@@ -32,6 +32,20 @@ footer{text-align:center;padding:40px;color:#94a3b8}</style></head><body>
 <div class="tile" style="background:linear-gradient(135deg,#581c87,#17052e);min-height:220px"><div style="font-size:60px">🎮🏝️</div><h3>Game Menu 3D</h3><p>Character + menu world</p></div>
 </div>
 <p style="text-align:center"><a class="btn" href="/apps.html">📱 App Samples Dekho</a></p>
+
+<div style="text-align:center;padding:18px">
+<button class="btn" onclick="document.body.classList.remove('flat')">3D Mode</button>
+<button class="btn" style="background:#334155;color:#fff" onclick="document.body.classList.add('flat')">2D Mode</button>
+</div>
+<style>.flat .card3d,.flat .tile{transform:none!important;box-shadow:none}</style>
+<div class="grid"><div class="tile" style="grid-column:1/-1">
+<h3>📝 Kaisi website chahiye? Form bharo</h3>
+<input id="bn" placeholder="Business name" style="width:100%;padding:12px;margin:6px 0;border-radius:10px">
+<select id="bt" style="width:100%;padding:12px;margin:6px 0;border-radius:10px"><option>Restaurant</option><option>Salon</option><option>Shop</option><option>App</option><option>Other</option></select>
+<select id="bm" style="width:100%;padding:12px;margin:6px 0;border-radius:10px"><option>3D Website $99</option><option>2D Website $49</option><option>App - baat karni hai</option></select>
+<input id="bc" placeholder="WhatsApp / Email" style="width:100%;padding:12px;margin:6px 0;border-radius:10px">
+<button class="btn" onclick="location.href='mailto:hello@indiastoretech.com?subject='+encodeURIComponent('Website order: '+bn.value)+'&body='+encodeURIComponent(bt.value+' | '+bm.value+' | Contact: '+bc.value)">Bhejo →</button>
+</div></div>
 <footer>IndiaStoreTech · hello@indiastoretech.com · <a href="/" style="color:#7dd3fc">indiastoretech.com</a></footer>
 <script>const c=document.getElementById('c');addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*24,y=(e.clientY/innerHeight-.5)*-18;c.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`})</script>
 </body></html>
