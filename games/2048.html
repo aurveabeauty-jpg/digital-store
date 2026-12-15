@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>2048 — IndiaStoreTech Games</title><meta name="description" content="Play 2048 free online. Slide and merge tiles to reach 2048. Keyboard, swipe and buttons."><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{background:radial-gradient(900px 600px at 50% -10%,#f59e0b55 0,#030712 55%);color:#f8fafc;min-height:100vh;text-align:center;padding:18px 12px 30px}h1{font-size:clamp(30px,6vw,46px);text-shadow:0 0 22px #f59e0b}p.sub{opacity:.88;margin:6px auto 12px;max-width:620px}#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}.pill{background:rgba(255,255,255,.07);padding:8px 16px;border-radius:999px;font-weight:700;border:1px solid #f59e0b}button{background:linear-gradient(135deg,#f59e0b,#f59e0b);color:#fff;border:0;padding:12px 26px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;margin:12px 5px}button:active{transform:scale(.97)}button.ghost{background:rgba(255,255,255,.12)}.cta{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px}footer{margin-top:14px;opacity:.8;font-size:14px}footer a{color:#7dd3fc}canvas{background:#0f172a;border:3px solid #f59e0b;border-radius:16px;box-shadow:0 0 34px #f59e0b88;max-width:94vw;height:auto;display:block;margin:auto;touch-action:none}#msg{font-size:20px;font-weight:800;min-height:28px;margin:8px}</style></head><body>
+<h1>🔢 2048</h1><p class="sub">Use arrow keys, WASD, swipe, or the buttons. Merge matching tiles to reach <b>2048</b>!</p><div id="hud"><span class="pill">Score: <span id="score">0</span></span><span class="pill">Best: <span id="best">0</span></span></div>
+<style>#board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:auto;background:#1e293b;padding:12px;border-radius:18px;touch-action:none}.tile{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,36px);font-weight:900;border-radius:12px;background:#334155;color:#fff}.pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:8px}.pad button{margin:0;padding:12px 0}</style>
+<div id="board"></div><div id="msg"></div>
+<div class="pad"><span></span><button data-d="up">↑</button><span></span><button data-d="left">←</button><button data-d="down">↓</button><button data-d="right">→</button></div>
+<button id="btn">↻ New Game</button>
+<br><a class="cta" href="/quote.html">Want a game / website like this? Get a Free Quote</a>
+<footer>More free games at <a href="/games/">IndiaStoreTech Games</a> · <a href="/">indiastoretech.com</a></footer>
+<script>
+let grid,score=0,best=+localStorage.getItem('g2048Best')||0,won=false;
+const board=document.getElementById('board');
+const cols={2:'#475569',4:'#64748b',8:'#f97316',16:'#ea580c',32:'#ef4444',64:'#dc2626',128:'#eab308',256:'#ca8a04',512:'#22c55e',1024:'#06b6d4',2048:'#8b5cf6'};
+function empty(){let e=[];grid.forEach((r,y)=>r.forEach((v,x)=>{if(!v)e.push([y,x])}));return e;}
+function addTile(){let e=empty();if(!e.length)return;let[y,x]=e[Math.floor(Math.random()*e.length)];grid[y][x]=Math.random()<.9?2:4;}
+function render(){board.innerHTML='';grid.flat().forEach(v=>{let d=document.createElement('div');d.className='tile';d.textContent=v||'';if(v)d.style.background=cols[v]||'#ec4899';board.appendChild(d);});
+document.getElementById('score').textContent=score;document.getElementById('best').textContent=best;}
+function slide(row){let a=row.filter(v=>v);for(let i=0;i<a.length-1;i++){if(a[i]===a[i+1]){a[i]*=2;score+=a[i];if(a[i]===2048&&!won){won=true;msg('You reached 2048! Keep going!');}a.splice(i+1,1);}}while(a.length<4)a.push(0);return a;}
+function msg(t){document.getElementById('msg').textContent=t;}
+function move(dir){let old=JSON.stringify(grid);
+for(let i=0;i<4;i++){let line;
+if(dir==='left')line=slide(grid[i]);
+else if(dir==='right')line=slide([...grid[i]].reverse()).reverse();
+else{let col=grid.map(r=>r[i]);if(dir==='down')col=col.reverse();col=slide(col);if(dir==='down')col=col.reverse();col.forEach((v,y)=>grid[y][i]=v);continue;}
+grid[i]=line;}
+if(JSON.stringify(grid)!==old){addTile();if(score>best){best=score;localStorage.setItem('g2048Best',best);}render();checkOver();}}
+function checkOver(){if(empty().length)return;for(let y=0;y<4;y++)for(let x=0;x<4;x++){if(x<3&&grid[y][x]===grid[y][x+1])return;if(y<3&&grid[y][x]===grid[y+1][x])return;}msg('Game over! Score '+score);}
+function start(){grid=Array.from({length:4},()=>[0,0,0,0]);score=0;won=false;msg('');addTile();addTile();render();}
+document.getElementById('btn').onclick=start;
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(b.dataset.d));
+addEventListener('keydown',e=>{let m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];if(m){e.preventDefault();move(m);}});
+let tx,ty;board.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+board.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));});
+start();
+</script></body></html>

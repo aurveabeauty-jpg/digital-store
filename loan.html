@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Loan Calculator — IndiaStoreTech</title><meta name="description" content="Estimate monthly loan payment, total interest and total cost in USD. Free, no signup."><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:radial-gradient(800px 500px at 20% 0%,#7c3aed33,transparent 60%),radial-gradient(800px 500px at 85% 10%,#ec489933,transparent 60%),#07070f;color:#fff;min-height:100vh}header{padding:20px 6%;display:flex;justify-content:space-between}header a{color:#ffd400;text-decoration:none;font-weight:700}.wrap{max-width:900px;margin:auto;padding:20px}h1{font-size:clamp(34px,6vw,48px);margin:8px 0}.card{background:#ffffff14;border:1px solid #ffffff22;border-radius:20px;padding:24px;margin:18px 0;backdrop-filter:blur(10px)}label{display:block;margin:14px 0 4px;font-weight:700}input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#0009;color:#fff;font-size:17px}button{background:#ffd400;color:#000;border:0;padding:13px 24px;border-radius:30px;font-weight:800;cursor:pointer;margin:6px 4px}button.ghost{background:#ffffff22;color:#fff}button.on{outline:3px solid #fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.stat{background:#0007;border:1px solid #ffffff22;border-radius:16px;padding:18px;text-align:center}.stat b{display:block;font-size:30px;color:#ffd400}.row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}@media(max-width:560px){.row{grid-template-columns:1fr}}</style></head><body>
+<header><a href="/">IndiaStoreTech</a><a href="/quote.html">Get Free Quote</a></header>
+<div class="wrap"><h1>🏦 Free Loan Calculator</h1><p>Estimate your monthly payment before you borrow. No signup, free forever.</p><div class="card"><label>Loan amount ($)</label><input id="amount" type="number" min="0" step="100" value="10000">
+<label>Interest rate (% per year)</label><input id="rate" type="number" min="0" step="0.1" value="8">
+<label>Term (years)</label><input id="years" type="number" min="1" step="1" value="5"></div>
+<div class="grid"><div class="stat">Monthly payment<b id="monthly">$0</b></div>
+<div class="stat">Total interest<b id="interest">$0</b></div><div class="stat">Total cost<b id="total">$0</b></div></div>
+<p style="opacity:.8">Estimate only, not financial advice. Your lender's rate, fees and terms may differ.</p>
+<div class="card" style="text-align:center"><h2>Want a website or app like this for your business?</h2><p>Websites from $49 · Free demo first</p><a href="/quote.html"><button>Get My Free Demo</button></a></div></div>
+<script>
+const $=id=>document.getElementById(id);const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){let p=Math.max(0,+$('amount').value||0),r=Math.max(0,+$('rate').value||0)/100/12,n=Math.max(1,+$('years').value||1)*12;
+let m=r===0?p/n:p*r/(1-Math.pow(1+r,-n));let total=m*n;
+$('monthly').textContent=fmt(m);$('interest').textContent=fmt(total-p);$('total').textContent=fmt(total);}
+['amount','rate','years'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script></body></html>

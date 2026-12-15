@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Minesweeper — IndiaStoreTech Games</title><meta name="description" content="Play Minesweeper free online. Find all 10 mines without clicking one. Mobile friendly with flag mode."><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{background:radial-gradient(900px 600px at 50% -10%,#06b6d455 0,#030712 55%);color:#f8fafc;min-height:100vh;text-align:center;padding:18px 12px 30px}h1{font-size:clamp(30px,6vw,46px);text-shadow:0 0 22px #06b6d4}p.sub{opacity:.88;margin:6px auto 12px;max-width:620px}#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}.pill{background:rgba(255,255,255,.07);padding:8px 16px;border-radius:999px;font-weight:700;border:1px solid #06b6d4}button{background:linear-gradient(135deg,#06b6d4,#f59e0b);color:#fff;border:0;padding:12px 26px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;margin:12px 5px}button:active{transform:scale(.97)}button.ghost{background:rgba(255,255,255,.12)}.cta{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px}footer{margin-top:14px;opacity:.8;font-size:14px}footer a{color:#7dd3fc}canvas{background:#0f172a;border:3px solid #06b6d4;border-radius:16px;box-shadow:0 0 34px #06b6d488;max-width:94vw;height:auto;display:block;margin:auto;touch-action:none}#msg{font-size:20px;font-weight:800;min-height:28px;margin:8px}</style></head><body>
+<h1>💣 Minesweeper</h1><p class="sub">Click to reveal. Right-click or turn on <b>Flag mode</b> to mark the 10 mines.</p><div id="hud"><span class="pill">💣 Mines: <span id="mines">10</span></span><span class="pill">🚩 Flags: <span id="flags">0</span></span><span class="pill">⏱ <span id="time">0</span>s</span></div>
+<style>#board{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:430px;margin:auto}.cell{aspect-ratio:1;border:0;border-radius:8px;background:#164e63;color:#fff;font-size:clamp(14px,4.5vw,20px);font-weight:900;cursor:pointer;padding:0;margin:0}.cell.open{background:#e2e8f0;color:#0f172a}.cell.boom{background:#ef4444}</style>
+<div id="board"></div><div id="msg"></div><button id="flagBtn" class="ghost">🚩 Flag Mode: OFF</button><button id="btn">↻ New Game</button>
+<br><a class="cta" href="/quote.html">Want a game / website like this? Get a Free Quote</a>
+<footer>More free games at <a href="/games/">IndiaStoreTech Games</a> · <a href="/">indiastoretech.com</a></footer>
+<script>
+const N=9,MINES=10;let cells,started,over,flagMode=false,timer,secs;
+const board=document.getElementById('board');
+function neighbors(i){let y=Math.floor(i/N),x=i%N,out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let ny=y+dy,nx=x+dx;if(ny>=0&&ny<N&&nx>=0&&nx<N&&!(dy===0&&dx===0))out.push(ny*N+nx);}return out;}
+function start(){cells=Array.from({length:N*N},()=>({mine:false,open:false,flag:false,n:0}));started=false;over=false;secs=0;clearInterval(timer);
+document.getElementById('time').textContent=0;document.getElementById('msg').textContent='';render();}
+function plant(first){let safe=new Set([first,...neighbors(first)]);let placed=0;while(placed<MINES){let i=Math.floor(Math.random()*N*N);if(!cells[i].mine&&!safe.has(i)){cells[i].mine=true;placed++;}}
+cells.forEach((c,i)=>c.n=neighbors(i).filter(j=>cells[j].mine).length);}
+function render(){board.innerHTML='';let flags=0;cells.forEach((c,i)=>{let b=document.createElement('button');b.className='cell'+(c.open?' open':'')+(c.open&&c.mine?' boom':'');
+b.textContent=c.open?(c.mine?'💣':(c.n||'')):(c.flag?'🚩':'');if(c.flag)flags++;
+b.onclick=()=>click(i);b.oncontextmenu=e=>{e.preventDefault();toggleFlag(i);};board.appendChild(b);});
+document.getElementById('flags').textContent=flags;document.getElementById('mines').textContent=MINES-flags;}
+function toggleFlag(i){if(over||cells[i].open)return;cells[i].flag=!cells[i].flag;render();}
+function reveal(i){let c=cells[i];if(c.open||c.flag)return;c.open=true;if(!c.mine&&c.n===0)neighbors(i).forEach(reveal);}
+function click(i){if(over)return;if(flagMode){toggleFlag(i);return;}
+if(!started){plant(i);started=true;timer=setInterval(()=>{secs++;document.getElementById('time').textContent=secs;},1000);}
+if(cells[i].flag)return;
+if(cells[i].mine){over=true;clearInterval(timer);cells.forEach(c=>{if(c.mine)c.open=true;});document.getElementById('msg').textContent='💥 Boom! Game over.';render();return;}
+reveal(i);render();
+if(cells.filter(c=>c.open).length===N*N-MINES){over=true;clearInterval(timer);document.getElementById('msg').textContent='🏆 You win in '+secs+' seconds!';}}
+document.getElementById('btn').onclick=start;
+document.getElementById('flagBtn').onclick=e=>{flagMode=!flagMode;e.target.textContent='🚩 Flag Mode: '+(flagMode?'ON':'OFF');};
+start();
+</script></body></html>

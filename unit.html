@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Unit Converter — IndiaStoreTech</title><meta name="description" content="Convert length, weight, temperature and volume free online. No signup."><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:radial-gradient(800px 500px at 20% 0%,#7c3aed33,transparent 60%),radial-gradient(800px 500px at 85% 10%,#ec489933,transparent 60%),#07070f;color:#fff;min-height:100vh}header{padding:20px 6%;display:flex;justify-content:space-between}header a{color:#ffd400;text-decoration:none;font-weight:700}.wrap{max-width:900px;margin:auto;padding:20px}h1{font-size:clamp(34px,6vw,48px);margin:8px 0}.card{background:#ffffff14;border:1px solid #ffffff22;border-radius:20px;padding:24px;margin:18px 0;backdrop-filter:blur(10px)}label{display:block;margin:14px 0 4px;font-weight:700}input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#0009;color:#fff;font-size:17px}button{background:#ffd400;color:#000;border:0;padding:13px 24px;border-radius:30px;font-weight:800;cursor:pointer;margin:6px 4px}button.ghost{background:#ffffff22;color:#fff}button.on{outline:3px solid #fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.stat{background:#0007;border:1px solid #ffffff22;border-radius:16px;padding:18px;text-align:center}.stat b{display:block;font-size:30px;color:#ffd400}.row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}@media(max-width:560px){.row{grid-template-columns:1fr}}</style></head><body>
+<header><a href="/">IndiaStoreTech</a><a href="/quote.html">Get Free Quote</a></header>
+<div class="wrap"><h1>📏 Free Unit Converter</h1><p>Convert length, weight, temperature and volume instantly. No signup, free forever.</p><div class="card"><label>Category</label><select id="cat"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option><option value="volume">Volume</option></select>
+<div class="row"><div><label>From</label><input id="val" type="number" value="1"><select id="from"></select></div>
+<button id="swap" class="ghost">⇄ Swap</button>
+<div><label>To</label><input id="out" readonly><select id="to"></select></div></div>
+<p id="formula" style="opacity:.85"></p></div>
+<div class="card" style="text-align:center"><h2>Want a website or app like this for your business?</h2><p>Websites from $49 · Free demo first</p><a href="/quote.html"><button>Get My Free Demo</button></a></div></div>
+<script>
+const units={length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Yard:.9144,Foot:.3048,Inch:.0254},
+weight:{Kilogram:1,Gram:.001,'Metric Ton':1000,Pound:.453592,Ounce:.0283495},
+volume:{Liter:1,Milliliter:.001,'US Gallon':3.78541,'US Cup':.236588,'Fluid Ounce':.0295735},
+temp:{Celsius:'C',Fahrenheit:'F',Kelvin:'K'}};
+const $=id=>document.getElementById(id);
+function fill(){let names=Object.keys(units[$('cat').value]);$('from').innerHTML=names.map(n=>`<option>${n}</option>`).join('');
+$('to').innerHTML=names.map(n=>`<option>${n}</option>`).join('');$('to').selectedIndex=1;calc();}
+function calc(){let cat=$('cat').value,v=parseFloat($('val').value)||0,f=$('from').value,t=$('to').value,result;
+if(cat==='temp'){let c=f==='Celsius'?v:f==='Fahrenheit'?(v-32)*5/9:v-273.15;result=t==='Celsius'?c:t==='Fahrenheit'?c*9/5+32:c+273.15;}
+else result=v*units[cat][f]/units[cat][t];
+$('out').value=Math.round(result*1e6)/1e6;$('formula').textContent=v+' '+f+' = '+$('out').value+' '+t;}
+$('cat').onchange=fill;$('swap').onclick=()=>{let a=$('from').value;$('from').value=$('to').value;$('to').value=a;calc();};
+['val','from','to'].forEach(id=>$(id).addEventListener('input',calc));fill();
+</script></body></html>

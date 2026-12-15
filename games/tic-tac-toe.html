@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Tic-Tac-Toe — IndiaStoreTech Games</title><meta name="description" content="Play Tic-Tac-Toe free online against the computer. Easy and hard mode, score tracking."><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{background:radial-gradient(900px 600px at 50% -10%,#22c55e55 0,#030712 55%);color:#f8fafc;min-height:100vh;text-align:center;padding:18px 12px 30px}h1{font-size:clamp(30px,6vw,46px);text-shadow:0 0 22px #22c55e}p.sub{opacity:.88;margin:6px auto 12px;max-width:620px}#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}.pill{background:rgba(255,255,255,.07);padding:8px 16px;border-radius:999px;font-weight:700;border:1px solid #22c55e}button{background:linear-gradient(135deg,#22c55e,#f59e0b);color:#fff;border:0;padding:12px 26px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;margin:12px 5px}button:active{transform:scale(.97)}button.ghost{background:rgba(255,255,255,.12)}.cta{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px}footer{margin-top:14px;opacity:.8;font-size:14px}footer a{color:#7dd3fc}canvas{background:#0f172a;border:3px solid #22c55e;border-radius:16px;box-shadow:0 0 34px #22c55e88;max-width:94vw;height:auto;display:block;margin:auto;touch-action:none}#msg{font-size:20px;font-weight:800;min-height:28px;margin:8px}</style></head><body>
+<h1>❌ Tic-Tac-Toe</h1><p class="sub">You are <b>X</b>. Get three in a row before the computer does!</p><div id="hud"><span class="pill">You: <span id="wins">0</span></span><span class="pill">Draws: <span id="draws">0</span></span><span class="pill">Computer: <span id="losses">0</span></span></div>
+<style>#board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:auto}.cell{aspect-ratio:1;border:3px solid #22c55e;border-radius:16px;background:#052e16;color:#fff;font-size:52px;font-weight:900;cursor:pointer;margin:0;padding:0}.cell.x{color:#facc15}.cell.o{color:#38bdf8}.cell.win{background:#166534}</style>
+<div id="board"></div><div id="msg">Your turn</div>
+<button id="easy" class="ghost">Easy</button><button id="hard">Hard</button><button id="btn">↻ New Round</button>
+<br><a class="cta" href="/quote.html">Want a game / website like this? Get a Free Quote</a>
+<footer>More free games at <a href="/games/">IndiaStoreTech Games</a> · <a href="/">indiastoretech.com</a></footer>
+<script>
+let board,over,wins=0,draws=0,losses=0,hard=true;
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const el=document.getElementById('board');
+function winner(b){for(let l of lines){if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return{p:b[l[0]],line:l};}return b.every(v=>v)?{p:'draw'}:null;}
+function minimax(b,isMax){let w=winner(b);if(w)return w.p==='O'?10:w.p==='X'?-10:0;let best=isMax?-99:99;
+for(let i=0;i<9;i++)if(!b[i]){b[i]=isMax?'O':'X';let s=minimax(b,!isMax);b[i]='';best=isMax?Math.max(best,s):Math.min(best,s);}return best;}
+function aiMove(){let empty=board.map((v,i)=>v?'':i).filter(v=>v!=='');if(!empty.length)return;
+let move;if(!hard&&Math.random()<.6){move=empty[Math.floor(Math.random()*empty.length)];}
+else{let best=-99;for(let i of empty){board[i]='O';let s=minimax(board,false);board[i]='';if(s>best){best=s;move=i;}}}
+board[move]='O';}
+function render(winLine=[]){el.innerHTML='';board.forEach((v,i)=>{let b=document.createElement('button');b.className='cell '+v.toLowerCase()+(winLine.includes(i)?' win':'');b.textContent=v;b.onclick=()=>play(i);el.appendChild(b);});
+document.getElementById('wins').textContent=wins;document.getElementById('draws').textContent=draws;document.getElementById('losses').textContent=losses;}
+function finish(w){over=true;if(w.p==='X'){wins++;msg('🏆 You win!');}else if(w.p==='O'){losses++;msg('Computer wins. Try again!');}else{draws++;msg("It's a draw!");}render(w.line||[]);}
+function msg(t){document.getElementById('msg').textContent=t;}
+function play(i){if(over||board[i])return;board[i]='X';let w=winner(board);if(w)return finish(w);
+render();msg('Computer thinking…');setTimeout(()=>{aiMove();w=winner(board);if(w)finish(w);else{render();msg('Your turn');}},350);}
+function start(){board=Array(9).fill('');over=false;msg('Your turn');render();}
+document.getElementById('btn').onclick=start;
+document.getElementById('easy').onclick=()=>{hard=false;msg('Easy mode — your turn');start();};
+document.getElementById('hard').onclick=()=>{hard=true;msg('Hard mode — your turn');start();};
+start();
+</script></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Pomodoro Timer — IndiaStoreTech</title><meta name="description" content="Free Pomodoro focus timer with work and break cycles. No signup."><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:radial-gradient(800px 500px at 20% 0%,#7c3aed33,transparent 60%),radial-gradient(800px 500px at 85% 10%,#ec489933,transparent 60%),#07070f;color:#fff;min-height:100vh}header{padding:20px 6%;display:flex;justify-content:space-between}header a{color:#ffd400;text-decoration:none;font-weight:700}.wrap{max-width:900px;margin:auto;padding:20px}h1{font-size:clamp(34px,6vw,48px);margin:8px 0}.card{background:#ffffff14;border:1px solid #ffffff22;border-radius:20px;padding:24px;margin:18px 0;backdrop-filter:blur(10px)}label{display:block;margin:14px 0 4px;font-weight:700}input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#0009;color:#fff;font-size:17px}button{background:#ffd400;color:#000;border:0;padding:13px 24px;border-radius:30px;font-weight:800;cursor:pointer;margin:6px 4px}button.ghost{background:#ffffff22;color:#fff}button.on{outline:3px solid #fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.stat{background:#0007;border:1px solid #ffffff22;border-radius:16px;padding:18px;text-align:center}.stat b{display:block;font-size:30px;color:#ffd400}.row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}@media(max-width:560px){.row{grid-template-columns:1fr}}</style></head><body>
+<header><a href="/">IndiaStoreTech</a><a href="/quote.html">Get Free Quote</a></header>
+<div class="wrap"><h1>🍅 Free Pomodoro Timer</h1><p>Focus for 25 minutes, rest for 5. Repeat and get more done. No signup, free forever.</p><div class="card" style="text-align:center"><div id="mode" style="font-size:22px;font-weight:800;color:#ffd400">Focus Time</div>
+<div id="clock" style="font-size:clamp(64px,14vw,110px);font-weight:900">25:00</div>
+<div style="height:14px;background:#0008;border-radius:99px;overflow:hidden"><div id="bar" style="height:100%;width:0;background:#ffd400;transition:width 1s linear"></div></div>
+<p>Cycles completed: <b id="cycles">0</b></p>
+<button id="toggle">▶ Start</button><button id="reset" class="ghost">↻ Reset</button><button id="skip" class="ghost">⏭ Skip</button>
+<div><button class="preset ghost" data-w="25" data-b="5">25 / 5</button><button class="preset ghost" data-w="50" data-b="10">50 / 10</button><button class="preset ghost" data-w="15" data-b="3">15 / 3</button></div></div>
+<div class="card" style="text-align:center"><h2>Want a website or app like this for your business?</h2><p>Websites from $49 · Free demo first</p><a href="/quote.html"><button>Get My Free Demo</button></a></div></div>
+<script>
+let work=25,rest=5,left=25*60,total=25*60,running=false,isWork=true,cycles=0,timer;
+const $=id=>document.getElementById(id);
+function draw(){let m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('clock').textContent=m+':'+s;
+$('bar').style.width=((total-left)/total*100)+'%';$('mode').textContent=isWork?'🎯 Focus Time':'☕ Break Time';$('cycles').textContent=cycles;
+document.title=m+':'+s+' — Pomodoro Timer';}
+function beep(){try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();
+o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(ctx.currentTime+.6);}catch(e){}}
+function next(){beep();if(isWork){cycles++;isWork=false;left=total=rest*60;}else{isWork=true;left=total=work*60;}draw();}
+function tick(){left--;if(left<0){next();return;}draw();}
+$('toggle').onclick=()=>{running=!running;$('toggle').textContent=running?'⏸ Pause':'▶ Start';
+if(running)timer=setInterval(tick,1000);else clearInterval(timer);};
+$('reset').onclick=()=>{clearInterval(timer);running=false;isWork=true;cycles=0;left=total=work*60;$('toggle').textContent='▶ Start';draw();};
+$('skip').onclick=()=>{next();};
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{work=+b.dataset.w;rest=+b.dataset.b;$('reset').click();});
+draw();
+</script></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Word Counter — IndiaStoreTech</title><meta name="description" content="Count words, characters, sentences and reading time free online. No signup."><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:radial-gradient(800px 500px at 20% 0%,#7c3aed33,transparent 60%),radial-gradient(800px 500px at 85% 10%,#ec489933,transparent 60%),#07070f;color:#fff;min-height:100vh}header{padding:20px 6%;display:flex;justify-content:space-between}header a{color:#ffd400;text-decoration:none;font-weight:700}.wrap{max-width:900px;margin:auto;padding:20px}h1{font-size:clamp(34px,6vw,48px);margin:8px 0}.card{background:#ffffff14;border:1px solid #ffffff22;border-radius:20px;padding:24px;margin:18px 0;backdrop-filter:blur(10px)}label{display:block;margin:14px 0 4px;font-weight:700}input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#0009;color:#fff;font-size:17px}button{background:#ffd400;color:#000;border:0;padding:13px 24px;border-radius:30px;font-weight:800;cursor:pointer;margin:6px 4px}button.ghost{background:#ffffff22;color:#fff}button.on{outline:3px solid #fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.stat{background:#0007;border:1px solid #ffffff22;border-radius:16px;padding:18px;text-align:center}.stat b{display:block;font-size:30px;color:#ffd400}.row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}@media(max-width:560px){.row{grid-template-columns:1fr}}</style></head><body>
+<header><a href="/">IndiaStoreTech</a><a href="/quote.html">Get Free Quote</a></header>
+<div class="wrap"><h1>✍️ Free Word Counter</h1><p>Paste your text and get instant counts. Your text never leaves your browser. No signup, free forever.</p><div class="card"><label>Your text</label><textarea id="text" rows="10" placeholder="Type or paste your text here..."></textarea>
+<button id="clear" class="ghost">Clear</button><button id="copy" class="ghost">Copy Text</button> <span id="copied"></span></div>
+<div class="grid"><div class="stat">Words<b id="words">0</b></div><div class="stat">Characters<b id="chars">0</b></div>
+<div class="stat">Sentences<b id="sentences">0</b></div><div class="stat">Paragraphs<b id="paras">0</b></div>
+<div class="stat">Reading time<b id="reading">0 min</b></div><div class="stat">Speaking time<b id="speaking">0 min</b></div></div>
+<div class="card" style="text-align:center"><h2>Want a website or app like this for your business?</h2><p>Websites from $49 · Free demo first</p><a href="/quote.html"><button>Get My Free Demo</button></a></div></div>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){let t=$('text').value;let words=(t.match(/\S+/g)||[]).length;
+$('words').textContent=words;$('chars').textContent=t.length;
+$('sentences').textContent=(t.match(/[^.!?]+[.!?]+/g)||[]).length;
+$('paras').textContent=t.trim()?(t.trim().split(/\n\s*\n/).length):0;
+$('reading').textContent=Math.ceil(words/200)+' min';$('speaking').textContent=Math.ceil(words/130)+' min';}
+$('text').addEventListener('input',calc);
+$('clear').onclick=()=>{$('text').value='';calc();};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('copied').textContent='Copied!';}catch(e){$('copied').textContent='Select and copy manually.';}};
+calc();
+</script></body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Whack-a-Mole — IndiaStoreTech Games</title><meta name="description" content="Play Whack-a-Mole free online. Tap the moles as fast as you can in 30 seconds."><script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{background:radial-gradient(900px 600px at 50% -10%,#a855f755 0,#030712 55%);color:#f8fafc;min-height:100vh;text-align:center;padding:18px 12px 30px}h1{font-size:clamp(30px,6vw,46px);text-shadow:0 0 22px #a855f7}p.sub{opacity:.88;margin:6px auto 12px;max-width:620px}#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}.pill{background:rgba(255,255,255,.07);padding:8px 16px;border-radius:999px;font-weight:700;border:1px solid #a855f7}button{background:linear-gradient(135deg,#a855f7,#f59e0b);color:#fff;border:0;padding:12px 26px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;margin:12px 5px}button:active{transform:scale(.97)}button.ghost{background:rgba(255,255,255,.12)}.cta{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px}footer{margin-top:14px;opacity:.8;font-size:14px}footer a{color:#7dd3fc}canvas{background:#0f172a;border:3px solid #a855f7;border-radius:16px;box-shadow:0 0 34px #a855f788;max-width:94vw;height:auto;display:block;margin:auto;touch-action:none}#msg{font-size:20px;font-weight:800;min-height:28px;margin:8px}</style></head><body>
+<h1>🔨 Whack-a-Mole</h1><p class="sub">Tap the mole when it pops up. You have <b>30 seconds</b> — golden moles are worth 5!</p><div id="hud"><span class="pill">Score: <span id="score">0</span></span><span class="pill">Best: <span id="best">0</span></span><span class="pill">⏱ <span id="time">30</span>s</span></div>
+<style>#board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:400px;margin:auto}.hole{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 65%,#451a03 55%,#78350f 56%);border:3px solid #a855f7;font-size:56px;cursor:pointer;margin:0;padding:0}.hole:active{transform:scale(.95)}</style>
+<div id="board"></div><div id="msg"></div><button id="btn">▶ Start Game</button>
+<br><a class="cta" href="/quote.html">Want a game / website like this? Get a Free Quote</a>
+<footer>More free games at <a href="/games/">IndiaStoreTech Games</a> · <a href="/">indiastoretech.com</a></footer>
+<script>
+let score=0,best=+localStorage.getItem('moleBest')||0,playing=false,active=-1,golden=false,spawnT,countT,timeLeft=30;
+const board=document.getElementById('board'),holes=[];
+for(let i=0;i<9;i++){let b=document.createElement('button');b.className='hole';b.textContent='';b.onclick=()=>whack(i);board.appendChild(b);holes.push(b);}
+document.getElementById('best').textContent=best;
+function show(){holes.forEach(h=>h.textContent='');active=Math.floor(Math.random()*9);golden=Math.random()<.15;holes[active].textContent=golden?'⭐':'🐹';
+let speed=Math.max(420,900-(30-timeLeft)*16);spawnT=setTimeout(()=>{if(playing)show();},speed);}
+function whack(i){if(!playing||i!==active)return;score+=golden?5:1;document.getElementById('score').textContent=score;holes[i].textContent='💥';active=-1;clearTimeout(spawnT);setTimeout(()=>{if(playing)show();},120);}
+function end(){playing=false;clearTimeout(spawnT);clearInterval(countT);holes.forEach(h=>h.textContent='');active=-1;
+if(score>best){best=score;localStorage.setItem('moleBest',best);document.getElementById('best').textContent=best;}
+document.getElementById('msg').textContent='⏰ Time up! Score '+score;document.getElementById('btn').textContent='▶ Play Again';}
+document.getElementById('btn').onclick=()=>{if(playing)return;score=0;timeLeft=30;playing=true;
+document.getElementById('score').textContent=0;document.getElementById('time').textContent=30;document.getElementById('msg').textContent='';
+document.getElementById('btn').textContent='Playing…';show();
+countT=setInterval(()=>{timeLeft--;document.getElementById('time').textContent=timeLeft;if(timeLeft<=0)end();},1000);};
+</script></body></html>
