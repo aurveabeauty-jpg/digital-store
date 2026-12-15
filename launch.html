@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaunchBoard — Discover New Startups, Apps & Games | IndiaStoreTech</title>
+<meta name="description" content="Discover new startups, apps and games. Founders list free, show verified revenue, and get featured to early adopters worldwide.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b1020;color:#eef2ff}
+a{color:#7dd3fc}header{padding:56px 20px 30px;text-align:center;background:radial-gradient(800px 400px at 50% 0,#1e3a8a,transparent)}
+h1{font-size:44px;margin:0}h1 span{color:#facc15}.sub{color:#c7d2fe;max-width:640px;margin:14px auto}
+.btn{display:inline-block;background:#facc15;color:#111;padding:13px 24px;border-radius:12px;font-weight:800;text-decoration:none;margin:6px}
+.btn2{background:#1e293b;color:#fff;border:1px solid #334155}
+.wrap{max-width:980px;margin:auto;padding:20px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.stat{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:16px 22px;text-align:center}.stat b{font-size:24px;color:#facc15;display:block}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer}.chip.on{background:#facc15;color:#111;font-weight:700}
+.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:18px;margin:12px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#1e3a8a}
+.card h3{margin:0}.card p{margin:4px 0;color:#a5b4fc}.badge{background:#14532d;color:#86efac;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.rev{margin-left:auto;text-align:right}.rev b{font-size:20px;color:#4ade80}.rev small{color:#94a3b8;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.price{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:22px}.price b{font-size:32px;color:#facc15}
+footer{text-align:center;color:#64748b;padding:30px}
+</style></head><body>
+<header><h1>🚀 Launch<span>Board</span></h1>
+<p class="sub">Discover new startups, apps & games before everyone else. Founders: list free, show your <b>verified revenue</b>, and get your first users.</p>
+<a class="btn" href="#submit">Submit your startup — Free</a><a class="btn btn2" href="#board">Browse launches</a>
+<div class="stats" style="margin-top:26px"><div class="stat"><b id="count">6</b>Launches</div><div class="stat"><b>100%</b>Free to list</div><div class="stat"><b>✓</b>Revenue verified</div><div class="stat"><b>🌍</b>Worldwide</div></div>
+</header>
+<div class="wrap">
+<input id="q" placeholder="🔍 Search startups, apps, games..." oninput="render()">
+<div class="filters" id="filters"></div>
+<div id="board"></div>
+
+<h2>💰 How founders earn here</h2>
+<div class="grid">
+<div class="price"><h3>Free Listing</h3><b>$0</b><p>✓ Launch page<br>✓ Category listing<br>✓ Backlink to your site<br>✓ Revenue badge after check</p></div>
+<div class="price"><h3>⭐ Featured</h3><b>$9</b><p>✓ Top of board for 7 days<br>✓ Featured badge<br>✓ Social post by IndiaStoreTech<br>✓ Newsletter mention</p></div>
+<div class="price"><h3>👑 Sponsor</h3><b>$29</b><p>✓ Homepage sponsor slot 7 days<br>✓ Everything in Featured<br>✓ First spot in search</p></div>
+</div>
+<p style="color:#94a3b8">Revenue verification: send a Stripe / Gumroad / Payhip dashboard screenshot or read-only key. We check it by hand and add the ✓ Verified badge. No fake numbers.</p>
+
+<h2 id="submit">📝 Submit your startup</h2>
+<form onsubmit="sendForm(event)">
+<input id="name" required placeholder="Startup / app / game name">
+<input id="url" required placeholder="Website URL (https://...)">
+<select id="cat"><option>App</option><option>Game</option><option>SaaS</option><option>AI Tool</option><option>E-book / Digital Product</option><option>Other</option></select>
+<textarea id="pitch" required rows="3" placeholder="One line pitch: what does it do, for whom?"></textarea>
+<input id="rev" placeholder="Monthly revenue (optional, e.g. $120) — for verified badge">
+<input id="email" type="email" required placeholder="Your email">
+<button class="btn" style="border:0;cursor:pointer;width:100%">Submit free →</button>
+</form>
+<p style="color:#94a3b8">Submitting opens your email app addressed to hello@indiastoretech.com. We review every launch by hand, usually within 48 hours.</p>
+</div>
+<footer>LaunchBoard by <a href="/">IndiaStoreTech</a> · <a href="/games/">Games</a> · <a href="/forms.html">Form Builder</a> · <a href="/contact.html">Contact</a></footer>
+<script>
+const data=[
+{name:"AstraMind AI",cat:"App",icon:"🔮",pitch:"Cosmic guidance & 369 manifestation app with daily forecasts.",url:"https://astramind-ai-cosmic-guidance-369-manifestation.ai.studio/",rev:"New",verified:false},
+{name:"Jungle Grid: Rescue Dash",cat:"Game",icon:"🦁",pitch:"Predator vs Prey jungle puzzle — rescue the prey, block the predator.",url:"https://jungle-grid-rescue-dash.ai.studio/",rev:"New",verified:false},
+{name:"Coin Catch",cat:"Game",icon:"🪙",pitch:"Catch coins, dodge bombs. 60-second arcade fun in your browser.",url:"/games/coin-catch.html",rev:"New",verified:false},
+{name:"WhatsApp Form Builder",cat:"SaaS",icon:"📋",pitch:"Small shops make a free order form and take orders on WhatsApp.",url:"/forms.html",rev:"New",verified:false},
+{name:"Grandma Dot Saves",cat:"AI Tool",icon:"👵",pitch:"72 & rich by saving. Daily money tips from Grandma Dot.",url:"https://www.instagram.com/grandmadot.saves",rev:"New",verified:false},
+{name:"Closed Testing Playbook",cat:"E-book / Digital Product",icon:"📘",pitch:"Pass Google Play 14-day closed testing with 12 testers, step by step.",url:"https://shipguides.gumroad.com/l/google-play-closed-testing-playbook",rev:"$9 / sale",verified:true},
+];
+let cat="All";
+const cats=["All","App","Game","SaaS","AI Tool","E-book / Digital Product"];
+document.getElementById('filters').innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
+function render(){
+ document.querySelectorAll('.chip').forEach((el,i)=>el.classList.toggle('on',cats[i]==cat));
+ const q=document.getElementById('q').value.toLowerCase();
+ const list=data.filter(d=>(cat=="All"||d.cat==cat)&&(d.name+d.pitch).toLowerCase().includes(q));
+ document.getElementById('count').textContent=data.length;
+ document.getElementById('board').innerHTML=list.length?list.map(d=>`<div class="card"><div class="logo">${d.icon}</div><div style="flex:1;min-width:200px"><h3>${d.name} ${d.verified?'<span class="badge">✓ Revenue verified</span>':''}</h3><p>${d.pitch}</p><small>${d.cat}</small> · <a href="${d.url}" target="_blank" rel="noopener">Visit →</a></div><div class="rev"><b>${d.rev}</b><small>revenue</small></div></div>`).join(''):'<p>No launches found. Be the first to submit!</p>';
+}
+function sendForm(e){e.preventDefault();
+ const g=id=>document.getElementById(id).value;const body=encodeURIComponent(`Name: ${g('name')}\nURL: ${g('url')}\nCategory: ${g('cat')}\nPitch: ${g('pitch')}\nRevenue: ${g('rev')}\nEmail: ${g('email')}`);
+ location.href=`mailto:hello@indiastoretech.com?subject=${encodeURIComponent('LaunchBoard submission: '+g('name'))}&body=${body}`;}
+function cat2(){return document.getElementById('cat').value}
+render();
+</script></body></html>
