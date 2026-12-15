@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IndiaStoreTech — Tech Store Demo (Built with Google AI Studio)</title>
+<meta name="description" content="Sample tech store demo built with Google AI Studio by IndiaStoreTech. Sample products and USD prices.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#090d16;color:#e2e8f0}header{position:sticky;top:0;background:rgba(9,13,22,.9);backdrop-filter:blur(10px);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;z-index:5}a{color:#fb923c;text-decoration:none;font-weight:700}.hero{padding:56px 5% 30px;text-align:center;background:radial-gradient(600px 300px at 50% 0,#7c2d12,transparent)}h1{font-size:clamp(30px,5vw,52px);margin:8px 0}.hero p{color:#94a3b8;max-width:640px;margin:auto}.badge{display:inline-block;border:1px solid #f97316;color:#fdba74;padding:5px 12px;border-radius:99px;font-size:13px}.bar{padding:16px 5%;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}input{padding:11px 14px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;min-width:220px}.chip,button{cursor:pointer;border:1px solid #334155;background:#1e293b;color:#e2e8f0;padding:10px 14px;border-radius:10px}.chip.on,button:hover{background:#f97316;color:#fff;border-color:#f97316}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:10px 5% 40px}.card{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:18px}.vis{font-size:54px;text-align:center;padding:26px;background:linear-gradient(135deg,#1e293b,#431407);border-radius:12px}.brand{color:#fb923c;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.tag{color:#94a3b8;font-size:14px;min-height:42px}.row{display:flex;justify-content:space-between;align-items:center}.row strong{font-size:20px}footer{text-align:center;padding:34px 5%;color:#94a3b8;border-top:1px solid #1e293b}.cta{display:inline-block;background:#f97316;color:#fff;padding:13px 24px;border-radius:12px;margin:12px}#cart{position:fixed;right:16px;bottom:16px;background:#f97316;color:#fff;border:0;padding:14px 18px;border-radius:99px;font-weight:700;box-shadow:0 8px 30px #0008}</style></head><body>
+<header><a href="/">✦ IndiaStoreTech</a><nav><a href="/designs.html">Designs</a> &nbsp; <a href="/quote.html">Get a Quote</a></nav></header>
+<section class="hero"><span class="badge">Demo store · Built with Google AI Studio</span><h1>Premium Tech Store Demo</h1>
+<p>Smartphones, laptops, audio, smartwatches, gaming gear and accessories — a working storefront sample with search, category filters and a demo cart.</p>
+<a class="cta" href="/quote.html">I Want a Store Like This →</a></section>
+<div class="bar"><input id="q" placeholder="Search products…" oninput="search()"><button class="chip on" onclick="filterCat(this,'All')">All</button><button class="chip" onclick="filterCat(this,'Accessories')">Accessories</button><button class="chip" onclick="filterCat(this,'Audio')">Audio</button><button class="chip" onclick="filterCat(this,'Gaming')">Gaming</button><button class="chip" onclick="filterCat(this,'Laptops')">Laptops</button><button class="chip" onclick="filterCat(this,'Smartphones')">Smartphones</button><button class="chip" onclick="filterCat(this,'Smartwatches')">Smartwatches</button></div>
+<main class="grid" id="grid"><article class="card" data-cat="Smartphones" data-name="vajra x1 ultra 5g vajra mobile">
+<div class="vis">📱</div><p class="brand">Vajra Mobile · Smartphones</p>
+<h3>Vajra X1 Ultra 5G</h3><p class="tag">6.8&quot; LTPO AMOLED 120Hz · Snapdragon 8 Elite · 200MP Periscope</p>
+<div class="row"><strong>$1,084</strong><button onclick="addCart('Vajra X1 Ultra 5G',1084)">Add to Cart</button></div></article><article class="card" data-cat="Smartphones" data-name="kinetix fold z pro kinetix labs">
+<div class="vis">📱</div><p class="brand">Kinetix Labs · Smartphones</p>
+<h3>Kinetix Fold Z Pro</h3><p class="tag">7.9&quot; Foldable OLED Canvas · Zero-Gap Carbon Hinge · IPX8</p>
+<div class="row"><strong>$1,626</strong><button onclick="addCart('Kinetix Fold Z Pro',1626)">Add to Cart</button></div></article><article class="card" data-cat="Smartphones" data-name="suryatech pulse 5g suryatech">
+<div class="vis">📱</div><p class="brand">SuryaTech · Smartphones</p>
+<h3>SuryaTech Pulse 5G</h3><p class="tag">6.67&quot; 1.5K Flat AMOLED · Dimensity 8350 · 6,000mAh Endurance</p>
+<div class="row"><strong>$361</strong><button onclick="addCart('SuryaTech Pulse 5G',361)">Add to Cart</button></div></article><article class="card" data-cat="Smartphones" data-name="vajra air lite 5g vajra mobile">
+<div class="vis">📱</div><p class="brand">Vajra Mobile · Smartphones</p>
+<h3>Vajra Air Lite 5G</h3><p class="tag">7.1mm Ultra-Slim Glass · 50MP Portrait Engine · Stereo Dolby</p>
+<div class="row"><strong>$259</strong><button onclick="addCart('Vajra Air Lite 5G',259)">Add to Cart</button></div></article><article class="card" data-cat="Laptops" data-name="aetherbook pro 16 aether compute">
+<div class="vis">💻</div><p class="brand">Aether Compute · Laptops</p>
+<h3>AetherBook Pro 16</h3><p class="tag">16&quot; 3.2K 120Hz Tandem OLED · Core Ultra 9 · 32GB LPDDR5X</p>
+<div class="row"><strong>$1,807</strong><button onclick="addCart('AetherBook Pro 16',1807)">Add to Cart</button></div></article><article class="card" data-cat="Laptops" data-name="aether air 14 feather aether compute">
+<div class="vis">💻</div><p class="brand">Aether Compute · Laptops</p>
+<h3>Aether Air 14 Feather</h3><p class="tag">14&quot; 2.8K Anti-Glare · 980g Magnesium Alloy · 20Hr Battery</p>
+<div class="row"><strong>$952</strong><button onclick="addCart('Aether Air 14 Feather',952)">Add to Cart</button></div></article><article class="card" data-cat="Laptops" data-name="zetarig titan g16 zetarig">
+<div class="vis">💻</div><p class="brand">ZetaRig · Laptops</p>
+<h3>ZetaRig Titan G16</h3><p class="tag">16&quot; 240Hz QHD+ · RTX 4080 12GB · Liquid Metal Thermal Engine</p>
+<div class="row"><strong>$2,229</strong><button onclick="addCart('ZetaRig Titan G16',2229)">Add to Cart</button></div></article><article class="card" data-cat="Laptops" data-name="suryatech book 15 suryatech">
+<div class="vis">💻</div><p class="brand">SuryaTech · Laptops</p>
+<h3>SuryaTech Book 15</h3><p class="tag">15.6&quot; FHD IPS · Core i5 13th Gen · 16GB RAM · Metal Lid</p>
+<div class="row"><strong>$566</strong><button onclick="addCart('SuryaTech Book 15',566)">Add to Cart</button></div></article><article class="card" data-cat="Audio" data-name="navasound studio anc pro navasound">
+<div class="vis">🎧</div><p class="brand">NavaSound · Audio</p>
+<h3>NavaSound Studio ANC Pro</h3><p class="tag">48dB Hybrid ANC · 40mm Beryllium Drivers · 60Hr Playtime</p>
+<div class="row"><strong>$229</strong><button onclick="addCart('NavaSound Studio ANC Pro',229)">Add to Cart</button></div></article><article class="card" data-cat="Audio" data-name="navasound pods x3 ldac navasound">
+<div class="vis">🎧</div><p class="brand">NavaSound · Audio</p>
+<h3>NavaSound Pods X3 LDAC</h3><p class="tag">Dual Coaxial Drivers · 50dB Smart ANC · Wireless Charging Case</p>
+<div class="row"><strong>$84</strong><button onclick="addCart('NavaSound Pods X3 LDAC',84)">Add to Cart</button></div></article><article class="card" data-cat="Audio" data-name="navasound bar 500 atmos navasound">
+<div class="vis">🎧</div><p class="brand">NavaSound · Audio</p>
+<h3>NavaSound Bar 500 Atmos</h3><p class="tag">5.1.2ch Dolby Atmos · 420W RMS · Wireless 8&quot; Subwoofer</p>
+<div class="row"><strong>$325</strong><button onclick="addCart('NavaSound Bar 500 Atmos',325)">Add to Cart</button></div></article><article class="card" data-cat="Smartwatches" data-name="chronos apex titanium chronos india">
+<div class="vis">⌚</div><p class="brand">Chronos India · Smartwatches</p>
+<h3>Chronos Apex Titanium</h3><p class="tag">1.5&quot; Sapphire AMOLED · Dual-Band GPS · 14-Day Battery</p>
+<div class="row"><strong>$301</strong><button onclick="addCart('Chronos Apex Titanium',301)">Add to Cart</button></div></article><article class="card" data-cat="Smartwatches" data-name="chronos fit s2 amoled chronos india">
+<div class="vis">⌚</div><p class="brand">Chronos India · Smartwatches</p>
+<h3>Chronos Fit S2 AMOLED</h3><p class="tag">1.43&quot; 60Hz AMOLED · 150+ Sports Modes · UPI Tap &amp; Pay</p>
+<div class="row"><strong>$96</strong><button onclick="addCart('Chronos Fit S2 AMOLED',96)">Add to Cart</button></div></article><article class="card" data-cat="Smartwatches" data-name="kinetix chrono sport kinetix labs">
+<div class="vis">⌚</div><p class="brand">Kinetix Labs · Smartwatches</p>
+<h3>Kinetix Chrono Sport</h3><p class="tag">Square 1.96&quot; Curved AMOLED · Aluminum Frame · Alexa Built-in</p>
+<div class="row"><strong>$60</strong><button onclick="addCart('Kinetix Chrono Sport',60)">Add to Cart</button></div></article><article class="card" data-cat="Gaming" data-name="zetarig pocket x handheld zetarig">
+<div class="vis">🎮</div><p class="brand">ZetaRig · Gaming</p>
+<h3>ZetaRig Pocket X Handheld</h3><p class="tag">7&quot; 120Hz VRR Display · Ryzen Z1 Extreme · 80Wh Battery</p>
+<div class="row"><strong>$783</strong><button onclick="addCart('ZetaRig Pocket X Handheld',783)">Add to Cart</button></div></article><article class="card" data-cat="Gaming" data-name="zetarig k80 wireless tkl zetarig">
+<div class="vis">🎮</div><p class="brand">ZetaRig · Gaming</p>
+<h3>ZetaRig K80 Wireless TKL</h3><p class="tag">Gasket-Mount Aluminum · Hot-Swappable · 4000Hz Wireless</p>
+<div class="row"><strong>$114</strong><button onclick="addCart('ZetaRig K80 Wireless TKL',114)">Add to Cart</button></div></article><article class="card" data-cat="Gaming" data-name="zetarig feather 49g mouse zetarig">
+<div class="vis">🎮</div><p class="brand">ZetaRig · Gaming</p>
+<h3>ZetaRig Feather 49g Mouse</h3><p class="tag">49g Magnesium Shell · PAW3950 30K Sensor · 8K Dongle Included</p>
+<div class="row"><strong>$78</strong><button onclick="addCart('ZetaRig Feather 49g Mouse',78)">Add to Cart</button></div></article><article class="card" data-cat="Accessories" data-name="voltedge 140w gan station voltedge">
+<div class="vis">🔌</div><p class="brand">VoltEdge · Accessories</p>
+<h3>VoltEdge 140W GaN Station</h3><p class="tag">3× USB-C PD 3.1 + 1× USB-A · BIS Certified Indian Plug</p>
+<div class="row"><strong>$52</strong><button onclick="addCart('VoltEdge 140W GaN Station',52)">Add to Cart</button></div></article><article class="card" data-cat="Accessories" data-name="voltedge pulse 20,000mah pd voltedge">
+<div class="vis">🔌</div><p class="brand">VoltEdge · Accessories</p>
+<h3>VoltEdge Pulse 20,000mAh PD</h3><p class="tag">65W Laptop Charging · Smart OLED Wattage Screen · Airline Safe</p>
+<div class="row"><strong>$42</strong><button onclick="addCart('VoltEdge Pulse 20,000mAh PD',42)">Add to Cart</button></div></article><article class="card" data-cat="Accessories" data-name="kinetix blade 2tb external ssd kinetix labs">
+<div class="vis">🔌</div><p class="brand">Kinetix Labs · Accessories</p>
+<h3>Kinetix Blade 2TB External SSD</h3><p class="tag">USB 3.2 Gen 2×2 (2000MB/s) · IP65 Rugged Aluminum · ProRes Ready</p>
+<div class="row"><strong>$157</strong><button onclick="addCart('Kinetix Blade 2TB External SSD',157)">Add to Cart</button></div></article></main>
+<footer><p>Demo theme by IndiaStoreTech — sample products &amp; sample USD prices. Not a live shop; no orders are taken here.</p>
+<a class="cta" href="/quote.html">Get My Free Demo →</a><p><a href="/intelligence/index.html">More demos</a> · <a href="/">Home</a></p></footer>
+<button id="cart" onclick="showCart()">🛒 Cart (0)</button>
+<script>let cart=[],cat='All';function addCart(n,p){cart.push([n,p]);document.getElementById('cart').textContent='🛒 Cart ('+cart.length+') — $'+cart.reduce((s,i)=>s+i[1],0).toLocaleString()}
+function showCart(){alert(cart.length?cart.map(i=>i[0]+' — $'+i[1].toLocaleString()).join('\n')+'\n\nDemo cart only. Want this store for your business? Use Get a Quote.':'Cart is empty — add a sample product.')}
+function filterCat(el,c){cat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');apply()}
+function search(){apply()}function apply(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=(cat=='All'||c.dataset.cat==cat)&&c.dataset.name.includes(q)?'':'none')}</script>
+</body></html>
