@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Coin Catch — IndiaStoreTech Games</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}body{background:linear-gradient(180deg,#1a2a6c,#b21f1f,#fdbb2d);min-height:100vh;color:#fff;text-align:center;padding:12px;touch-action:none}
+h1{font-size:clamp(28px,6vw,44px)}p{opacity:.92;margin:6px}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}.pill{background:rgba(0,0,0,.35);padding:8px 16px;border-radius:999px;font-weight:700}
+canvas{background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.5);border-radius:18px;max-width:96vw;height:auto;display:block;margin:auto;touch-action:none}
+button{background:#fff;color:#b21f1f;border:0;padding:13px 28px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;margin:12px}
+</style></head><body>
+<h1>🪙 Coin Catch</h1><p>Move the basket with mouse or finger. Catch coins, avoid bombs! 60 seconds.</p>
+<div id="hud"><span class="pill">Score: <span id="score">0</span></span><span class="pill">Time: <span id="time">60</span>s</span><span class="pill">Best: <span id="best">0</span></span></div>
+<canvas id="c" width="480" height="560"></canvas><br><button id="btn">▶ Start</button>
+<script>
+// CrazyGames SDK placeholder: initialize CrazyGames SDK here after approval, e.g. window.CrazyGames.SDK.init()
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let basket=210,items=[],score=0,time=60,playing=false,last=0,spawn=0,best=+localStorage.getItem('coinBest')||0;
+document.getElementById('best').textContent=best;
+function move(e){const r=cv.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX);basket=Math.max(0,Math.min(400,(cx-r.left)/r.width*480-40));}
+cv.addEventListener('mousemove',move);cv.addEventListener('touchmove',e=>{e.preventDefault();move(e)},{passive:false});
+function draw(){x.clearRect(0,0,480,560);
+ // basket
+ x.font='54px serif';x.textAlign='center';x.fillText('🧺',basket+40,545);
+ items.forEach(i=>{x.font=i.r+'px serif';x.fillText(i.bomb?'💣':'🪙',i.x,i.y);});
+ if(!playing){x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,0,480,560);x.fillStyle='#fff';x.font='bold 30px system-ui';x.fillText(score?'Game Over! Score '+score:'Ready?',240,280);}
+}
+function loop(t){if(!playing)return;const dt=Math.min(50,t-last);last=t;spawn-=dt;
+ if(spawn<=0){spawn=650-Math.min(350,(60-time)*6);items.push({x:30+Math.random()*420,y:-20,v:2.2+Math.random()*2.4+(60-time)*.035,bomb:Math.random()<.16,r:34+Math.random()*10});}
+ items=items.filter(i=>{i.y+=i.v*dt/16;
+  if(i.y>505&&i.y<545&&i.x>basket&&i.x<basket+80){score+=i.bomb?-15:10;if(score<0)score=0;document.getElementById('score').textContent=score;return false;}
+  return i.y<580;});
+ draw();requestAnimationFrame(loop);}
+let timer;
+document.getElementById('btn').onclick=()=>{score=0;time=60;items=[];playing=true;last=performance.now();
+ document.getElementById('score').textContent=0;document.getElementById('time').textContent=60;
+ document.getElementById('btn').textContent='↻ Restart';clearInterval(timer);
+ timer=setInterval(()=>{time--;document.getElementById('time').textContent=time;
+  if(time<=0){playing=false;clearInterval(timer);if(score>best){best=score;localStorage.setItem('coinBest',best);document.getElementById('best').textContent=best;}draw();}},1000);
+ requestAnimationFrame(loop);};
+draw();
+</script></body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Match — IndiaStoreTech Games</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}body{background:#111827;color:#fff;min-height:100vh;text-align:center;padding:16px}
+h1{font-size:clamp(28px,6vw,44px)}p{opacity:.9;margin:8px}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px}.pill{background:#1f2937;padding:8px 16px;border-radius:999px;font-weight:700}
+#word{font-size:clamp(52px,14vw,96px);font-weight:900;letter-spacing:2px;margin:28px 0;min-height:110px}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:auto}
+.opt{border:0;border-radius:16px;padding:20px;font-size:20px;font-weight:800;color:#fff;cursor:pointer}
+.opt:active{transform:scale(.97)}button.main{background:#fff;color:#111;border:0;padding:13px 28px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;margin:16px}
+#msg{font-size:20px;font-weight:700;min-height:28px}
+</style></head><body>
+<h1>🎨 Color Match</h1><p>Tap the <b>INK color</b> of the word — not what the word says! 45 seconds.</p>
+<div id="hud"><span class="pill">Score: <span id="score">0</span></span><span class="pill">Time: <span id="time">45</span>s</span><span class="pill">Streak: <span id="streak">0</span>🔥</span></div>
+<div id="word">READY?</div><div id="msg"></div><div id="opts"></div>
+<button class="main" id="btn">▶ Start</button>
+<script>
+// CrazyGames SDK placeholder: initialize CrazyGames SDK here after approval, e.g. window.CrazyGames.SDK.init()
+const COLORS=[['RED','#ef4444'],['BLUE','#3b82f6'],['GREEN','#22c55e'],['YELLOW','#eab308'],['PURPLE','#a855f7'],['ORANGE','#f97316']];
+let score=0,time=45,streak=0,playing=false,answer=null,timer;
+const $=id=>document.getElementById(id);
+function round(){let word=COLORS[Math.floor(Math.random()*6)];answer=COLORS[Math.floor(Math.random()*6)];
+ $('word').textContent=word[0];$('word').style.color=answer[1];
+ let opts=[answer];while(opts.length<4){let c=COLORS[Math.floor(Math.random()*6)];if(!opts.includes(c))opts.push(c);}
+ opts.sort(()=>Math.random()-.5);$('opts').innerHTML='';
+ opts.forEach(c=>{let b=document.createElement('button');b.className='opt';b.textContent=c[0];b.style.background=c[1];
+  b.onclick=()=>{if(!playing)return;
+   if(c===answer){streak++;score+=10+Math.min(20,streak*2);$('msg').textContent='✅ Correct!';}
+   else{streak=0;score=Math.max(0,score-5);$('msg').textContent='❌ It was '+answer[0];}
+   $('score').textContent=score;$('streak').textContent=streak;round();};
+  $('opts').appendChild(b);});}
+$('btn').onclick=()=>{score=0;time=45;streak=0;playing=true;$('score').textContent=0;$('time').textContent=45;$('streak').textContent=0;$('msg').textContent='';$('btn').textContent='↻ Restart';round();
+ clearInterval(timer);timer=setInterval(()=>{time--;$('time').textContent=time;
+  if(time<=0){playing=false;clearInterval(timer);$('word').textContent='DONE!';$('word').style.color='#fff';$('msg').textContent='Final score: '+score;$('opts').innerHTML='';}},1000);};
+</script></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Bubble Pop — IndiaStoreTech Games</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}body{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;min-height:100vh;text-align:center;padding:12px;touch-action:manipulation}
+h1{font-size:clamp(28px,6vw,44px)}p{opacity:.92;margin:6px}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}.pill{background:rgba(0,0,0,.3);padding:8px 16px;border-radius:999px;font-weight:700}
+#arena{position:relative;width:min(94vw,520px);height:min(62vh,520px);margin:auto;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.5);border-radius:20px;overflow:hidden}
+.bubble{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.85);cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+button.main{background:#fff;color:#0369a1;border:0;padding:13px 28px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;margin:14px}
+#msg{font-size:20px;font-weight:800;min-height:28px}
+</style></head><body>
+<h1>🫧 Bubble Pop</h1><p>Pop bubbles before they float away! Golden = 25 points. 45 seconds.</p>
+<div id="hud"><span class="pill">Score: <span id="score">0</span></span><span class="pill">Time: <span id="time">45</span>s</span><span class="pill">Popped: <span id="popped">0</span></span></div>
+<div id="arena"></div><div id="msg"></div><button class="main" id="btn">▶ Start</button>
+<script>
+// CrazyGames SDK placeholder: initialize CrazyGames SDK here after approval, e.g. window.CrazyGames.SDK.init()
+const arena=document.getElementById('arena'),$=id=>document.getElementById(id);
+const HUES=[200,160,280,330,20,120];
+let score=0,popped=0,time=45,playing=false,spawnId,timer;
+function bubble(){if(!playing)return;let gold=Math.random()<.12,size=gold?54:44+Math.random()*44;
+ let b=document.createElement('div');b.className='bubble';b.textContent=gold?'★':'';
+ let hue=gold?45:HUES[Math.floor(Math.random()*HUES.length)];
+ b.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(Math.random()*85)+'%;bottom:-70px;font-size:24px;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),hsla('+hue+',90%,60%,.55) 55%,hsla('+hue+',90%,45%,.8))';
+ arena.appendChild(b);
+ let dur=2600+Math.random()*1800-(45-time)*22;if(dur<1200)dur=1200;
+ let anim=b.animate([{transform:'translateY(0)'},{transform:'translateY(-'+(arena.clientHeight+120)+'px)'}],{duration:dur,easing:'linear'});
+ anim.onfinish=()=>b.remove();
+ b.onpointerdown=e=>{e.preventDefault();if(!playing)return;score+=gold?25:10;popped++;
+  $('score').textContent=score;$('popped').textContent=popped;b.textContent='💥';b.style.background='transparent';b.style.border='none';
+  setTimeout(()=>b.remove(),120);};}
+$('btn').onclick=()=>{score=0;popped=0;time=45;playing=true;arena.innerHTML='';
+ $('score').textContent=0;$('popped').textContent=0;$('time').textContent=45;$('msg').textContent='';$('btn').textContent='↻ Restart';
+ clearInterval(spawnId);clearInterval(timer);bubble();bubble();
+ spawnId=setInterval(bubble,620);
+ timer=setInterval(()=>{time--;$('time').textContent=time;
+  if(time<=0){playing=false;clearInterval(spawnId);clearInterval(timer);arena.innerHTML='';
+   $('msg').textContent='🎉 Time up! Score '+score+' · Popped '+popped;}},1000);};
+</script></body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Cards — IndiaStoreTech Games</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}body{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;min-height:100vh;text-align:center;padding:14px}
+h1{font-size:clamp(28px,6vw,44px)}p{opacity:.92;margin:6px}
+#hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px}.pill{background:rgba(0,0,0,.3);padding:8px 16px;border-radius:999px;font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:480px;margin:auto}
+.card{aspect-ratio:1;border:0;border-radius:16px;font-size:clamp(30px,9vw,48px);background:#f0fdfa;cursor:pointer;transition:transform .2s}
+.card.down{background:#14b8a6;color:#fff}.card.matched{background:#fde68a;cursor:default}.card:active{transform:scale(.95)}
+button.main{background:#fff;color:#0f766e;border:0;padding:13px 28px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;margin:16px}
+#msg{font-size:20px;font-weight:800;min-height:28px}
+</style></head><body>
+<h1>🧠 Memory Cards</h1><p>Flip cards and match all 8 pairs. Fewer moves = better!</p>
+<div id="hud"><span class="pill">Moves: <span id="moves">0</span></span><span class="pill">Time: <span id="time">0</span>s</span><span class="pill">Pairs: <span id="pairs">0</span>/8</span></div>
+<div id="grid"></div><div id="msg"></div><button class="main" id="btn">▶ Start</button>
+<script>
+// CrazyGames SDK placeholder: initialize CrazyGames SDK here after approval, e.g. window.CrazyGames.SDK.init()
+const EMOJI=['🦁','🐼','🦊','🐸','🦉','🐙','🦋','🐢'];
+let open=[],matched=0,moves=0,time=0,timer=null,lock=false;
+const $=id=>document.getElementById(id);
+function start(){let deck=[...EMOJI,...EMOJI].sort(()=>Math.random()-.5);
+ open=[];matched=0;moves=0;time=0;lock=false;
+ $('moves').textContent=0;$('time').textContent=0;$('pairs').textContent=0;$('msg').textContent='';$('btn').textContent='↻ Restart';
+ $('grid').innerHTML='';clearInterval(timer);
+ timer=setInterval(()=>{time++;$('time').textContent=time;},1000);
+ deck.forEach(e=>{let b=document.createElement('button');b.className='card down';b.textContent='?';b.dataset.e=e;
+  b.onclick=()=>{if(lock||!b.classList.contains('down'))return;
+   b.classList.remove('down');b.textContent=e;open.push(b);
+   if(open.length===2){moves++;$('moves').textContent=moves;lock=true;
+    if(open[0].dataset.e===open[1].dataset.e){open.forEach(c=>c.classList.add('matched'));matched++;$('pairs').textContent=matched;open=[];lock=false;
+     if(matched===8){clearInterval(timer);$('msg').textContent='🎉 You win! '+moves+' moves in '+time+'s';}}
+    else setTimeout(()=>{open.forEach(c=>{c.classList.add('down');c.textContent='?';});open=[];lock=false;},750);}};
+  $('grid').appendChild(b);});}
+$('btn').onclick=start;start();
+</script></body></html>
