@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunbeam Cafe 3D Demo — IndiaStoreTech</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+  <meta name="description" content="Sample 3D website demo by IndiaStoreTech for cafes, salons and shops. Free demo first, websites from $49. Email hello@indiastoretech.com" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    body {
+      --bg: #17100c;
+      --surface: #241913;
+      --surface-2: #302119;
+      --text: #fff7ed;
+      --muted: #dec7b2;
+      --accent: #f59e0b;
+      --border: rgba(255, 237, 213, 0.14);
+    }
+    .topbar { background: rgba(23, 16, 12, 0.85); }
+    .hero {
+      padding: 52px 0 36px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.12; margin: 12px 0; }
+    .hero p { color: var(--muted); margin-bottom: 20px; }
+    #cafe-canvas {
+      width: 100%;
+      height: 340px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top, #462c1c, #17100c 72%);
+      display: block;
+    }
+    .section { padding: 36px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .menu-grid, .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-weight: 700; }
+    .price { color: #fbbf24; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      width: min(440px, 100%);
+    }
+    .field { margin-top: 12px; display: grid; gap: 6px; font-size: 0.88rem; }
+    .field input, .field select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    @media (max-width: 860px) {
+      .hero, .menu-grid, .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">IndiaStoreTech <span>/ Sunbeam Cafe 3D</span></a>
+      <nav class="nav-links">
+        <a class="pill" href="../index.html">Showcase Hub</a>
+        <a class="pill active" href="index.html">Cafe 3D</a>
+        <a class="pill" href="../salon-3d/index.html">Salon 3D</a>
+        <a class="pill" href="../shop-3d/index.html">Shop 3D</a>
+      </nav>
+    </div>
+  </header>
+  <div style="background:#facc15;color:#111;text-align:center;padding:10px 16px;font-weight:700;font-size:.92rem">Sample demo by IndiaStoreTech — sample business, menu, services, products and USD prices. Want a website like this? Free demo first, from $49 — email <a href="mailto:hello@indiastoretech.com?subject=Free%203D%20Website%20Demo" style="color:#111;text-decoration:underline">hello@indiastoretech.com</a></div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="pill">Sample Cafe Demo · Three.js + GSAP</span>
+        <h1>Golden Morning Brews & Warm Bakery Moments</h1>
+        <p>Sun-drenched espresso pours, flaky croissants, and effortless table bookings—built as a 3D interactive cafe demo by IndiaStoreTech.</p>
+        <div class="nav-links">
+          <button class="btn btn-primary" id="open-booking">Book a Table</button>
+          <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=Cafe%203D%20Website%20Enquiry&body=Hi%20Sunbeam%20Cafe%2C%20I%20would%20like%20to%20place%20an%20order.">Order by Email</a>
+        </div>
+      </div>
+      <canvas id="cafe-canvas"></canvas>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Interactive Menu</h2>
+        <div class="filter-row" id="menu-filters">
+          <button class="pill active" data-cat="all">All</button>
+          <button class="pill" data-cat="coffee">Signature Coffees</button>
+          <button class="pill" data-cat="bakery">Bakery</button>
+          <button class="pill" data-cat="combos">Combos</button>
+        </div>
+      </div>
+      <div class="menu-grid" id="menu-list"></div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid">
+        <div class="card">
+          <h3>Sample Guest Review (Demo)</h3>
+          <p style="margin-top:8px;">“Best sunlit pour-over corner in town. Smooth menu and instant table booking.” — <strong>Sample guest (demo content)</strong></p>
+        </div>
+        <div class="card">
+          <h3>Location & Hours</h3>
+          <p style="margin-top:8px;">Sample location • Open Daily 7:30 AM – 10:30 PM</p>
+        </div>
+        <div class="card">
+          <h3>Built by IndiaStoreTech</h3>
+          <p style="margin-top:8px;">Want this 3D cafe experience for your brand? WhatsApp ordering can be connected to your own number.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h3>Built by IndiaStoreTech — Get Your 3D Website</h3>
+        <p>Custom 3D menu showcases, table reservations, and email/WhatsApp order flows for cafes and restaurants. Free demo first, websites from $49.</p>
+      </div>
+      <div class="nav-links">
+        <a class="btn btn-primary" href="../index.html">Compare All 3 Demos</a>
+        <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=Cafe%203D%20Website%20Enquiry&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%203D%20Cafe%20website.">Get Your 3D Website</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="booking-modal">
+    <div class="modal">
+      <h3>Reserve a Sunbeam Table</h3>
+      <form id="booking-form">
+        <div class="field"><label>Your Name</label><input type="text" id="b-name" required placeholder="Your name" /></div>
+        <div class="field"><label>Guests</label><select id="b-guests"><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option></select></div>
+        <div class="field"><label>Preferred Time</label><input type="time" id="b-time" value="09:30" required /></div>
+        <div class="nav-links" style="margin-top:16px;">
+          <button type="submit" class="btn btn-primary">Confirm by Email</button>
+          <button type="button" class="btn btn-ghost" id="close-booking">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <span>Sunbeam Cafe 3D Demo · IndiaStoreTech</span>
+    <span><a href="https://indiastoretech.com/">indiastoretech.com</a> · <a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    const items = [
+      { name: "Sunbeam Honey Latte", cat: "coffee", price: "$4.50", desc: "Double espresso, wildflower honey, and velvety steamed milk." },
+      { name: "Cold Brew Citrus Tonic", cat: "coffee", price: "$4.90", desc: "Slow-steeped arabica over orange peel tonic and ice." },
+      { name: "Almond Croissant", cat: "bakery", price: "$3.90", desc: "Crisp laminated pastry filled with roasted almond frangipane." },
+      { name: "Sourdough Toast & Berry Compote", cat: "bakery", price: "$4.20", desc: "Cultured butter, toasted country sourdough, and warm berries." },
+      { name: "Morning Sunshine Combo", cat: "combos", price: "$7.90", desc: "Any signature coffee + almond croissant or sourdough plate." },
+      { name: "Workday Duo Box", cat: "combos", price: "$12.90", desc: "Two brews + two bakery picks for smooth morning sessions." }
+    ];
+
+    const menuEl = document.getElementById("menu-list");
+    function renderMenu(cat) {
+      menuEl.innerHTML = items
+        .filter((item) => cat === "all" || item.cat === cat)
+        .map((item) => `<article class="card"><div class="card-top"><span>${item.name}</span><span class="price">${item.price}</span></div><p>${item.desc}</p></article>`)
+        .join("");
+      gsap.from("#menu-list .card", { y: 14, opacity: 0, duration: 0.35, stagger: 0.06, clearProps: "all" });
+    }
+    renderMenu("all");
+
+    document.querySelectorAll("#menu-filters .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#menu-filters .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.cat);
+      });
+    });
+
+    const modal = document.getElementById("booking-modal");
+    document.getElementById("open-booking").onclick = () => modal.classList.add("open");
+    document.getElementById("close-booking").onclick = () => modal.classList.remove("open");
+    document.getElementById("booking-form").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("b-name").value;
+      const guests = document.getElementById("b-guests").value;
+      const time = document.getElementById("b-time").value;
+      const text = encodeURIComponent(`Hi Sunbeam Cafe, I'd like to book a table for ${guests} at ${time} under ${name}.`);
+      window.location.href = `mailto:hello@indiastoretech.com?subject=${encodeURIComponent("Cafe Table Booking (Demo)")}&body=${text}`;
+      modal.classList.remove("open");
+    };
+
+    (function () {
+      const canvas = document.getElementById("cafe-canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / 340, 0.1, 100);
+      camera.position.set(0, 1.1, 4.6);
+
+      scene.add(new THREE.AmbientLight(0xffedd5, 0.9));
+      const sun = new THREE.DirectionalLight(0xfbbf24, 1.8);
+      sun.position.set(3, 5, 3);
+      scene.add(sun);
+
+      const cupGroup = new THREE.Group();
+      const cup = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.95, 0.72, 1.25, 36),
+        new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.25 })
+      );
+      const crema = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.88, 0.88, 0.08, 32),
+        new THREE.MeshStandardMaterial({ color: 0x6f3b1e, roughness: 0.45 })
+      );
+      crema.position.y = 0.6;
+      const handle = new THREE.Mesh(
+        new THREE.TorusGeometry(0.36, 0.08, 16, 32, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.25 })
+      );
+      handle.position.set(0.92, 0.05, 0);
+      handle.rotation.z = -Math.PI / 2;
+      cupGroup.add(cup, crema, handle);
+      scene.add(cupGroup);
+
+      const beans = [];
+      const beanGeo = new THREE.SphereGeometry(0.11, 14, 14);
+      beanGeo.scale(1.3, 0.7, 0.9);
+      const beanMat = new THREE.MeshStandardMaterial({ color: 0x3b1e10, roughness: 0.5 });
+      for (let i = 0; i < 14; i++) {
+        const b = new THREE.Mesh(beanGeo, beanMat);
+        const angle = (i / 14) * Math.PI * 2;
+        b.position.set(Math.cos(angle) * 1.75, (i % 3 - 1) * 0.35, Math.sin(angle) * 1.75);
+        scene.add(b);
+        beans.push({ mesh: b, angle });
+      }
+
+      let mx = 0, my = 0, scrollFactor = 0;
+      window.addEventListener("mousemove", (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 1.2;
+        my = (e.clientY / window.innerHeight - 0.5) * 0.7;
+      });
+      window.addEventListener("scroll", () => {
+        scrollFactor = Math.min(window.scrollY / 600, 1);
+      });
+
+      function resize() {
+        const w = canvas.clientWidth || 460;
+        renderer.setSize(w, 340, false);
+        camera.aspect = w / 340;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function tick() {
+        requestAnimationFrame(tick);
+        cupGroup.rotation.y += 0.007 + (mx - cupGroup.rotation.y) * 0.04;
+        cupGroup.rotation.x = 0.18 + my * 0.35 + scrollFactor * 0.25;
+        beans.forEach((item, idx) => {
+          item.angle += 0.008;
+          item.mesh.position.x = Math.cos(item.angle) * 1.75;
+          item.mesh.position.z = Math.sin(item.angle) * 1.75;
+          item.mesh.position.y += Math.sin(Date.now() * 0.003 + idx) * 0.002;
+        });
+        renderer.render(scene, camera);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>

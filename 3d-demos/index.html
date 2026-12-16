@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndiaStoreTech — 3D Animated Website Demos (Cafe, Salon, Shop)</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
+  <meta name="description" content="Sample 3D website demo by IndiaStoreTech for cafes, salons and shops. Free demo first, websites from $49. Email hello@indiastoretech.com" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .hero {
+      padding: 64px 0 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    #hub-canvas {
+      width: 100%;
+      height: 310px;
+      border-radius: 14px;
+      display: block;
+      background: #090b10;
+    }
+    .stage-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .demo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+    .demo-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+    .demo-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .feature-list {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: #d7dce8;
+    }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .demos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">IndiaStoreTech <span>3D Demos</span></a>
+      <nav class="nav-links">
+        <a class="pill active" href="index.html">All Demos</a>
+        <a class="pill" href="cafe-3d/index.html">Sunbeam Cafe 3D</a>
+        <a class="pill" href="salon-3d/index.html">Salon de Tsubaki 3D</a>
+        <a class="pill" href="shop-3d/index.html">Retail Shop 3D</a>
+      </nav>
+    </div>
+  </header>
+  <div style="background:#facc15;color:#111;text-align:center;padding:10px 16px;font-weight:700;font-size:.92rem">Sample demo by IndiaStoreTech — sample business, menu, services, products and USD prices. Want a website like this? Free demo first, from $49 — email <a href="mailto:hello@indiastoretech.com?subject=Free%203D%20Website%20Demo" style="color:#111;text-decoration:underline">hello@indiastoretech.com</a></div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Built by IndiaStoreTech · indiastoretech.com</span>
+        <h1>3D Website Demos for Cafes, Salons & Shops</h1>
+        <p>
+          Explore standalone Three.js and GSAP-animated web demos tailored for local businesses and modern brands.
+          Switch between Cafe, Luxury Salon, and Retail Shop in one click, test interactive flows, and launch with email and WhatsApp-ready order flows.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="cafe-3d/index.html">Launch Cafe 3D</a>
+          <a class="btn btn-ghost" href="salon-3d/index.html">Launch Salon 3D</a>
+          <a class="btn btn-ghost" href="shop-3d/index.html">Launch Shop 3D</a>
+        </div>
+      </div>
+      <div class="stage-card">
+        <canvas id="hub-canvas"></canvas>
+        <div class="stage-caption">
+          <span>Interactive Three.js Showcase Hub</span>
+          <span>Move cursor to orbit</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="demos-grid">
+      <article class="demo-card">
+        <div>
+          <div class="tag">Cafe & Bakery · Sunbeam Style</div>
+          <h2>Sunbeam Cafe 3D</h2>
+          <p>Warm sunlit espresso aesthetic with a 3D coffee & roasted bean scene, menu filters, table booking modal, and WhatsApp ordering.</p>
+          <ul class="feature-list">
+            <li>• Interactive 3D coffee cup & floating beans</li>
+            <li>• Filterable menu + Table reservation modal</li>
+            <li>• Sample review, hours & email order flow</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="cafe-3d/index.html">Open Cafe Demo</a>
+          <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=Cafe%203D%20Website%20Enquiry&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%20Cafe%203D%20website%20like%20Sunbeam%20Cafe.">Email Us</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div>
+          <div class="tag">Luxury Studio · Salon de Tsubaki Style</div>
+          <h2>Salon de Tsubaki 3D</h2>
+          <p>Editorial beauty & spa showcase with floating 3D forms, service pricing, Before/After lookbook slider, stylists, and booking form.</p>
+          <ul class="feature-list">
+            <li>• Floating 3D studio sculpture & glow</li>
+            <li>• Hair, Bridal & Spa packages + Lookbook</li>
+            <li>• Instant email appointment booking</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="salon-3d/index.html">Open Salon Demo</a>
+          <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=Salon%203D%20Website%20Enquiry&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%20Luxury%20Salon%203D%20website.">Email Us</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div>
+          <div class="tag">D2C & Retail · 3D Product Podium</div>
+          <h2>Modern Retail Shop 3D</h2>
+          <p>Interactive 3D product podium with colorway and lighting switches, quick-view modal, cart drawer, and checkout.</p>
+          <ul class="feature-list">
+            <li>• 360° rotating podium + color/light modes</li>
+            <li>• Quick-view modal + slide-over cart drawer</li>
+            <li>• Cart drawer + email checkout flow</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="shop-3d/index.html">Open Shop Demo</a>
+          <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=Shop%203D%20Website%20Enquiry&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%20Retail%20Shop%203D%20website.">Email Us</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h3>Built by IndiaStoreTech — Get Your 3D Website</h3>
+        <p>Custom 3D landing pages, menus, bookings, and email/WhatsApp order flows for cafes, salons, shops, and startups. Free demo first, websites from $49.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://indiastoretech.com/" target="_blank" rel="noopener">Visit IndiaStoreTech</a>
+        <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=Free%20Quote%20%E2%80%94%203D%20Website&body=Hi%20IndiaStoreTech%2C%20I%20would%20like%20a%20quote%20for%20a%203D%20website.">Get Free Quote by Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>© 2026 IndiaStoreTech (indiastoretech.com)</span>
+    <span><a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById("hub-canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / 310, 0.1, 100);
+      camera.position.set(0, 0.6, 5.2);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+      const keyLight = new THREE.DirectionalLight(0xfbbf24, 1.5);
+      keyLight.position.set(3, 4, 4);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.1);
+      rimLight.position.set(-3, -2, 3);
+      scene.add(rimLight);
+
+      const group = new THREE.Group();
+      const core = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(0.95, 0.28, 120, 20),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.28, metalness: 0.65 })
+      );
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.75, 0.035, 16, 100),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.5 })
+      );
+      ring.rotation.x = Math.PI / 3;
+      group.add(core, ring);
+      scene.add(group);
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener("mousemove", (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 1.0;
+      });
+
+      function resize() {
+        const w = canvas.clientWidth || 480;
+        const h = 310;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        core.rotation.y += 0.008;
+        core.rotation.x += 0.004;
+        ring.rotation.z -= 0.005;
+        group.rotation.y += (mouseX - group.rotation.y) * 0.05;
+        group.rotation.x += (mouseY - group.rotation.x) * 0.05;
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+  </script>
+</body>
+</html>
