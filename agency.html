@@ -19,11 +19,11 @@ select,label{display:block;margin:12px auto;max-width:420px}select{width:100%;pa
 <a class="btn" href="/quote.html">Start Your Project</a><a class="btn btn2" href="/designs.html">Explore Our Work</a>
 <p style="color:#94a3b8">Free demo before you pay · hello@indiastoretech.com</p></section>
 <h2 id="services">What We Create</h2><div class="grid">
-<div class="tile"><h3>🌐 Premium Websites</h3><p>Business, portfolio, e-commerce. 2D fast or 3D premium.</p><div class="price">from ₹4,999</div><a href="/designs.html">See demos →</a></div>
-<div class="tile"><h3>🤖 AI Applications</h3><p>Chatbots, sales agents, booking and lead agents.</p><div class="price">from ₹9,999</div><a href="/ai/chatbot.html">Try AI demo →</a></div>
-<div class="tile"><h3>📱 Mobile Apps</h3><p>Android apps, games, business apps.</p><div class="price">from ₹29,999</div><a href="/apps.html">App samples →</a></div>
-<div class="tile"><h3>💻 Web Apps & SaaS</h3><p>CRM, booking, billing, dashboards.</p><div class="price">from ₹24,999</div><a href="/webapp/crm.html">CRM demo →</a></div>
-<div class="tile"><h3>🎨 3D Experience</h3><p>Interactive showrooms that impress customers.</p><div class="price">from ₹39,999</div><a href="/3d.html">See 3D →</a></div>
+<div class="tile"><h3>🌐 Premium Websites</h3><p>Business, portfolio, e-commerce. 2D fast or 3D premium.</p><div class="price">from ₹4,999 / $59</div><a href="/designs.html">See demos →</a></div>
+<div class="tile"><h3>🤖 AI Applications</h3><p>Chatbots, sales agents, booking and lead agents.</p><div class="price">from ₹9,999 / $119</div><a href="/ai/chatbot.html">Try AI demo →</a></div>
+<div class="tile"><h3>📱 Mobile Apps</h3><p>Android apps, games, business apps.</p><div class="price">from ₹29,999 / $349</div><a href="/apps.html">App samples →</a></div>
+<div class="tile"><h3>💻 Web Apps & SaaS</h3><p>CRM, booking, billing, dashboards.</p><div class="price">from ₹24,999 / $299</div><a href="/webapp/crm.html">CRM demo →</a></div>
+<div class="tile"><h3>🎨 3D Experience</h3><p>Interactive showrooms that impress customers.</p><div class="price">from ₹39,999 / $469</div><a href="/3d.html">See 3D →</a></div>
 <div class="tile"><h3>📚 Digital Products</h3><p>E-books, planners, templates, bundles.</p><div class="price">from $4.99</div><a href="/">Shop →</a></div>
 </div>
 <h2>Selected Missions</h2><div class="grid">
@@ -43,12 +43,12 @@ select,label{display:block;margin:12px auto;max-width:420px}select{width:100%;pa
 <h2>Project Cost Calculator</h2><div class="tile" style="max-width:640px;margin:auto">
 <label>Project type<select id="pt"><option value="4999">Business Website</option><option value="29999">E-commerce Website</option><option value="24999">SaaS Platform</option><option value="9999">AI Application</option><option value="29999">Mobile App</option></select></label>
 <label>Extra<select id="ex"><option value="0">None</option><option value="9999">3D Animations</option><option value="4999">Payment Integration</option><option value="9999">AI Integration</option></select></label>
-<p style="text-align:center;font-size:28px">Estimated: <b id="est" style="color:#4ade80">₹4,999+</b></p>
+<p style="text-align:center;font-size:28px">Estimated: <b id="est" style="color:#4ade80">₹4,999+ / $59+</b></p>
 <p style="text-align:center"><a class="btn" href="/quote.html">Get a Detailed Proposal</a></p></div>
 <section class="hero"><h2>Your Next Big Idea Deserves More Than an Ordinary Website.</h2>
 <a class="btn" href="/quote.html">Launch Your Project</a></section>
 <footer>IndiaStoreTech — Designed to go beyond ordinary.<br>hello@indiastoretech.com · <a href="/privacy.html" style="color:#94a3b8">Privacy</a></footer>
 <script>
 document.addEventListener('mousemove',e=>{let x=(e.clientX/innerWidth-.5)*24,y=(e.clientY/innerHeight-.5)*24;orb.style.transform=`translate(${x}px,${y}px)`});
-function calc(){est.textContent='₹'+(Number(pt.value)+Number(ex.value)).toLocaleString('en-IN')+'+'}pt.onchange=ex.onchange=calc;
+function calc(){let t=Number(pt.value)+Number(ex.value);est.textContent='₹'+t.toLocaleString('en-IN')+'+ / $'+Math.round(t/85)+'+'}pt.onchange=ex.onchange=calc;
 </script><div style="background:#000;color:#fff;text-align:center;padding:30px"><a href="/3d-intelligence.html" style="color:#ffd400;font-size:22px;font-weight:bold">✨ See Our New 3D Website</a> &nbsp; <a href="/3d-claude.html" style="color:#fff">3D Demo 2</a> &nbsp; <a href="/invoice.html" style="color:#fff">Free Invoice Tool</a></div></body></html>
