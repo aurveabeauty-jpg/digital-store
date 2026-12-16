@@ -5,8 +5,7 @@
 /* TODO: replace with the real WhatsApp business number (country code + number, no "+") */
 export const IST_PHONE = '919876543210';
 
-export const WA = (text = '') =>
-  `mailto:hello@indiastoretech.com?subject=${encodeURIComponent('3D Demo Website')}&body=${encodeURIComponent(text)}`;
+export const WA = (text = '') => 'https://indiastoretech.com/quote.html';
 
 export const MSG_IST =
   'Hi IndiaStoreTech! I saw the Kinetiq 3D shop demo and I want a 3D website like this for my store.';

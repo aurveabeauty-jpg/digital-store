@@ -19,7 +19,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const formatINR = (n) => '₹' + Number(n).toLocaleString('en-IN');
-const waLink = (phone, text) => `mailto:hello@indiastoretech.com?subject=${encodeURIComponent('3D Demo Website')}&body=${encodeURIComponent(text)}`;
+const waLink = (phone, text) => 'https://indiastoretech.com/quote.html';
 
 /* =========================================================================
    MENU DATA

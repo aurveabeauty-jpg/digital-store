@@ -5,7 +5,7 @@
 /* Replace the placeholder with the salon's WhatsApp number.
    Format: country code + number, digits only (no +, spaces or dashes). */
 export const IST_PHONE = '919876543210'; // TODO: replace with real WhatsApp number
-export const WA = (text) => `mailto:hello@indiastoretech.com?subject=${encodeURIComponent('3D Demo Website')}&body=${encodeURIComponent(text)}`;
+export const WA = (text) => 'https://indiastoretech.com/quote.html';
 export const MSG_IST = 'Hi IndiaStoreTech, I want a website like Lumière Atelier';
 export const MSG_GENERAL = "Hi Lumière Atelier! I'd like to know more about your services and book an appointment.";
 
