@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modern Retail Shop 3D Demo — IndiaStoreTech</title>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
-  <meta name="description" content="Sample 3D website demo by IndiaStoreTech for cafes, salons and shops. Free demo first, websites from $49. Email hello@indiastoretech.com" />
   <link rel="stylesheet" href="../shared.css" />
   <style>
     .flash-bar {
@@ -76,7 +74,7 @@
 </head>
 <body>
   <div class="flash-bar">
-    Sample demo store — sample products and USD prices. No real orders are taken on this demo page.
+    Flash Drop ends in <strong id="countdown">02:45:19</strong> · Free express shipping on demo orders
   </div>
   <header class="topbar">
     <div class="container topbar-inner">
@@ -90,14 +88,13 @@
       </nav>
     </div>
   </header>
-  <div style="background:#facc15;color:#111;text-align:center;padding:10px 16px;font-weight:700;font-size:.92rem">Sample demo by IndiaStoreTech — sample business, menu, services, products and USD prices. Want a website like this? Free demo first, from $49 — email <a href="mailto:hello@indiastoretech.com?subject=Free%203D%20Website%20Demo" style="color:#111;text-decoration:underline">hello@indiastoretech.com</a></div>
 
   <main class="container">
     <section class="hero">
       <div>
         <span class="pill">360° Interactive Product Podium</span>
-        <h1>Modern Retail Products in 3D</h1>
-        <p>Switch product colorways and studio lighting live on the 3D podium, add items to your cart, and send orders directly by email — WhatsApp can be connected to your own number.</p>
+        <h1>Modern Gear & Everyday Essentials in 3D</h1>
+        <p>Switch product colorways and studio lighting live on the 3D podium, add items to your cart, and send orders directly to WhatsApp.</p>
         <div class="controls-row">
           <button class="pill active" data-color="0xf59e0b">Amber Gold</button>
           <button class="pill" data-color="0x38bdf8">Sky Cyan</button>
@@ -116,11 +113,11 @@
     <section class="cta-strip">
       <div>
         <h3>Built by IndiaStoreTech — Get Your 3D Website</h3>
-        <p>Interactive 3D product showcases, quick-view modals, cart drawers, and email/WhatsApp checkout for retail stores. Free demo first, websites from $49.</p>
+        <p>Interactive 3D product showcases, quick-view modals, cart drawers, and WhatsApp checkout for retail stores.</p>
       </div>
       <div class="nav-links">
         <a class="btn btn-primary" href="../index.html">Compare All 3 Demos</a>
-        <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=Shop%203D%20Website%20Enquiry&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%203D%20Retail%20Shop%20website.">Get Your 3D Website</a>
+        <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=IndiaStoreTech%203D%20Demo&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%203D%20Retail%20Shop%20website.">Get Your 3D Website</a>
       </div>
     </section>
   </main>
@@ -134,22 +131,22 @@
       <div class="cart-items" id="cart-items"></div>
     </div>
     <div>
-      <div class="cart-row"><strong>Total</strong><strong id="cart-total">$0</strong></div>
-      <button class="btn btn-whatsapp" id="wa-checkout" style="width:100%; margin-top:12px;">Checkout by Email</button>
+      <div class="cart-row"><strong>Total</strong><strong id="cart-total">₹0</strong></div>
+      <button class="btn btn-whatsapp" id="wa-checkout" style="width:100%; margin-top:12px;">Checkout on WhatsApp</button>
     </div>
   </aside>
 
   <footer class="container footer">
     <span>Modern Retail Shop 3D Demo · IndiaStoreTech</span>
-    <span><a href="https://indiastoretech.com/">indiastoretech.com</a> · <a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></span>
+    <span>indiastoretech.com · <a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></span>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     const products = [
-      { id: 1, name: "Canvas Runner Shoes", price: 49, desc: "Sample product: breathable knit upper with cushioned sole." },
-      { id: 2, name: "Classic Wrist Watch", price: 79, desc: "Sample product: matte alloy case with a clean everyday dial." },
-      { id: 3, name: "Studio Headphones", price: 39, desc: "Sample product: clear sound with a compact carry case." }
+      { id: 1, name: "AeroStride 3D Runner", price: 3499, desc: "Breathable knit upper with responsive 3D cushioned sole." },
+      { id: 2, name: "ChronoPulse Smart Watch", price: 2999, desc: "Matte alloy case, AMOLED dial, and 10-day battery life." },
+      { id: 3, name: "PulsePods Studio Buds", price: 1899, desc: "Clear acoustic drivers with compact pocket charging case." }
     ];
     let cart = [];
 
@@ -159,7 +156,7 @@
         <div>
           <h3>${p.name}</h3>
           <p style="color:var(--muted); margin-top:6px; font-size:0.9rem;">${p.desc}</p>
-          <div class="price">$${p.price.toFixed(2)}</div>
+          <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
         </div>
         <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
       </article>
@@ -168,9 +165,9 @@
     function renderCart() {
       document.getElementById("cart-count").textContent = cart.length;
       const total = cart.reduce((sum, item) => sum + item.price, 0);
-      document.getElementById("cart-total").textContent = `$${total.toFixed(2)}`;
+      document.getElementById("cart-total").textContent = `₹${total.toLocaleString("en-IN")}`;
       document.getElementById("cart-items").innerHTML = cart.length
-        ? cart.map((item) => `<div class="cart-row"><span>${item.name}</span><span>$${item.price.toFixed(2)}</span></div>`).join("")
+        ? cart.map((item) => `<div class="cart-row"><span>${item.name}</span><span>₹${item.price.toLocaleString("en-IN")}</span></div>`).join("")
         : `<p style="color:var(--muted); font-size:0.9rem;">Your cart is empty.</p>`;
     }
     window.addToCart = (id) => {
@@ -184,11 +181,19 @@
     document.getElementById("close-cart").onclick = () => drawer.classList.remove("open");
     document.getElementById("wa-checkout").onclick = () => {
       if (!cart.length) return;
-      const summary = cart.map((i) => `${i.name} ($${i.price})`).join(", ");
+      const summary = cart.map((i) => `${i.name} (₹${i.price})`).join(", ");
       const total = cart.reduce((s, i) => s + i.price, 0);
-      window.location.href = `mailto:hello@indiastoretech.com?subject=${encodeURIComponent("Shop Demo Order")}&body=${encodeURIComponent(`Hi IndiaStoreTech, I would like to order: ${summary}. Total: $${total}`)}`;
+      window.location.href = `mailto:hello@indiastoretech.com?subject=${encodeURIComponent("IndiaStoreTech 3D Demo")}&body=${encodeURIComponent(`Hi IndiaStoreTech Shop Demo, order: ${summary}. Total: ₹${total}`)}`;
     };
 
+    let secs = 2 * 3600 + 45 * 60 + 19;
+    setInterval(() => {
+      secs = Math.max(0, secs - 1);
+      const h = String(Math.floor(secs / 3600)).padStart(2, "0");
+      const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
+    }, 1000);
 
     (function () {
       const canvas = document.getElementById("shop-canvas");
