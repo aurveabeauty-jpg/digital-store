@@ -1,260 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salon de Tsubaki 3D Demo — IndiaStoreTech</title>
-  <link rel="stylesheet" href="../shared.css" />
-  <style>
-    body {
-      --bg: #111014;
-      --surface: #1b1821;
-      --surface-2: #262130;
-      --text: #fdf6f3;
-      --muted: #d8c6c2;
-      --accent: #f4a28c;
-      --border: rgba(253, 246, 243, 0.14);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lumière Atelier — Hair, Bridal &amp; Skin Studio | 3D Luxury Salon Demo by IndiaStoreTech</title>
+  <meta name="description" content="Lumière Atelier, Pali Hill Bandra — editorial hair, bridal artistry and skin rituals. Explore services, lookbook and book your appointment on WhatsApp. Interactive 3D salon website demo by IndiaStoreTech.">
+  <meta name="theme-color" content="#141013">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141013'/%3E%3Cpath d='M32 12 44 32 32 52 20 32Z' fill='none' stroke='%23e3b1a0' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23e9d6b8'/%3E%3C/svg%3E">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
     }
-    .topbar { background: rgba(17, 16, 20, 0.85); }
-    .hero {
-      padding: 52px 0 36px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.12; margin: 12px 0; }
-    .hero p { color: var(--muted); margin-bottom: 20px; }
-    #salon-canvas {
-      width: 100%;
-      height: 340px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at top, #38252d, #111014 72%);
-      display: block;
-    }
-    .section { padding: 36px 0; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .price { color: var(--accent); font-weight: 700; margin-top: 6px; }
-    .lookbook-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-    }
-    .lookbook-stage {
-      margin: 14px 0;
-      padding: 24px;
-      border-radius: 14px;
-      background: linear-gradient(120deg, rgba(244, 162, 140, 0.16), rgba(253, 246, 243, 0.05));
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    .field { display: grid; gap: 6px; font-size: 0.88rem; }
-    .field input, .field select {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-    }
-    @media (max-width: 860px) {
-      .hero, .grid-3, .booking-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  }
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html">IndiaStoreTech <span>/ Salon de Tsubaki 3D</span></a>
-      <nav class="nav-links">
-        <a class="pill" href="../index.html">Showcase Hub</a>
-        <a class="pill" href="../cafe-3d/index.html">Cafe 3D</a>
-        <a class="pill active" href="index.html">Salon 3D</a>
-        <a class="pill" href="../shop-3d/index.html">Shop 3D</a>
-      </nav>
+  <a class="skip-link" href="#services">Skip to services</a>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="pl-gem">
+        <svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M32 8 52 32 32 56 12 32Z"/><path d="M32 8v48M12 32h40" opacity=".45"/>
+        </svg>
+      </div>
+      <p class="pl-brand">Lumière <em>Atelier</em></p>
+      <p class="pl-sub">Preparing your seat</p>
+      <div class="pl-bar"><span id="plBar"></span></div>
+    </div>
+  </div>
+
+  <!-- Top strip -->
+  <div class="topstrip">
+    <a href="../index.html" class="topstrip-back">
+      <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 6 10l6 6"/></svg>
+      All 3D Demos
+    </a>
+    <span class="topstrip-mid">Pali Hill, Bandra West · By appointment · Tue – Sun</span>
+    <a class="topstrip-cta" href="https://indiastoretech.com/?utm_source=salon-3d&utm_medium=cta&utm_campaign=3d_demos" target="_blank" rel="noopener">
+      Built by IndiaStoreTech — Get Your 3D Website <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="Lumière Atelier — home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+          <path d="M20 3 35 20 20 37 5 20Z"/><path d="M20 3v34M5 20h30" opacity=".4"/><circle cx="20" cy="20" r="3.4" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="logo-text">Lumière <em>Atelier</em><small>Hair · Bridal · Skin</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#stylists">Stylists</a>
+      <a href="#booking">Visit</a>
+      <a class="btn btn-rose nav-mobile-book" href="#booking">Book an Appointment</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-rose" href="#booking">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4.5" width="14" height="13" rx="4"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>
+        Book an Appointment
+      </a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class="pill">Salon de Tsubaki Inspired · Editorial 3D Studio</span>
-        <h1>Camellia Gloss, Precision Cuts & Calm Rituals</h1>
-        <p>Editorial rose-gold, champagne, and charcoal salon showcase featuring interactive 3D forms, Before/After lookbook slider, and instant booking.</p>
-        <div class="nav-links">
-          <a class="btn btn-primary" href="#book-session">Book Appointment</a>
-          <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=IndiaStoreTech%203D%20Demo&body=Hi%20Salon%20de%20Tsubaki%2C%20I%20want%20to%20book%20an%20appointment.">WhatsApp Concierge</a>
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-label="Lumière Atelier introduction">
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="halo halo-1"></span>
+        <span class="halo halo-2"></span>
+        <span class="arch-lines"></span>
+        <span class="grain"></span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow hero-el"><span class="eyebrow-line"></span> Pali Hill · Bandra West · Est. 2014</p>
+        <h1 class="hero-el">The art of feeling<br><em>radiant.</em></h1>
+        <p class="lead hero-el">A boutique hair, bridal and skin studio where every appointment is designed around you — not a trend. Editorial colour, luminous skin and a quiet, unhurried hour that feels entirely yours.</p>
+        <div class="hero-cta hero-el">
+          <a class="btn btn-rose btn-lg" href="#booking">
+            Book an Appointment
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#services">Explore Services</a>
+        </div>
+
+        <div class="hero-proof hero-el">
+          <div class="proof-item"><strong>4.9 <span class="star">★</span></strong><small>900+ Google reviews</small></div>
+          <span class="proof-div" aria-hidden="true"></span>
+          <div class="proof-item"><strong>12 years</strong><small>Of quiet expertise</small></div>
+          <span class="proof-div" aria-hidden="true"></span>
+          <div class="proof-item"><strong id="heroOpenLabel">Open today</strong><small>10:00 AM – 8:30 PM</small></div>
         </div>
       </div>
-      <canvas id="salon-canvas"></canvas>
-    </section>
 
-    <section class="section">
-      <h2 style="margin-bottom:16px;">Signature Services & Pricing</h2>
-      <div class="grid-3">
-        <article class="card">
-          <h3>Hair Styling & Gloss</h3>
-          <p style="color:var(--muted); margin-top:6px;">Editorial cuts, tsubaki oil glossing, and soft blowouts.</p>
-          <div class="price">From ₹1,800</div>
-        </article>
-        <article class="card">
-          <h3>Bridal & Occasion Makeup</h3>
-          <p style="color:var(--muted); margin-top:6px;">Luminous skin prep, soft-focus makeup, and custom hair pins.</p>
-          <div class="price">From ₹8,500</div>
-        </article>
-        <article class="card">
-          <h3>Skin & Spa Rituals</h3>
-          <p style="color:var(--muted); margin-top:6px;">Hydrating facials, lymphatic sculpting, and calming scalp therapy.</p>
-          <div class="price">From ₹2,400</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="lookbook-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-          <h2>Before / After Lookbook</h2>
-          <div class="nav-links">
-            <button class="pill" id="prev-look">Prev Look</button>
-            <button class="pill active" id="next-look">Next Look</button>
-          </div>
+      <div class="hero-stage" id="heroStage">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <canvas id="salon3d" aria-label="Interactive 3D rose-gold mirror, floating crystal, pearls and glowing particles" role="img"></canvas>
+        <div class="fallback-gem" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="130" height="130" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M60 12 100 60 60 108 20 60Z"/><path d="M60 12v96M20 60h80" opacity=".4"/></svg>
         </div>
-        <div class="lookbook-stage">
-          <div>
-            <strong id="look-title">Look 01: Tsubaki Mirror Shine Gloss</strong>
-            <p id="look-desc" style="color:var(--muted); margin-top:4px;">Before: Dry, frizz-prone ends • After: Glassy shine & weightless movement.</p>
-          </div>
-          <span class="pill" id="look-stylist">Lead Stylist: Hina Sato</span>
+
+        <div class="float-card fc-1 glass">
+          <span class="fc-label">Signature ritual</span>
+          <strong>Lumière Glass-Hair Gloss</strong>
+          <small>Mirror shine · 75 minutes</small>
+        </div>
+        <div class="float-card fc-2 glass">
+          <div class="fc-stars" aria-hidden="true">★★★★★</div>
+          <strong>“I felt like the best version of myself.”</strong>
+          <small>— Ishita, bridal client</small>
+        </div>
+        <div class="stage-hint glass">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/><circle cx="12" cy="12" r="2.2"/></svg>
+          <span>Move your cursor &amp; scroll — the atelier follows</span>
         </div>
       </div>
+
+      <a class="scroll-cue" href="#services" aria-label="Scroll to services">
+        <span class="scroll-line"><i></i></span>
+        <span>Discover the studio</span>
+      </a>
     </section>
 
-    <section class="section">
-      <h2 style="margin-bottom:16px;">Resident Artists</h2>
-      <div class="grid-3">
-        <div class="card"><h3>Hina Sato</h3><p style="color:var(--muted);">Creative Hair & Gloss Director</p></div>
-        <div class="card"><h3>Meera Nair</h3><p style="color:var(--muted);">Bridal & Editorial Makeup Lead</p></div>
-        <div class="card"><h3>Ananya Sen</h3><p style="color:var(--muted);">Holistic Skin & Spa Specialist</p></div>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Bridal Artistry</span><i>✦</i><span>Balayage &amp; Gloss</span><i>✦</i><span>Glass-Hair Finish</span><i>✦</i><span>Airbrush Glow</span><i>✦</i><span>Skin Rituals</span><i>✦</i>
+        <span>Bridal Artistry</span><i>✦</i><span>Balayage &amp; Gloss</span><i>✦</i><span>Glass-Hair Finish</span><i>✦</i><span>Airbrush Glow</span><i>✦</i><span>Skin Rituals</span><i>✦</i>
       </div>
-    </section>
+    </div>
 
-    <section class="section" id="book-session">
-      <div class="card">
-        <h2>Instant WhatsApp Appointment</h2>
-        <form id="salon-form">
-          <div class="booking-grid">
-            <div class="field"><label>Your Name</label><input type="text" id="s-name" required placeholder="Kavya Kapoor" /></div>
-            <div class="field"><label>Service</label><select id="s-service"><option>Hair Styling & Gloss</option><option>Bridal & Occasion Makeup</option><option>Skin & Spa Rituals</option></select></div>
-            <div class="field"><label>Preferred Date</label><input type="date" id="s-date" required /></div>
-            <div class="field"><label>Preferred Slot</label><input type="time" id="s-time" value="11:30" required /></div>
+    <!-- ============ SERVICES ============ -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> The Menu of Services</p>
+        <h2 id="servicesTitle">Considered rituals, <em>priced honestly.</em></h2>
+        <p class="section-sub">Every service begins with a consultation and ends with a finish you can recreate at home. All prices include taxes.</p>
+      </div>
+
+      <div class="svc-tabs reveal" id="svcTabs" role="tablist" aria-label="Service categories">
+        <!-- tabs rendered by app.js -->
+      </div>
+
+      <div class="svc-wrap reveal">
+        <div class="svc-card glass">
+          <div class="svc-aside" id="svcAside">
+            <!-- rendered by app.js -->
           </div>
-          <button type="submit" class="btn btn-whatsapp" style="margin-top:16px;">Confirm Booking on WhatsApp</button>
-        </form>
+          <div class="svc-list" id="svcList" role="tabpanel">
+            <!-- rendered by app.js -->
+          </div>
+        </div>
+        <p class="svc-note">Bridal &amp; party bookings require a 25% advance to hold your slot. Consultation is always complimentary.</p>
       </div>
     </section>
 
-    <section class="cta-strip">
-      <div>
-        <h3>Built by IndiaStoreTech — Get Your 3D Website</h3>
-        <p>Luxury salon & spa booking websites with 3D visuals, lookbooks, and WhatsApp appointments.</p>
+    <!-- ============ LOOKBOOK ============ -->
+    <section class="lookbook" id="lookbook" aria-labelledby="lookTitle">
+      <div class="look-inner">
+        <div class="look-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Before &amp; After</p>
+          <h2 id="lookTitle">The <em>transformation</em> edit.</h2>
+          <p class="section-sub">Drag the slider to see the Lumière difference. Three real house looks — from soft bridal luminosity to glass-cut precision.</p>
+
+          <div class="look-tabs" id="lookTabs" role="tablist" aria-label="Lookbook looks">
+            <!-- rendered by app.js -->
+          </div>
+
+          <div class="look-meta" id="lookMeta">
+            <!-- rendered by app.js -->
+          </div>
+        </div>
+
+        <div class="look-stage-wrap reveal">
+          <div class="ba-stage" id="baStage" style="--pos: 52%">
+            <div class="ba-layer ba-after" id="baAfter" aria-hidden="true"></div>
+            <div class="ba-layer ba-before" id="baBefore" aria-hidden="true"></div>
+            <span class="ba-tag ba-tag-before">Before</span>
+            <span class="ba-tag ba-tag-after">After</span>
+            <div class="ba-handle" aria-hidden="true">
+              <span class="ba-line"></span>
+              <span class="ba-knob">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-5 6 5 6M15 6l5 6-5 6"/></svg>
+              </span>
+            </div>
+            <input class="ba-range" id="baRange" type="range" min="0" max="100" value="52" step="0.5" aria-label="Drag to compare before and after">
+          </div>
+          <p class="ba-caption" id="lookCaption"></p>
+        </div>
       </div>
-      <div class="nav-links">
-        <a class="btn btn-primary" href="../index.html">Compare All 3 Demos</a>
-        <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=IndiaStoreTech%203D%20Demo&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%203D%20Salon%20website.">Get Your 3D Website</a>
+    </section>
+
+    <!-- ============ STYLISTS ============ -->
+    <section class="stylists" id="stylists" aria-labelledby="stylistsTitle">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> The Artists</p>
+        <h2 id="stylistsTitle">Hands you can <em>trust completely.</em></h2>
+      </div>
+
+      <div class="stylist-grid">
+        <article class="stylist-card glass reveal">
+          <div class="stylist-art sa-1">
+            <svg viewBox="0 0 300 240" aria-hidden="true">
+              <circle cx="150" cy="118" r="82" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+              <circle cx="150" cy="118" r="96" fill="none" stroke="currentColor" stroke-width="1" opacity=".18" stroke-dasharray="3 7"/>
+              <path d="M96 240c6-52 26-78 54-78s48 26 54 78Z" fill="currentColor" opacity=".16"/>
+              <ellipse cx="150" cy="104" rx="30" ry="38" fill="currentColor" opacity=".22"/>
+              <path d="M118 104c0-32 14-50 32-50s32 18 32 50c-6-20-16-30-32-30s-26 10-32 30Z" fill="currentColor" opacity=".55"/>
+              <circle cx="196" cy="66" r="17" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+              <path d="M196 58v16M188 66h16" opacity=".7"/>
+            </svg>
+            <span class="stylist-initials">MK</span>
+          </div>
+          <div class="stylist-info">
+            <span class="stylist-role">Founder &amp; Lead Bridal Artist</span>
+            <h3>Meera Kapoor</h3>
+            <p>14 years shaping brides across Mumbai and Delhi. Known for skin-first HD bases, feather-soft lashes and a calm chair on the biggest morning of your life.</p>
+            <ul class="stylist-tags"><li>Bridal HD &amp; Airbrush</li><li>Soft-glam</li><li>Draping</li></ul>
+            <button class="btn btn-outline btn-small" type="button" data-book-stylist="Meera Kapoor">Book with Meera <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <article class="stylist-card glass reveal">
+          <div class="stylist-art sa-2">
+            <svg viewBox="0 0 300 240" aria-hidden="true">
+              <path d="M40 200C70 120 120 80 150 80s80 40 110 120" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/>
+              <path d="M64 240C70 150 104 96 150 96s80 54 86 144" fill="none" stroke="currentColor" stroke-width="1" opacity=".2" stroke-dasharray="2 8"/>
+              <path d="M100 240c6-48 24-72 50-72s44 24 50 72Z" fill="currentColor" opacity=".14"/>
+              <ellipse cx="150" cy="108" rx="29" ry="37" fill="currentColor" opacity=".2"/>
+              <path d="M116 112c-6-40 12-62 34-62s40 22 34 62c-4-22-10-36-16-34-8 3-10-4-18-4s-12 8-20 6c-6 4-10 16-14 32Z" fill="currentColor" opacity=".6"/>
+              <path d="M224 78l14 22-14 22-14-22Z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+            </svg>
+            <span class="stylist-initials">AN</span>
+          </div>
+          <div class="stylist-info">
+            <span class="stylist-role">Creative Director · Hair</span>
+            <h3>Arjun Nair</h3>
+            <p>Editorial colourist and precision cutter trained in London. He reads bone structure like a map — then builds a cut and balayage that grows out beautifully.</p>
+            <ul class="stylist-tags"><li>Balayage</li><li>Precision cuts</li><li>Glass gloss</li></ul>
+            <button class="btn btn-outline btn-small" type="button" data-book-stylist="Arjun Nair">Book with Arjun <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <article class="stylist-card glass reveal">
+          <div class="stylist-art sa-3">
+            <svg viewBox="0 0 300 240" aria-hidden="true">
+              <circle cx="150" cy="116" r="90" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+              <path d="M150 26c52 0 90 38 90 90 0 22-8 42-22 58" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>
+              <path d="M102 240c6-50 24-74 48-74s42 24 48 74Z" fill="currentColor" opacity=".15"/>
+              <ellipse cx="150" cy="106" rx="30" ry="38" fill="currentColor" opacity=".22"/>
+              <path d="M120 96c8-20 20-28 30-28s22 8 30 28c2 22-4 44-8 62-6 6-14 8-22 8s-16-2-22-8c-4-18-10-40-8-62Z" fill="currentColor" opacity=".5"/>
+              <path d="M206 150c14 6 22 18 20 34-4 16-18 24-34 22" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+              <circle cx="76" cy="70" r="5" fill="currentColor" opacity=".6"/>
+              <circle cx="92" cy="52" r="3" fill="currentColor" opacity=".45"/>
+            </svg>
+            <span class="stylist-initials">SQ</span>
+          </div>
+          <div class="stylist-info">
+            <span class="stylist-role">Skin &amp; Spa Specialist</span>
+            <h3>Sana Qureshi</h3>
+            <p>Cosmetic dermatology background with a gentle touch. Her facials are part treatment, part meditation — your skin leaves dewy, not angry.</p>
+            <ul class="stylist-tags"><li>HydraGlow</li><li>Peels</li><li>Lymphatic massage</li></ul>
+            <button class="btn btn-outline btn-small" type="button" data-book-stylist="Sana Qureshi">Book with Sana <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING ============ -->
+    <section class="booking" id="booking" aria-labelledby="bookingTitle">
+      <div class="booking-inner">
+        <div class="booking-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Reserve Your Seat</p>
+          <h2 id="bookingTitle">Your appointment, <em>instantly.</em></h2>
+          <p class="section-sub">Fill in three details and we’ll open WhatsApp with your appointment request ready to send. Our front desk confirms every booking personally within minutes during studio hours.</p>
+
+          <div class="visit-card glass">
+            <div class="visit-row">
+              <span class="visit-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11.5A7 7 0 0 0 5 9.5C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <div><strong>Lumière Atelier</strong><p>12 Pali Hill Road, Pali Hill,<br>Bandra West, Mumbai 400050</p></div>
+            </div>
+            <div class="visit-row">
+              <span class="visit-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+              <div><strong>Studio hours <span class="status-pill" id="openPill">Open now</span></strong><p>Tuesday – Sunday · 10:00 AM – 8:30 PM<br>Monday · Closed (bridal trials by request)</p></div>
+            </div>
+            <div class="visit-actions">
+              <a class="btn btn-outline btn-small" href="https://www.google.com/maps/search/?api=1&query=Pali+Hill+Road+Bandra+West+Mumbai" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <ul class="booking-perks">
+            <li><span>01</span> Free 10-minute consultation with every first visit</li>
+            <li><span>02</span> Patch test for colour &amp; bridal services 48 hours prior</li>
+            <li><span>03</span> Reschedule or cancel up to 24 hours before — no charge</li>
+          </ul>
+        </div>
+
+        <div class="booking-card glass reveal">
+          <div id="bookingFormWrap">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Instant WhatsApp Booking</p>
+            <h3>Request an <em>appointment</em></h3>
+
+            <form id="bookingForm" novalidate>
+              <div class="field-row two">
+                <div class="field">
+                  <label for="sbName">Your name</label>
+                  <input id="sbName" name="name" type="text" autocomplete="name" placeholder="e.g. Aditi Sharma" required minlength="2">
+                  <small class="err" data-err="sbName"></small>
+                </div>
+                <div class="field">
+                  <label for="sbPhone">WhatsApp number</label>
+                  <input id="sbPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required>
+                  <small class="err" data-err="sbPhone"></small>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="sbService">Service</label>
+                <select id="sbService" name="service" required>
+                  <option value="Not sure yet — please advise">Not sure yet — please advise</option>
+                </select>
+                <small class="err" data-err="sbService"></small>
+              </div>
+
+              <div class="field-row two">
+                <div class="field">
+                  <label for="sbStylist">Stylist preference</label>
+                  <select id="sbStylist" name="stylist">
+                    <option value="No preference">No preference</option>
+                    <option value="Meera Kapoor">Meera Kapoor</option>
+                    <option value="Arjun Nair">Arjun Nair</option>
+                    <option value="Sana Qureshi">Sana Qureshi</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sbDate">Preferred date</label>
+                  <input id="sbDate" name="date" type="date" required>
+                  <small class="err" data-err="sbDate"></small>
+                </div>
+              </div>
+
+              <div class="field-row two">
+                <div class="field">
+                  <label for="sbTime">Preferred time</label>
+                  <select id="sbTime" name="time" required>
+                    <!-- slots rendered by app.js -->
+                  </select>
+                  <small class="err" data-err="sbTime"></small>
+                </div>
+                <div class="field">
+                  <label for="sbType">This is a <span class="opt">(optional)</span></label>
+                  <select id="sbType" name="occasion">
+                    <option>First visit</option>
+                    <option>Bridal / wedding function</option>
+                    <option>Engagement / reception</option>
+                    <option>Party or event</option>
+                    <option>Self-care day</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="sbNotes">Anything we should know? <span class="opt">(optional)</span></label>
+                <textarea id="sbNotes" name="notes" rows="2" placeholder="Hair history, inspiration, allergies, preferred language…"></textarea>
+              </div>
+
+              <button class="btn btn-rose btn-lg btn-block" type="submit">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Z"/></svg>
+                Send Booking Request on WhatsApp
+              </button>
+              <p class="form-note">No payment needed now. We’ll open WhatsApp with your details — just hit send. Your slot is confirmed once we reply.</p>
+            </form>
+          </div>
+
+          <div class="booking-success" id="bookingSuccess" hidden>
+            <div class="success-ic" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21" opacity=".35"/><path d="m15 24.5 6.5 6.5L33.5 18"/></svg>
+            </div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Almost done</p>
+            <h3>Your request is <em>ready to send.</em></h3>
+            <p class="form-note form-note-left">We’ve opened WhatsApp with your appointment summary. If it didn’t open automatically, tap below — we’ll confirm within studio hours.</p>
+            <div class="success-summary glass" id="bookingSummary"></div>
+            <a class="btn btn-rose btn-lg btn-block" id="bookingWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp &amp; send request</a>
+            <button class="btn btn-outline btn-block" type="button" id="bookingAgain">Make another booking</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="container footer">
-    <span>Salon de Tsubaki 3D Demo · IndiaStoreTech</span>
-    <span>indiastoretech.com · <a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></span>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-cta">
+      <div class="footer-cta-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Ready when you are</p>
+        <h2>Let’s make you feel<br><em>extraordinary.</em></h2>
+        <p>Reserve your seat in under a minute, or simply message us on WhatsApp — we’ll help you choose the right ritual.</p>
+        <div class="footer-cta-btns">
+          <a class="btn btn-rose btn-lg" href="#booking">Book an Appointment</a>
+          <a class="btn btn-outline btn-lg" href="#" data-wa-general>Message on WhatsApp</a>
+        </div>
+      </div>
+      <div class="agency-card glass reveal">
+        <p class="eyebrow">Like this website?</p>
+        <h3>Your salon deserves a website this <em>beautiful.</em></h3>
+        <p>This luxury salon demo is a live concept crafted by IndiaStoreTech. We design and build fast, interactive 3D websites with WhatsApp booking built in — for salons, spas, cafés, shops and more.</p>
+        <a class="btn btn-rose btn-lg btn-block" href="https://indiastoretech.com/?utm_source=salon-3d&utm_medium=cta&utm_campaign=3d_demos" target="_blank" rel="noopener">Built by IndiaStoreTech — Get Your 3D Website <span aria-hidden="true">→</span></a>
+        <a class="agency-wa" href="#" data-wa-ist>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+          Or WhatsApp us your idea: “Hi IndiaStoreTech, I want a website like Lumière Atelier”
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-brand">
+        <span class="logo-text">Lumière <em>Atelier</em><small>Hair · Bridal · Skin · Bandra West</small></span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#services">Services</a><a href="#lookbook">Lookbook</a><a href="#stylists">Stylists</a><a href="#booking">Book</a>
+        <a href="../index.html">All 3D Demos</a><a href="../cafe-3d/index.html">Café Demo</a><a href="../shop-3d/index.html">Shop Demo</a>
+      </nav>
+      <p class="footer-fine">Lumière Atelier is a fictional brand concept created by IndiaStoreTech for demonstration purposes. Prices, reviews and details are illustrative. © 2026 IndiaStoreTech · hello@indiastoretech.com</p>
+    </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- FAB + toast -->
+  <a class="fab-wa" href="#" data-wa-general aria-label="Message Lumière Atelier on WhatsApp">
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+    <span class="fab-tip">Chat &amp; book on WhatsApp</span>
+  </a>
+
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="app.js"></script>
   <script>
-    const looks = [
-      { title: "Look 01: Tsubaki Mirror Shine Gloss", desc: "Before: Dry, frizz-prone ends • After: Glassy shine & weightless movement.", stylist: "Lead Stylist: Hina Sato" },
-      { title: "Look 02: Soft Champagne Bridal Glow", desc: "Before: Uneven tone & fatigue • After: Radiant satin skin & soft sculpted eyes.", stylist: "Lead Artist: Meera Nair" },
-      { title: "Look 03: Botanical Scalp & Silk Finish", desc: "Before: Dull texture • After: Restored bounce & clean editorial parting.", stylist: "Specialist: Ananya Sen" }
-    ];
-    let idx = 0;
-    function showLook() {
-      document.getElementById("look-title").textContent = looks[idx].title;
-      document.getElementById("look-desc").textContent = looks[idx].desc;
-      document.getElementById("look-stylist").textContent = looks[idx].stylist;
-    }
-    document.getElementById("next-look").onclick = () => { idx = (idx + 1) % looks.length; showLook(); };
-    document.getElementById("prev-look").onclick = () => { idx = (idx - 1 + looks.length) % looks.length; showLook(); };
-
-    document.getElementById("salon-form").onsubmit = (e) => {
-      e.preventDefault();
-      const name = document.getElementById("s-name").value;
-      const service = document.getElementById("s-service").value;
-      const date = document.getElementById("s-date").value;
-      const time = document.getElementById("s-time").value;
-      const msg = encodeURIComponent(`Hi Salon de Tsubaki, I want to book ${service} on ${date} at ${time} for ${name}.`);
-      window.location.href = `mailto:hello@indiastoretech.com?subject=${encodeURIComponent("IndiaStoreTech 3D Demo")}&body=${msg}`;
-    };
-
-    (function () {
-      const canvas = document.getElementById("salon-canvas");
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(44, canvas.clientWidth / 340, 0.1, 100);
-      camera.position.set(0, 0.4, 4.8);
-
-      scene.add(new THREE.AmbientLight(0xfdf6f3, 0.85));
-      const rose = new THREE.PointLight(0xf4a28c, 2.2, 14);
-      rose.position.set(2.5, 2.5, 3);
-      scene.add(rose);
-
-      const crystal = new THREE.Mesh(
-        new THREE.OctahedronGeometry(1.1, 1),
-        new THREE.MeshStandardMaterial({ color: 0xf4a28c, roughness: 0.2, metalness: 0.55, wireframe: false })
-      );
-      const halo = new THREE.Mesh(
-        new THREE.TorusGeometry(1.65, 0.03, 16, 90),
-        new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.3, metalness: 0.7 })
-      );
-      halo.rotation.x = Math.PI / 2.6;
-      scene.add(crystal, halo);
-
-      let mx = 0, my = 0;
-      window.addEventListener("mousemove", (e) => {
-        mx = (e.clientX / window.innerWidth - 0.5) * 1.1;
-        my = (e.clientY / window.innerHeight - 0.5) * 0.8;
-      });
-
-      function resize() {
-        const w = canvas.clientWidth || 460;
-        renderer.setSize(w, 340, false);
-        camera.aspect = w / 340;
-        camera.updateProjectionMatrix();
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      function loop() {
-        requestAnimationFrame(loop);
-        crystal.rotation.y += 0.006 + (mx - crystal.rotation.y) * 0.04;
-        crystal.rotation.x += 0.004 + (my - crystal.rotation.x) * 0.04;
-        halo.rotation.z += 0.005;
-        renderer.render(scene, camera);
-      }
-      loop();
-    })();
+    setTimeout(function () {
+      var p = document.getElementById('preloader');
+      if (p && !p.classList.contains('is-done')) { p.classList.add('is-done'); document.body.classList.add('is-loaded'); }
+    }, 5500);
   </script>
 </body>
 </html>

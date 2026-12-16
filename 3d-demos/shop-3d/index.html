@@ -1,252 +1,498 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modern Retail Shop 3D Demo — IndiaStoreTech</title>
-  <link rel="stylesheet" href="../shared.css" />
-  <style>
-    .flash-bar {
-      background: rgba(245, 158, 11, 0.14);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 0;
-      text-align: center;
-      font-size: 0.88rem;
-      color: #fde68a;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kinetiq — Wearables, Audio &amp; Footwear | 3D Store Demo by IndiaStoreTech</title>
+  <meta name="description" content="Kinetiq — featherlight runners, a 14-day smartwatch and studio-grade sound. Spin products in 3D, switch colourways, change lighting and check out on WhatsApp. Interactive 3D e-commerce demo by IndiaStoreTech.">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0d10'/%3E%3Cpath d='M36 9 17 37h12l-4 18 20-28H33z' fill='%23c8ff2e'/%3E%3C/svg%3E">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
     }
-    .hero {
-      padding: 44px 0 32px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.12; margin: 12px 0; }
-    .hero p { color: var(--muted); margin-bottom: 18px; }
-    #shop-canvas {
-      width: 100%;
-      height: 330px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: #090c12;
-      display: block;
-    }
-    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 18px;
-    }
-    .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .price { color: #fbbf24; font-weight: 800; font-size: 1.05rem; margin-top: 6px; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -380px;
-      width: min(360px, 92vw);
-      height: 100vh;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      padding: 22px;
-      z-index: 70;
-      transition: right 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .drawer.open { right: 0; }
-    .cart-items { display: grid; gap: 10px; margin: 16px 0; overflow-y: auto; }
-    .cart-row { display: flex; justify-content: space-between; font-size: 0.9rem; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-    @media (max-width: 860px) {
-      .hero, .products-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  }
+  </script>
 </head>
 <body>
-  <div class="flash-bar">
-    Flash Drop ends in <strong id="countdown">02:45:19</strong> · Free express shipping on demo orders
+  <a class="skip-link" href="#shop">Skip to shop</a>
+
+  <!-- Announcement ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span><i class="tk-bolt"></i> FLASH DROP LIVE — Pulse Pro at <b>₹8,449</b> <em>(54% off)</em></span>
+        <span>Use code <b>VOLT15</b> for an extra 15% off</span>
+        <span>Free shipping over <b>₹2,999</b></span>
+        <span>COD available across India</span>
+        <span>Drag any product to spin it <b>360°</b></span>
+      </div>
+      <div class="ticker-group">
+        <span><i class="tk-bolt"></i> FLASH DROP LIVE — Pulse Pro at <b>₹8,449</b> <em>(54% off)</em></span>
+        <span>Use code <b>VOLT15</b> for an extra 15% off</span>
+        <span>Free shipping over <b>₹2,999</b></span>
+        <span>COD available across India</span>
+        <span>Drag any product to spin it <b>360°</b></span>
+      </div>
+    </div>
   </div>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html">IndiaStoreTech <span>/ Retail Shop 3D</span></a>
-      <nav class="nav-links">
-        <a class="pill" href="../index.html">Showcase Hub</a>
-        <a class="pill" href="../cafe-3d/index.html">Cafe 3D</a>
-        <a class="pill" href="../salon-3d/index.html">Salon 3D</a>
-        <a class="pill active" href="index.html">Shop 3D</a>
-        <button class="pill primary" id="open-cart">Cart (<span id="cart-count">0</span>)</button>
-      </nav>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="Kinetiq — home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34"><rect width="40" height="40" rx="11" fill="#c8ff2e"/><path d="M23 6 11 23h7l-2 11 13-18h-8z" fill="#0c0d10"/></svg>
+      </span>
+      <span class="logo-text">KINETIQ<small>Move different.</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#shop">Shop</a>
+      <a href="#studio">3D Studio</a>
+      <a href="#deal">Flash Deal <i class="nav-dot" aria-hidden="true"></i></a>
+      <a href="#perks">Why Kinetiq</a>
+      <a href="#reviews">Reviews</a>
+      <a class="nav-wa-mobile" href="#" data-wa-general>Order on WhatsApp</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="icon-btn nav-wa" href="#" data-wa-general aria-label="Order or ask on WhatsApp">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+      </a>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.6 7H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span>Bag</span><b id="cartCount">0</b>
+      </button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class="pill">360° Interactive Product Podium</span>
-        <h1>Modern Gear & Everyday Essentials in 3D</h1>
-        <p>Switch product colorways and studio lighting live on the 3D podium, add items to your cart, and send orders directly to WhatsApp.</p>
-        <div class="controls-row">
-          <button class="pill active" data-color="0xf59e0b">Amber Gold</button>
-          <button class="pill" data-color="0x38bdf8">Sky Cyan</button>
-          <button class="pill" data-color="0xf43f5e">Crimson Rose</button>
-          <button class="pill" id="toggle-light">Boost Studio Light</button>
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="hero-grid"></span>
+        <span class="hero-outline">KINETIQ</span>
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-el"><span class="eyebrow-dot"></span> Drop 04 · Wearables, audio &amp; footwear</p>
+          <h1 class="hero-el">Tech that<br><em>moves</em> with you.</h1>
+          <p class="lead hero-el">Featherlight runners, a 14-day smartwatch and studio-grade sound — engineered in Mumbai for people who don’t sit still. Spin them in 3D, pick your colourway, check out on WhatsApp.</p>
+          <div class="hero-cta hero-el">
+            <a class="btn btn-lime btn-lg" href="#shop">Shop the drop
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#deal">Flash deal · ends midnight</a>
+          </div>
+          <ul class="hero-proof hero-el">
+            <li><strong>4.8★</strong><span>12,000+ reviews</span></li>
+            <li><strong>24h</strong><span>Dispatch from Mumbai</span></li>
+            <li><strong>COD</strong><span>Pan-India delivery</span></li>
+          </ul>
+        </div>
+
+        <!-- 3D stage -->
+        <div class="hero-stage hero-el" id="heroStage">
+          <div class="stage-3d" id="stage3d">
+            <canvas id="shop3d" class="stage-canvas" aria-label="Interactive 3D product viewer. Drag to rotate the product 360 degrees."></canvas>
+            <div class="stage-fallback" id="stageFallback" aria-hidden="true"></div>
+            <div class="stage-loader" id="stageLoader"><span></span>Booting 3D studio…</div>
+          </div>
+
+          <div class="stage-topbar">
+            <span class="stage-live"><i></i> Live 3D studio</span>
+            <div class="stage-tools">
+              <button class="stage-tool" id="stageAuto" type="button" aria-pressed="true" title="Toggle auto-spin">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg>
+                Auto-spin
+              </button>
+              <button class="stage-tool" id="stageReset" type="button" title="Reset view">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-tabs" role="tablist" aria-label="Choose a product to spin in 3D">
+            <button class="stage-tab is-active" type="button" role="tab" aria-selected="true" data-model="aero-runner">Sneaker</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-model="pulse-pro">Smartwatch</button>
+            <button class="stage-tab" type="button" role="tab" aria-selected="false" data-model="sonic-anc">Headphones</button>
+          </div>
+
+          <div class="stage-hint" id="stageHint">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg>
+            <span>Drag to rotate 360°</span>
+          </div>
+
+          <div class="stage-panel">
+            <div class="sp-head">
+              <div class="sp-title">
+                <p class="sp-cat" id="spCat">Footwear · Bestseller</p>
+                <h2 class="sp-name" id="spName">Aero Runner V2</h2>
+              </div>
+              <div class="sp-buy">
+                <p class="sp-price"><strong id="spPrice">₹8,999</strong><s id="spMrp">₹12,499</s><em id="spOff">28% off</em></p>
+                <button class="btn btn-lime sp-add" id="stageAdd" type="button">Add to bag +</button>
+              </div>
+            </div>
+            <div class="sp-controls">
+              <div class="sp-group">
+                <span class="sp-label">Colourway <b id="spVariantName">Volt Lime</b></span>
+                <div class="swatches" id="stageSwatches" role="group" aria-label="Colourway"></div>
+              </div>
+              <div class="sp-group">
+                <span class="sp-label">Stage lighting <b id="spLightName">Studio</b></span>
+                <div class="pills" id="stageLights" role="group" aria-label="Lighting mood"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <canvas id="shop-canvas"></canvas>
     </section>
 
-    <section>
-      <h2>Featured Products</h2>
-      <div class="products-grid" id="product-list"></div>
-    </section>
-
-    <section class="cta-strip">
-      <div>
-        <h3>Built by IndiaStoreTech — Get Your 3D Website</h3>
-        <p>Interactive 3D product showcases, quick-view modals, cart drawers, and WhatsApp checkout for retail stores.</p>
+    <!-- Brand marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>NITROFOAM</span><i>✦</i><span class="is-outline">42dB ANC</span><i>✦</i><span>60H PLAYTIME</span><i>✦</i><span class="is-outline">GaN III</span><i>✦</i><span>360° SOUND</span><i>✦</i><span class="is-outline">14-DAY BATTERY</span><i>✦</i><span>VOLT LIME</span><i>✦</i><span class="is-outline">MADE FOR INDIA</span><i>✦</i>
+        <span>NITROFOAM</span><i>✦</i><span class="is-outline">42dB ANC</span><i>✦</i><span>60H PLAYTIME</span><i>✦</i><span class="is-outline">GaN III</span><i>✦</i><span>360° SOUND</span><i>✦</i><span class="is-outline">14-DAY BATTERY</span><i>✦</i><span>VOLT LIME</span><i>✦</i><span class="is-outline">MADE FOR INDIA</span><i>✦</i>
       </div>
-      <div class="nav-links">
-        <a class="btn btn-primary" href="../index.html">Compare All 3 Demos</a>
-        <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=IndiaStoreTech%203D%20Demo&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%203D%20Retail%20Shop%20website.">Get Your 3D Website</a>
+    </div>
+
+    <!-- ============ SHOP ============ -->
+    <section class="shop section" id="shop">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> The drop</p>
+            <h2 class="sec-title">Eight things.<br>Zero <em>filler.</em></h2>
+          </div>
+          <p class="sec-sub">Every Kinetiq product earns its place — tested in Mumbai’s humidity, monsoon and 6 AM traffic. Filter the drop, quick-view the specs, add to bag and check out on WhatsApp.</p>
+        </div>
+
+        <div class="filters reveal" id="filters" role="tablist" aria-label="Filter products"></div>
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="shop-foot reveal">
+          <p>Not sure which one? <a href="#" data-wa-general>Ask us on WhatsApp</a> — we usually reply in under 2 minutes.</p>
+          <span class="shop-foot-note">Free shipping over ₹2,999 · COD available</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3D STUDIO ============ -->
+    <section class="studio section" id="studio">
+      <div class="wrap studio-grid">
+        <div class="studio-copy reveal">
+          <p class="eyebrow dark"><span class="eyebrow-dot"></span> The 3D studio</p>
+          <h2 class="sec-title">Not a flat photo.<br>A <em>360° showroom.</em></h2>
+          <p>Most stores show you one angle and hope for the best. Kinetiq hands the product to your customer — grab it, spin it, switch the colourway, even change the lighting, right on the page.</p>
+          <button class="btn btn-dark btn-lg" id="openStudio" type="button">Spin it in 3D
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(-90deg)"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </button>
+          <p class="studio-note">Works with mouse, touch and keyboard-friendly controls.</p>
+        </div>
+
+        <ol class="studio-steps">
+          <li class="reveal">
+            <span>01</span>
+            <div><h3>Grab &amp; spin</h3><p>Drag any product a full 360° with buttery inertia — then let auto-spin take over when you let go.</p></div>
+          </li>
+          <li class="reveal">
+            <span>02</span>
+            <div><h3>Switch colourways live</h3><p>Volt Lime, Cloud White or Midnight — recoloured on real 3D materials, not a swapped photo.</p></div>
+          </li>
+          <li class="reveal">
+            <span>03</span>
+            <div><h3>Set the mood</h3><p>Studio, Neon or Sunset lighting — the lights and the stage glow shift in real time.</p></div>
+          </li>
+          <li class="reveal">
+            <span>04</span>
+            <div><h3>Bag it → WhatsApp</h3><p>Quick view, promo codes and a cart that turns into a ready-to-send WhatsApp order.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FLASH DEAL ============ -->
+    <section class="deal section" id="deal">
+      <div class="wrap">
+        <div class="deal-card reveal">
+          <div class="deal-copy">
+            <p class="deal-flag"><i></i> Flash deal · today only</p>
+            <h2>Pulse Pro at <em>54% off.</em><br>Gone when the clock hits zero.</h2>
+            <p class="deal-sub">1.9” AMOLED, 14-day battery and an AI coach that answers back. Use code <b>VOLT15</b> in your bag for an extra 15% off.</p>
+
+            <div class="countdown" id="countdown" role="timer" aria-label="Time left in today's flash deal">
+              <div><strong id="cdH">00</strong><span>Hours</span></div>
+              <i>:</i>
+              <div><strong id="cdM">00</strong><span>Mins</span></div>
+              <i>:</i>
+              <div><strong id="cdS">00</strong><span>Secs</span></div>
+            </div>
+
+            <div class="deal-progress">
+              <div class="dp-head"><span><b id="claimedCount">37</b> of 50 claimed</span><span id="claimedPct">74% gone</span></div>
+              <div class="dp-bar"><span id="claimedBar"></span></div>
+            </div>
+
+            <div class="deal-cta">
+              <button class="btn btn-lime btn-lg" id="dealGrab" type="button">Grab the deal · ₹8,449</button>
+              <button class="btn btn-outline-light btn-lg" id="deal3d" type="button">Spin it in 3D</button>
+            </div>
+            <p class="deal-fine">No prepayment needed — reserve on WhatsApp, pay after we confirm stock.</p>
+          </div>
+
+          <div class="deal-visual" aria-hidden="true">
+            <div class="deal-orbit"></div>
+            <div class="deal-orbit orbit-2"></div>
+            <div class="deal-art" id="dealArt"></div>
+            <div class="deal-sticker"><span>FLASH</span><strong>−54%</strong><small>₹8,449</small></div>
+            <span class="deal-chip chip-1">14-day battery</span>
+            <span class="deal-chip chip-2">AMOLED · 2000 nits</span>
+            <span class="deal-chip chip-3">5 ATM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERKS ============ -->
+    <section class="perks section" id="perks">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <div>
+            <p class="eyebrow center"><span class="eyebrow-dot"></span> Why Kinetiq</p>
+            <h2 class="sec-title">Big specs. <em>No drama.</em></h2>
+          </div>
+        </div>
+        <div class="perk-grid">
+          <article class="perk reveal"><span class="perk-icon" data-icon="truck"></span><h3>Free shipping over ₹2,999</h3><p>Dispatched within 24 hours from our Mumbai warehouse. Flat ₹99 below that.</p></article>
+          <article class="perk reveal"><span class="perk-icon" data-icon="refresh"></span><h3>7-day easy returns</h3><p>Didn’t fall in love? Request a return on WhatsApp and we’ll arrange pickup.</p></article>
+          <article class="perk reveal"><span class="perk-icon" data-icon="shield"></span><h3>1-year warranty</h3><p>Every device is covered against manufacturing defects for a full year.</p></article>
+          <article class="perk reveal"><span class="perk-icon" data-icon="cod"></span><h3>Cash on delivery</h3><p>Pay when it arrives. COD is available on over 22,000 pincodes across India.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="reviews section" id="reviews">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Real people, real miles</p>
+            <h2 class="sec-title">12,000+ reviews.<br><em>4.8</em> average.</h2>
+          </div>
+          <div class="rating-big">
+            <strong>4.8</strong>
+            <div><span class="stars" aria-hidden="true">★★★★★</span><small>Across Google, Amazon &amp; our store</small></div>
+          </div>
+        </div>
+        <div class="review-grid">
+          <article class="review reveal">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <p>“The Aero Runner feels almost illegal to run in — I shaved 40 seconds off my 5K and my knees stopped complaining. Volt Lime is even louder in person.”</p>
+            <footer><span class="rv-av">RK</span><div><strong>Rohan Kulkarni</strong><small>Pune · Verified buyer</small></div><span class="rv-tag">Aero Runner V2</span></footer>
+          </article>
+          <article class="review reveal">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <p>“I charge the Pulse Pro on Sunday and forget the charger exists till next Sunday. The 3D preview on the site is how I picked Volt Black in ten seconds.”</p>
+            <footer><span class="rv-av">AI</span><div><strong>Ananya Iyer</strong><small>Bengaluru · Verified buyer</small></div><span class="rv-tag">Pulse Pro</span></footer>
+          </article>
+          <article class="review reveal">
+            <div class="stars" aria-label="4 out of 5">★★★★<span class="star-dim">★</span></div>
+            <p>“Sonic ANC killed the Mumbai local’s noise completely. 60 hours of battery is not marketing — I’ve charged them twice in a month. Bass is tight, not boomy.”</p>
+            <footer><span class="rv-av">FS</span><div><strong>Farhan Sheikh</strong><small>Hyderabad · Verified buyer</small></div><span class="rv-tag">Sonic ANC</span></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AGENCY ============ -->
+    <section class="agency" id="agency">
+      <div class="wrap">
+        <div class="agency-card reveal">
+          <div class="agency-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Like this store?</p>
+            <h2>Your products deserve a <em>3D showroom,</em> not a template.</h2>
+            <p>This Kinetiq demo is a live concept crafted by IndiaStoreTech — 3D product spins, live variant switching, lighting moods, cart and WhatsApp checkout included. We design and build fast, interactive 3D websites for D2C brands, shops, cafés, salons and more.</p>
+            <div class="agency-stats">
+              <span><b>3D</b> product shows</span>
+              <span><b>24h</b> reply time</span>
+              <span><b>100%</b> custom-built</span>
+            </div>
+          </div>
+          <div class="agency-actions">
+            <a class="btn btn-lime btn-lg btn-block" href="https://indiastoretech.com/?utm_source=shop-3d&utm_medium=cta&utm_campaign=3d_demos" target="_blank" rel="noopener">Built by IndiaStoreTech — Get Your 3D Website <span aria-hidden="true">→</span></a>
+            <a class="agency-wa" href="#" data-wa-ist>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+              <span>Or WhatsApp us your idea: “Hi IndiaStoreTech, I want a website like Kinetiq”</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <aside class="drawer" id="cart-drawer">
-    <div>
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>Your Cart</h3>
-        <button class="pill" id="close-cart">Close</button>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="Kinetiq — back to top">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="32" height="32"><rect width="40" height="40" rx="11" fill="#c8ff2e"/><path d="M23 6 11 23h7l-2 11 13-18h-8z" fill="#0c0d10"/></svg>
+          </span>
+          <span class="logo-text">KINETIQ<small>Move different.</small></span>
+        </a>
+        <p>Wearables, audio and footwear engineered in Mumbai, delivered across India. This is a demo store concept — every product is fictional.</p>
+        <a class="footer-wa" href="#" data-wa-general>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+          Order or ask on WhatsApp
+        </a>
       </div>
-      <div class="cart-items" id="cart-items"></div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h4>Shop</h4>
+          <a href="#shop" data-nav-cat="wearables">Wearables</a>
+          <a href="#shop" data-nav-cat="audio">Audio</a>
+          <a href="#shop" data-nav-cat="footwear">Footwear</a>
+          <a href="#shop" data-nav-cat="essentials">Essentials</a>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#studio">3D Studio</a>
+          <a href="#deal">Flash Deal</a>
+          <a href="#perks">Why Kinetiq</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div>
+          <h4>More demos</h4>
+          <a href="../index.html">All 3D Demos</a>
+          <a href="../cafe-3d/index.html">Café Demo</a>
+          <a href="../salon-3d/index.html">Salon Demo</a>
+        </div>
+      </nav>
     </div>
-    <div>
-      <div class="cart-row"><strong>Total</strong><strong id="cart-total">₹0</strong></div>
-      <button class="btn btn-whatsapp" id="wa-checkout" style="width:100%; margin-top:12px;">Checkout on WhatsApp</button>
+    <div class="wrap footer-bottom">
+      <p>Kinetiq is a fictional brand concept created by IndiaStoreTech for demonstration purposes. Prices, reviews, specs and the flash-deal timer are illustrative. © 2026 IndiaStoreTech · hello@indiastoretech.com</p>
+      <p class="footer-note">Demo bag is saved in your browser. Checkout opens WhatsApp.</p>
     </div>
-  </aside>
-
-  <footer class="container footer">
-    <span>Modern Retail Shop 3D Demo · IndiaStoreTech</span>
-    <span>indiastoretech.com · <a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></span>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
-    const products = [
-      { id: 1, name: "AeroStride 3D Runner", price: 3499, desc: "Breathable knit upper with responsive 3D cushioned sole." },
-      { id: 2, name: "ChronoPulse Smart Watch", price: 2999, desc: "Matte alloy case, AMOLED dial, and 10-day battery life." },
-      { id: 3, name: "PulsePods Studio Buds", price: 1899, desc: "Clear acoustic drivers with compact pocket charging case." }
-    ];
-    let cart = [];
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <header class="cd-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Your bag</p>
+        <h2 id="cartTitle">Bag <span id="cartTitleCount">(0)</span></h2>
+      </div>
+      <button class="icon-btn cd-close" id="cartClose" type="button" aria-label="Close bag">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </header>
 
-    const prodContainer = document.getElementById("product-list");
-    prodContainer.innerHTML = products.map((p) => `
-      <article class="product-card">
-        <div>
-          <h3>${p.name}</h3>
-          <p style="color:var(--muted); margin-top:6px; font-size:0.9rem;">${p.desc}</p>
-          <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
+    <div class="cd-ship" id="cartShip"></div>
+    <div class="cd-items" id="cartItems"></div>
+
+    <div class="cd-empty" id="cartEmpty">
+      <div class="cd-empty-art" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.6 7H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+      </div>
+      <h3>Your bag is feeling light.</h3>
+      <p>Add a bestseller — or grab the Pulse Pro flash deal before the clock runs out.</p>
+      <button class="btn btn-lime" id="cartEmptyShop" type="button">Shop bestsellers</button>
+    </div>
+
+    <footer class="cd-foot" id="cartFoot">
+      <div class="cd-promo">
+        <label for="promoInput">Promo code</label>
+        <div class="cd-promo-row">
+          <input id="promoInput" type="text" placeholder="Try VOLT15" autocomplete="off" spellcheck="false" maxlength="20" aria-describedby="promoMsg">
+          <button class="btn btn-outline-light" id="promoApply" type="button">Apply</button>
         </div>
-        <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
-      </article>
-    `).join("");
+        <p class="cd-promo-msg" id="promoMsg" role="status"></p>
+      </div>
+      <dl class="cd-totals">
+        <div><dt>Subtotal</dt><dd id="tSubtotal">₹0</dd></div>
+        <div class="is-discount" id="tDiscountRow" hidden><dt id="tDiscountLabel">VOLT15 · 15% off</dt><dd id="tDiscount">−₹0</dd></div>
+        <div><dt>Shipping</dt><dd id="tShipping">—</dd></div>
+        <div class="cd-grand"><dt>Total</dt><dd id="tTotal">₹0</dd></div>
+      </dl>
+      <a class="btn btn-wa btn-lg btn-block cd-checkout" id="checkoutBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+        <span id="checkoutLabel">Checkout on WhatsApp</span>
+      </a>
+      <p class="cd-fine">Opens WhatsApp with your bag summary. No payment needed here — we confirm stock and share a payment link.</p>
+    </footer>
+  </aside>
 
-    function renderCart() {
-      document.getElementById("cart-count").textContent = cart.length;
-      const total = cart.reduce((sum, item) => sum + item.price, 0);
-      document.getElementById("cart-total").textContent = `₹${total.toLocaleString("en-IN")}`;
-      document.getElementById("cart-items").innerHTML = cart.length
-        ? cart.map((item) => `<div class="cart-row"><span>${item.name}</span><span>₹${item.price.toLocaleString("en-IN")}</span></div>`).join("")
-        : `<p style="color:var(--muted); font-size:0.9rem;">Your cart is empty.</p>`;
-    }
-    window.addToCart = (id) => {
-      const found = products.find((p) => p.id === id);
-      if (found) { cart.push(found); renderCart(); document.getElementById("cart-drawer").classList.add("open"); }
-    };
-    renderCart();
+  <!-- ============ QUICK VIEW MODAL ============ -->
+  <div class="quick" id="quick" aria-hidden="true">
+    <div class="quick-backdrop" data-quick-close></div>
+    <div class="quick-dialog" role="dialog" aria-modal="true" aria-labelledby="qName">
+      <button class="icon-btn quick-close" id="quickClose" type="button" aria-label="Close quick view">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+      <div class="quick-grid">
+        <div class="quick-tile" id="qTile">
+          <span class="p-badge" id="qBadge"></span>
+          <div class="quick-art" id="qArt"></div>
+          <p class="quick-hint" id="qHint">Psst — spin the real 3D version in the studio ↑</p>
+        </div>
+        <div class="quick-info">
+          <p class="p-cat" id="qCat"></p>
+          <h2 id="qName"></h2>
+          <p class="quick-tag" id="qTag"></p>
+          <div class="quick-rating"><span class="stars" aria-hidden="true">★★★★★</span><span id="qRating"></span></div>
+          <p class="quick-price"><strong id="qPrice"></strong><s id="qMrp"></s><em id="qOff"></em></p>
+          <p class="quick-desc" id="qDesc"></p>
+          <div class="quick-group">
+            <span class="sp-label"><span id="qVariantLabel">Colourway</span> <b id="qVariantName"></b></span>
+            <div class="swatches" id="qSwatches" role="group" aria-label="Choose variant"></div>
+          </div>
+          <ul class="quick-specs" id="qSpecs"></ul>
+          <div class="quick-buy">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" id="qDec" aria-label="Decrease quantity"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+              <strong id="qQty">1</strong>
+              <button type="button" id="qInc" aria-label="Increase quantity"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+            </div>
+            <button class="btn btn-lime btn-lg" id="qAdd" type="button">Add to bag</button>
+          </div>
+          <button class="quick-wa" id="qWa" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+            Buy this on WhatsApp
+          </button>
+          <button class="quick-spin" id="quickSpin" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg>
+            Spin the real 3D model
+          </button>
+          <p class="quick-trust">Free shipping over ₹2,999 · 7-day returns · 1-year warranty · COD available</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    const drawer = document.getElementById("cart-drawer");
-    document.getElementById("open-cart").onclick = () => drawer.classList.add("open");
-    document.getElementById("close-cart").onclick = () => drawer.classList.remove("open");
-    document.getElementById("wa-checkout").onclick = () => {
-      if (!cart.length) return;
-      const summary = cart.map((i) => `${i.name} (₹${i.price})`).join(", ");
-      const total = cart.reduce((s, i) => s + i.price, 0);
-      window.location.href = `mailto:hello@indiastoretech.com?subject=${encodeURIComponent("IndiaStoreTech 3D Demo")}&body=${encodeURIComponent(`Hi IndiaStoreTech Shop Demo, order: ${summary}. Total: ₹${total}`)}`;
-    };
+  <!-- FAB + toast -->
+  <a class="fab-wa" href="#" data-wa-general aria-label="Chat with Kinetiq on WhatsApp">
+    <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+    <span class="fab-tip">Ask about an order</span>
+  </a>
 
-    let secs = 2 * 3600 + 45 * 60 + 19;
-    setInterval(() => {
-      secs = Math.max(0, secs - 1);
-      const h = String(Math.floor(secs / 3600)).padStart(2, "0");
-      const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
-      const s = String(secs % 60).padStart(2, "0");
-      document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
-    }, 1000);
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    (function () {
-      const canvas = document.getElementById("shop-canvas");
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / 330, 0.1, 100);
-      camera.position.set(0, 1.3, 4.6);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-      const spot = new THREE.DirectionalLight(0xffffff, 1.6);
-      spot.position.set(2.5, 5, 3);
-      scene.add(spot);
-
-      const podium = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.4, 1.55, 0.35, 36),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.5 })
-      );
-      podium.position.y = -0.65;
-
-      const prodMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.25, metalness: 0.65 });
-      const itemMesh = new THREE.Mesh(new THREE.TorusKnotGeometry(0.68, 0.22, 100, 18), prodMat);
-      itemMesh.position.y = 0.25;
-      scene.add(podium, itemMesh);
-
-      document.querySelectorAll("[data-color]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("[data-color]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          prodMat.color.setHex(Number(btn.dataset.color));
-        });
-      });
-      document.getElementById("toggle-light").onclick = () => {
-        spot.intensity = spot.intensity > 2 ? 1.6 : 2.8;
-      };
-
-      function resize() {
-        const w = canvas.clientWidth || 460;
-        renderer.setSize(w, 330, false);
-        camera.aspect = w / 330;
-        camera.updateProjectionMatrix();
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      function renderLoop() {
-        requestAnimationFrame(renderLoop);
-        itemMesh.rotation.y += 0.012;
-        podium.rotation.y += 0.004;
-        renderer.render(scene, camera);
-      }
-      renderLoop();
-    })();
-  </script>
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,294 +1,492 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sunbeam Cafe 3D Demo — IndiaStoreTech</title>
-  <link rel="stylesheet" href="../shared.css" />
-  <style>
-    body {
-      --bg: #17100c;
-      --surface: #241913;
-      --surface-2: #302119;
-      --text: #fff7ed;
-      --muted: #dec7b2;
-      --accent: #f59e0b;
-      --border: rgba(255, 237, 213, 0.14);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Brew &amp; Bloom — Specialty Coffee Roasters | 3D Café Demo by IndiaStoreTech</title>
+  <meta name="description" content="Brew & Bloom, Bandra West — small-batch coffee, fresh bakes and a warm corner to slow down. Order or book a table on WhatsApp. Interactive 3D café website demo by IndiaStoreTech.">
+  <meta name="theme-color" content="#140b07">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140b07'/%3E%3Cpath d='M18 26h24v10a12 12 0 0 1-12 12h0A12 12 0 0 1 18 36V26zm24 3h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23e0aa55' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
     }
-    .topbar { background: rgba(23, 16, 12, 0.85); }
-    .hero {
-      padding: 52px 0 36px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.12; margin: 12px 0; }
-    .hero p { color: var(--muted); margin-bottom: 20px; }
-    #cafe-canvas {
-      width: 100%;
-      height: 340px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at top, #462c1c, #17100c 72%);
-      display: block;
-    }
-    .section { padding: 36px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .menu-grid, .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .card-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-weight: 700; }
-    .price { color: #fbbf24; }
-    .card p { color: var(--muted); font-size: 0.9rem; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      width: min(440px, 100%);
-    }
-    .field { margin-top: 12px; display: grid; gap: 6px; font-size: 0.88rem; }
-    .field input, .field select {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-    }
-    @media (max-width: 860px) {
-      .hero, .menu-grid, .info-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  }
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html">IndiaStoreTech <span>/ Sunbeam Cafe 3D</span></a>
-      <nav class="nav-links">
-        <a class="pill" href="../index.html">Showcase Hub</a>
-        <a class="pill active" href="index.html">Cafe 3D</a>
-        <a class="pill" href="../salon-3d/index.html">Salon 3D</a>
-        <a class="pill" href="../shop-3d/index.html">Shop 3D</a>
-      </nav>
+  <a class="skip-link" href="#menu">Skip to menu</a>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="pl-cup">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M16 26h28v11a14 14 0 0 1-28 0V26Z"/><path d="M44 29h4a6 6 0 0 1 0 12h-4"/><path d="M24 12c-2 4 2 5 0 9M33 10c-2 4 2 5 0 9"/>
+        </svg>
+      </div>
+      <p class="pl-brand">Brew &amp; Bloom</p>
+      <p class="pl-sub">Warming the cups…</p>
+      <div class="pl-bar"><span id="plBar"></span></div>
+    </div>
+  </div>
+
+  <!-- Top utility strip -->
+  <div class="topstrip">
+    <a href="../index.html" class="topstrip-back">
+      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 6 10l6 6"/></svg>
+      All 3D Demos
+    </a>
+    <span class="topstrip-mid">Bandra West, Mumbai · Roasting fresh every Tuesday</span>
+    <a class="topstrip-cta" href="https://indiastoretech.com/?utm_source=cafe-3d&utm_medium=cta&utm_campaign=3d_demos" target="_blank" rel="noopener">
+      Built by IndiaStoreTech — Get Your 3D Website <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="Brew and Bloom — home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="20" cy="20" r="18.5" stroke-opacity=".35"/>
+          <path d="M11 17h16v7a8 8 0 0 1-16 0v-7Z"/><path d="M27 19h2.5a3.6 3.6 0 0 1 0 7.2H27"/><path d="M16 10c-1.3 2.4 1.3 3.2 0 5.4M21 9c-1.3 2.4 1.3 3.2 0 5.4"/>
+        </svg>
+      </span>
+      <span class="logo-text">Brew <em>&amp;</em> Bloom<small>Specialty Coffee · Est. 2016</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#menu">Menu</a>
+      <a href="#craft">Our Craft</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit Us</a>
+      <button class="btn btn-ghost nav-mobile-book" type="button" data-open-booking>Book a Table</button>
+      <a class="btn btn-gold nav-mobile-wa" href="#" data-wa-order>Order on WhatsApp</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn btn-ghost" type="button" data-open-booking>
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4.5" width="14" height="13" rx="2.5"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>
+        Book a Table
+      </button>
+      <a class="btn btn-gold" href="#" data-wa-order>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+        Order on WhatsApp
+      </a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class="pill">Sunbeam Cafe Inspired · Three.js + GSAP</span>
-        <h1>Golden Morning Brews & Warm Bakery Moments</h1>
-        <p>Sun-drenched espresso pours, flaky croissants, and effortless table bookings—built as a 3D interactive cafe demo by IndiaStoreTech.</p>
-        <div class="nav-links">
-          <button class="btn btn-primary" id="open-booking">Book a Table</button>
-          <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=IndiaStoreTech%203D%20Demo&body=Hi%20Sunbeam%20Cafe%2C%20I%20would%20like%20to%20place%20an%20order.">Order on WhatsApp</a>
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-label="Brew and Bloom introduction">
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="grain"></span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow hero-el"><span class="eyebrow-dot"></span> Bandra West, Mumbai · Small-batch roastery</p>
+        <h1 class="hero-el">Slow mornings.<br><em>Bold brews.</em></h1>
+        <p class="lead hero-el">Single-origin beans, roasted in-house every Tuesday and poured with obsessive care. Pull up a chair — or get your fix delivered straight to your door on WhatsApp.</p>
+        <div class="hero-cta hero-el">
+          <a class="btn btn-gold btn-lg" href="#" data-wa-order>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn-outline btn-lg" href="#menu">
+            Explore the Menu
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-proof hero-el">
+          <div class="proof-avatars" aria-hidden="true">
+            <span>AK</span><span>RS</span><span>MP</span><span>+</span>
+          </div>
+          <div class="proof-item">
+            <strong>4.9 <span class="star">★</span></strong>
+            <small>2,400+ happy regulars</small>
+          </div>
+          <span class="proof-div" aria-hidden="true"></span>
+          <div class="proof-item">
+            <strong>Roasted in-house</strong>
+            <small>Every bean, every Tuesday</small>
+          </div>
+          <span class="proof-div" aria-hidden="true"></span>
+          <div class="proof-item">
+            <strong id="heroOpenLabel">Open today</strong>
+            <small>8:00 AM – 11:00 PM</small>
+          </div>
         </div>
       </div>
-      <canvas id="cafe-canvas"></canvas>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <canvas id="cafe3d" aria-label="Interactive 3D coffee cup with floating roasted coffee beans" role="img"></canvas>
+        <div class="fallback-cup" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke="currentColor" stroke-width="2"><path d="M30 48h52v20a26 26 0 0 1-52 0V48Z"/><path d="M82 54h6a11 11 0 0 1 0 22h-6"/><path d="M46 24c-4 8 4 10 0 18M60 20c-4 8 4 10 0 18M74 24c-4 8 4 10 0 18"/></svg>
+        </div>
+        <div class="float-card fc-1 glass">
+          <span class="fc-badge">House favourite</span>
+          <strong>Velvet Cardamom Latte</strong>
+          <small>Double shot · oat milk · raw cacao</small>
+        </div>
+        <div class="float-card fc-2 glass">
+          <div class="fc-stars" aria-hidden="true">★★★★★</div>
+          <strong>“The best flat white in Bandra.”</strong>
+          <small>— Ananya, Google review</small>
+        </div>
+        <div class="stage-hint glass">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/><circle cx="12" cy="12" r="2.2"/></svg>
+          <span>Move your cursor &amp; scroll — the cup follows</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#menu" aria-label="Scroll to menu">
+        <span class="scroll-line"><i></i></span>
+        <span>Scroll to explore</span>
+      </a>
     </section>
 
-    <section class="section">
-      <div class="section-head">
-        <h2>Interactive Menu</h2>
-        <div class="filter-row" id="menu-filters">
-          <button class="pill active" data-cat="all">All</button>
-          <button class="pill" data-cat="coffee">Signature Coffees</button>
-          <button class="pill" data-cat="bakery">Bakery</button>
-          <button class="pill" data-cat="combos">Combos</button>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Single-origin beans</span><i>✦</i><span>Roasted every Tuesday</span><i>✦</i><span>Fresh bakes at 8 AM</span><i>✦</i><span>Latte art on request</span><i>✦</i><span>Pet friendly patio</span><i>✦</i>
+        <span>Single-origin beans</span><i>✦</i><span>Roasted every Tuesday</span><i>✦</i><span>Fresh bakes at 8 AM</span><i>✦</i><span>Latte art on request</span><i>✦</i><span>Pet friendly patio</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ MENU (scroll-driven) ============ -->
+    <section class="menu" id="menu" aria-labelledby="menuTitle">
+      <div class="menu-inner">
+        <div class="menu-head">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The Menu</p>
+          <h2 id="menuTitle">Roasted, baked &amp; <em>poured daily.</em></h2>
+          <p class="menu-desc">Small-batch, big-flavour. Every cup is dialled in fresh each morning — and every plate comes out of our own kitchen.</p>
+
+          <div class="menu-tabs" role="tablist" aria-label="Menu categories" id="menuTabs">
+            <button class="chip is-active" type="button" role="tab" aria-selected="true" data-filter="all">All <span>09</span></button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="coffee">Signature Coffees <span>04</span></button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="bakery">Bakery <span>03</span></button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-filter="combos">Combos <span>02</span></button>
+          </div>
+
+          <div class="menu-progress" aria-hidden="true"><span id="menuProgress"></span></div>
+          <p class="menu-hint" id="menuHint">
+            <span class="hint-desktop">Keep scrolling — the menu slides sideways</span>
+            <span class="hint-mobile">Swipe the cards to browse →</span>
+          </p>
+        </div>
+
+        <div class="menu-viewport" id="menuViewport">
+          <div class="menu-track" id="menuTrack">
+            <!-- Cards are rendered by app.js from the MENU array -->
+          </div>
         </div>
       </div>
-      <div class="menu-grid" id="menu-list"></div>
     </section>
 
-    <section class="section">
-      <div class="info-grid">
-        <div class="card">
-          <h3>Guest Reviews</h3>
-          <p style="margin-top:8px;">“Best sunlit pour-over corner in town. Smooth menu and instant table booking.” — <strong>Rhea M.</strong></p>
+    <!-- ============ CRAFT / STORY ============ -->
+    <section class="craft" id="craft" aria-labelledby="craftTitle">
+      <div class="craft-inner">
+        <div class="craft-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Our Craft</p>
+          <h2 id="craftTitle">From a green bean to your <em>favourite cup.</em></h2>
+          <p>We started Brew &amp; Bloom in 2016 with one tiny drum roaster and a stubborn belief: great coffee doesn’t need to be complicated — just cared for. Today we source from four family estates in Chikmagalur and Coorg, roast in 12 kg batches, and bake everything before sunrise.</p>
+          <ul class="craft-list">
+            <li><span>01</span><div><strong>Traceable single origins</strong><p>Direct trade with four family estates in Karnataka.</p></div></li>
+            <li><span>02</span><div><strong>Roasted within 48 hours</strong><p>Never sitting on a shelf — beans reach you at peak flavour.</p></div></li>
+            <li><span>03</span><div><strong>Kitchen on-site</strong><p>Croissants laminated by hand, cakes baked fresh every morning.</p></div></li>
+          </ul>
+          <a class="btn btn-outline" href="#visit">Come say hello <span aria-hidden="true">→</span></a>
         </div>
-        <div class="card">
-          <h3>Location & Hours</h3>
-          <p style="margin-top:8px;">Sunbeam Lane, Indiranagar • Open Daily 7:30 AM – 10:30 PM</p>
-        </div>
-        <div class="card">
-          <h3>Built by IndiaStoreTech</h3>
-          <p style="margin-top:8px;">Want this 3D cafe experience for your brand? Launch faster with WhatsApp ordering.</p>
+
+        <div class="craft-stats">
+          <div class="stat-card glass reveal">
+            <p class="stat-num"><span data-count="12">0</span><i>k+</i></p>
+            <p class="stat-label">Cups poured since 2016</p>
+          </div>
+          <div class="stat-card glass reveal">
+            <p class="stat-num"><span data-count="4">0</span><i>.9</i></p>
+            <p class="stat-label">Google rating across 2,400+ reviews</p>
+          </div>
+          <div class="stat-card glass reveal">
+            <p class="stat-num"><span data-count="4">0</span><i> estates</i></p>
+            <p class="stat-label">Family farms we buy from directly</p>
+          </div>
+          <div class="craft-note glass reveal">
+            <p class="eyebrow">Barista’s pick</p>
+            <p class="quote">“If you only try one thing, make it the Velvet Cardamom Latte — iced, with an extra shot.”</p>
+            <div class="note-by"><span class="note-avatar">K</span><div><strong>Kabir Mehta</strong><small>Head Barista, 8 years behind the bar</small></div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="cta-strip">
-      <div>
-        <h3>Built by IndiaStoreTech — Get Your 3D Website</h3>
-        <p>Custom 3D menu showcases, table reservations, and WhatsApp order flows for cafes and restaurants.</p>
+    <!-- ============ REVIEWS ============ -->
+    <section class="reviews" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Word on the street</p>
+        <h2 id="reviewsTitle">Loved by <em>Bandra’s</em> coffee people.</h2>
+        <div class="rating-summary">
+          <span class="rating-big">4.9</span>
+          <div><div class="stars" aria-hidden="true">★★★★★</div><small>Based on 2,400+ Google reviews</small></div>
+        </div>
       </div>
-      <div class="nav-links">
-        <a class="btn btn-primary" href="../index.html">Compare All 3 Demos</a>
-        <a class="btn btn-whatsapp" href="mailto:hello@indiastoretech.com?subject=IndiaStoreTech%203D%20Demo&body=Hi%20IndiaStoreTech%2C%20I%20want%20a%203D%20Cafe%20website.">Get Your 3D Website</a>
+
+      <div class="review-grid">
+        <article class="review-card glass reveal">
+          <div class="review-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="review-src">Google</span></div>
+          <p>“The cardamom latte is genuinely the best coffee I’ve had in Mumbai — and I’ve tried a lot. The space smells like heaven and the staff remember your name by day two.”</p>
+          <div class="review-by"><span class="avatar" style="--av:#c98a4b">AK</span><div><strong>Ananya Kulkarni</strong><small>Regular since 2019 · 48 reviews</small></div></div>
+        </article>
+        <article class="review-card glass reveal">
+          <div class="review-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="review-src">Google</span></div>
+          <p>“Ordered a Sunrise Combo on WhatsApp during a chaotic Monday morning — it reached my office in 22 minutes, still piping hot. The croissant shattered, as it should.”</p>
+          <div class="review-by"><span class="avatar" style="--av:#a8694a">RS</span><div><strong>Rohan Shetty</strong><small>Local Guide · 112 reviews</small></div></div>
+        </article>
+        <article class="review-card glass reveal">
+          <div class="review-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="review-src">Google</span></div>
+          <p>“Booked a corner table for my sister’s birthday via WhatsApp in under a minute. They remembered the candle, dimmed the lights and played her favourite song. Pure warmth.”</p>
+          <div class="review-by"><span class="avatar" style="--av:#b98f6e">MP</span><div><strong>Meher Patel</strong><small>Visited 6 times · 21 reviews</small></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="visit" id="visit" aria-labelledby="visitTitle">
+      <div class="visit-inner">
+        <div class="visit-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Find us</p>
+          <h2 id="visitTitle">Your table is <em>waiting.</em></h2>
+          <p class="visit-lead">A quiet, plant-filled corner off Linking Road — 3 minutes from Bandra station. Come for the coffee, stay for the afternoon.</p>
+
+          <div class="visit-card glass">
+            <div class="visit-row">
+              <span class="visit-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11.5A7 7 0 0 0 5 9.5C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <div><strong>Brew &amp; Bloom Coffee Roasters</strong><p>Shop 4, Rosewood Lane, off Linking Road,<br>Bandra West, Mumbai 400050</p></div>
+            </div>
+            <div class="visit-row">
+              <span class="visit-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+              <div><strong>Opening hours <span class="status-pill" id="openPill">Open now</span></strong><p>Mon – Sun · 8:00 AM – 11:00 PM<br>Kitchen open till 10:30 PM</p></div>
+            </div>
+            <div class="visit-actions">
+              <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Brew+and+Bloom+Coffee+Rosewood+Lane+Bandra+West+Mumbai" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">↗</span></a>
+              <button class="btn btn-outline" type="button" data-open-booking>Reserve a table</button>
+            </div>
+          </div>
+
+          <div class="visit-perks">
+            <span class="perk"><i aria-hidden="true">✦</i> Free high-speed Wi-Fi</span>
+            <span class="perk"><i aria-hidden="true">✦</i> Pet-friendly patio</span>
+            <span class="perk"><i aria-hidden="true">✦</i> Live acoustic Fridays, 8 PM</span>
+            <span class="perk"><i aria-hidden="true">✦</i> Wheelchair accessible</span>
+          </div>
+        </div>
+
+        <div class="map-wrap reveal" aria-label="Illustrated map showing Brew and Bloom on Rosewood Lane, off Linking Road">
+          <div class="map-card">
+            <div class="map-art" aria-hidden="true">
+              <span class="road road-h road-1"></span>
+              <span class="road road-h road-2"></span>
+              <span class="road road-v road-3"></span>
+              <span class="road road-v road-4"></span>
+              <span class="road road-diag"></span>
+              <span class="map-block mb-1"></span><span class="map-block mb-2"></span><span class="map-block mb-3"></span><span class="map-block mb-4"></span><span class="map-block mb-5"></span>
+              <span class="map-park">Rose Garden</span>
+              <span class="map-label ml-1">Linking Road</span>
+              <span class="map-label ml-2">Rosewood Lane</span>
+              <span class="map-label ml-3">Bandra Station · 3 min</span>
+              <span class="map-pin"><span class="pin-pulse"></span><svg viewBox="0 0 24 32" width="34" height="44" fill="#e0aa55" stroke="#140b07" stroke-width="1.4"><path d="M12 1C5.9 1 1 5.9 1 12c0 8.2 11 19 11 19s11-10.8 11-19c0-6.1-4.9-11-11-11Z"/><circle cx="12" cy="12" r="4.2" fill="#140b07" stroke="none"/></svg></span>
+            </div>
+            <div class="map-foot">
+              <div><strong>Brew &amp; Bloom</strong><small>Rosewood Lane, Bandra West</small></div>
+              <span class="open-chip" id="mapOpenChip">Open now</span>
+            </div>
+          </div>
+          <div class="map-tip glass">
+            <span class="map-tip-ic" aria-hidden="true">☕</span>
+            <p><strong>First visit tip</strong> Mention this page at the counter and get a free shot of espresso in your first drink.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="booking-modal">
-    <div class="modal">
-      <h3>Reserve a Sunbeam Table</h3>
-      <form id="booking-form">
-        <div class="field"><label>Your Name</label><input type="text" id="b-name" required placeholder="Aarav Sharma" /></div>
-        <div class="field"><label>Guests</label><select id="b-guests"><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option></select></div>
-        <div class="field"><label>Preferred Time</label><input type="time" id="b-time" value="09:30" required /></div>
-        <div class="nav-links" style="margin-top:16px;">
-          <button type="submit" class="btn btn-primary">Confirm via WhatsApp</button>
-          <button type="button" class="btn btn-ghost" id="close-booking">Close</button>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-cta">
+      <div class="footer-cta-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Craving already?</p>
+        <h2>Skip the queue.<br><em>We’ll keep it warm.</em></h2>
+        <p>Order ahead on WhatsApp for pickup or delivery, or reserve your favourite corner in under a minute.</p>
+        <div class="footer-cta-btns">
+          <a class="btn btn-gold btn-lg" href="#" data-wa-order>Order on WhatsApp</a>
+          <button class="btn btn-outline btn-lg" type="button" data-open-booking>Book a Table</button>
         </div>
-      </form>
+      </div>
+      <div class="agency-card glass reveal">
+        <p class="eyebrow">Like this website?</p>
+        <h3>Get a 3D website that turns visitors into <em>regulars.</em></h3>
+        <p>This café demo is a live concept crafted by IndiaStoreTech. We design and build fast, interactive 3D websites with WhatsApp ordering built in — for cafés, salons, shops and more.</p>
+        <a class="btn btn-gold btn-lg btn-block" href="https://indiastoretech.com/?utm_source=cafe-3d&utm_medium=cta&utm_campaign=3d_demos" target="_blank" rel="noopener">Built by IndiaStoreTech — Get Your 3D Website <span aria-hidden="true">→</span></a>
+        <a class="agency-wa" href="#" data-wa-ist>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Z"/></svg>
+          Or WhatsApp us your idea: “Hi IndiaStoreTech, I want a website like Brew &amp; Bloom”
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-brand">
+        <span class="logo-text">Brew <em>&amp;</em> Bloom<small>Specialty Coffee · Bandra West</small></span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#menu">Menu</a><a href="#craft">Our Craft</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+        <a href="../index.html">All 3D Demos</a><a href="../salon-3d/index.html">Salon Demo</a><a href="../shop-3d/index.html">Shop Demo</a>
+      </nav>
+      <p class="footer-fine">Brew &amp; Bloom is a fictional brand concept created by IndiaStoreTech for demonstration purposes. Prices, reviews and details are illustrative. © 2026 IndiaStoreTech · hello@indiastoretech.com</p>
+    </div>
+  </footer>
+
+  <!-- ============ BOOKING MODAL ============ -->
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-booking></div>
+    <div class="modal-panel glass" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" tabindex="-1">
+      <button class="modal-close" type="button" data-close-booking aria-label="Close booking form">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+
+      <div id="bookingFormWrap">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Reserve your corner</p>
+        <h3 id="bookingTitle">Book a table at <em>Brew &amp; Bloom</em></h3>
+        <p class="modal-sub">Tell us when you’re coming — we’ll confirm your table on WhatsApp within minutes.</p>
+
+        <form id="bookingForm" novalidate>
+          <div class="field-row two">
+            <div class="field">
+              <label for="bkName">Your name</label>
+              <input id="bkName" name="name" type="text" autocomplete="name" placeholder="e.g. Aditi Sharma" required minlength="2">
+              <small class="err" data-err="bkName"></small>
+            </div>
+            <div class="field">
+              <label for="bkPhone">WhatsApp number</label>
+              <input id="bkPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required>
+              <small class="err" data-err="bkPhone"></small>
+            </div>
+          </div>
+          <div class="field-row three">
+            <div class="field">
+              <label for="bkDate">Date</label>
+              <input id="bkDate" name="date" type="date" required>
+              <small class="err" data-err="bkDate"></small>
+            </div>
+            <div class="field">
+              <label for="bkTime">Time</label>
+              <input id="bkTime" name="time" type="time" min="08:00" max="22:00" step="900" value="19:00" required>
+              <small class="err" data-err="bkTime"></small>
+            </div>
+            <div class="field">
+              <label for="bkGuests">Guests</label>
+              <select id="bkGuests" name="guests" required>
+                <option value="2">2 people</option>
+                <option value="3">3 people</option>
+                <option value="4">4 people</option>
+                <option value="5">5 people</option>
+                <option value="6">6 people</option>
+                <option value="7+">7+ (group)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="bkSeating">Seating preference</label>
+              <select id="bkSeating" name="seating">
+                <option>No preference</option>
+                <option>Window nook</option>
+                <option>Garden patio</option>
+                <option>Cozy indoor corner</option>
+                <option>Bar counter</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bkOccasion">Occasion <span class="opt">(optional)</span></label>
+              <select id="bkOccasion" name="occasion">
+                <option>Just coffee</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Work meeting</option>
+                <option>Date night</option>
+                <option>Other celebration</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bkNotes">Anything we should prepare? <span class="opt">(optional)</span></label>
+            <textarea id="bkNotes" name="notes" rows="2" placeholder="Allergies, cake candle, quiet table…"></textarea>
+          </div>
+          <button class="btn btn-gold btn-lg btn-block" type="submit">
+            Confirm booking on WhatsApp
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Z"/></svg>
+          </button>
+          <p class="form-note">No payment needed now. We’ll open WhatsApp with your booking summary — just hit send.</p>
+        </form>
+      </div>
+
+      <div class="booking-success" id="bookingSuccess" hidden>
+        <div class="success-ic" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21" opacity=".35"/><path d="m15 24.5 6.5 6.5L33.5 18"/></svg>
+        </div>
+        <h3>Your table request is <em>ready!</em></h3>
+        <p class="modal-sub">We’ve opened WhatsApp with your booking summary. If it didn’t open automatically, tap the button below.</p>
+        <div class="success-summary glass" id="bookingSummary"></div>
+        <a class="btn btn-gold btn-lg btn-block" id="bookingWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp &amp; send request</a>
+        <button class="btn btn-ghost btn-block" type="button" id="bookingAgain">Make another booking</button>
+      </div>
     </div>
   </div>
 
-  <footer class="container footer">
-    <span>Sunbeam Cafe 3D Demo · IndiaStoreTech</span>
-    <span>indiastoretech.com · <a href="mailto:hello@indiastoretech.com">hello@indiastoretech.com</a></span>
-  </footer>
+  <!-- ============ ORDER TRAY + FAB + TOAST ============ -->
+  <div class="order-tray glass" id="orderTray" hidden>
+    <div class="order-tray-info">
+      <span class="tray-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </span>
+      <div><strong id="trayCount">0 items</strong><small id="trayTotal">₹0</small></div>
+    </div>
+    <div class="order-tray-actions">
+      <button class="tray-clear" type="button" id="trayClear">Clear</button>
+      <a class="btn btn-gold btn-small" href="#" id="traySend">Send order on WhatsApp <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <a class="fab-wa" href="#" data-wa-order aria-label="Order on WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.7 12.66 8.1 8.1 0 0 1-10.9 1.6l-.36-.22-2.84.82.84-2.74-.24-.38A8.1 8.1 0 0 1 12.04 3.8Zm-3.3 4.1c-.2 0-.5.06-.72.36-.24.3-.9 1.02-.9 2.42 0 1.4 1.02 2.76 1.16 2.94.14.2 1.96 3.1 4.8 4.22 2.36.94 2.84.76 3.36.7.52-.04 1.66-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.08-.12-.28-.2-.6-.34-.3-.16-1.66-.82-1.92-.92-.26-.1-.44-.14-.64.14-.18.28-.72.92-.88 1.1-.16.2-.32.2-.6.08-.3-.14-1.26-.48-2.4-1.48-.88-.8-1.48-1.78-1.66-2.08-.16-.28-.02-.44.12-.58.14-.14.3-.34.44-.52.14-.16.2-.28.3-.48.08-.18.04-.36-.02-.5-.08-.14-.64-1.54-.88-2.1-.22-.54-.46-.48-.64-.48h-.5Z"/></svg>
+    <span class="fab-tip">Order or ask us anything</span>
+  </a>
+
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="app.js"></script>
   <script>
-    const items = [
-      { name: "Sunbeam Honey Latte", cat: "coffee", price: "₹240", desc: "Double espresso, wildflower honey, and velvety steamed milk." },
-      { name: "Cold Brew Citrus Tonic", cat: "coffee", price: "₹260", desc: "Slow-steeped arabica over orange peel tonic and ice." },
-      { name: "Almond Croissant", cat: "bakery", price: "₹210", desc: "Crisp laminated pastry filled with roasted almond frangipane." },
-      { name: "Sourdough Toast & Berry Compote", cat: "bakery", price: "₹230", desc: "Cultured butter, toasted country sourdough, and warm berries." },
-      { name: "Morning Sunshine Combo", cat: "combos", price: "₹420", desc: "Any signature coffee + almond croissant or sourdough plate." },
-      { name: "Workday Duo Box", cat: "combos", price: "₹690", desc: "Two brews + two bakery picks for smooth morning sessions." }
-    ];
-
-    const menuEl = document.getElementById("menu-list");
-    function renderMenu(cat) {
-      menuEl.innerHTML = items
-        .filter((item) => cat === "all" || item.cat === cat)
-        .map((item) => `<article class="card"><div class="card-top"><span>${item.name}</span><span class="price">${item.price}</span></div><p>${item.desc}</p></article>`)
-        .join("");
-      gsap.from("#menu-list .card", { y: 14, opacity: 0, duration: 0.35, stagger: 0.06, clearProps: "all" });
-    }
-    renderMenu("all");
-
-    document.querySelectorAll("#menu-filters .pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#menu-filters .pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderMenu(btn.dataset.cat);
-      });
-    });
-
-    const modal = document.getElementById("booking-modal");
-    document.getElementById("open-booking").onclick = () => modal.classList.add("open");
-    document.getElementById("close-booking").onclick = () => modal.classList.remove("open");
-    document.getElementById("booking-form").onsubmit = (e) => {
-      e.preventDefault();
-      const name = document.getElementById("b-name").value;
-      const guests = document.getElementById("b-guests").value;
-      const time = document.getElementById("b-time").value;
-      const text = encodeURIComponent(`Hi Sunbeam Cafe, I'd like to book a table for ${guests} at ${time} under ${name}.`);
-      window.location.href = `mailto:hello@indiastoretech.com?subject=${encodeURIComponent("IndiaStoreTech 3D Demo")}&body=${text}`;
-      modal.classList.remove("open");
-    };
-
-    (function () {
-      const canvas = document.getElementById("cafe-canvas");
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / 340, 0.1, 100);
-      camera.position.set(0, 1.1, 4.6);
-
-      scene.add(new THREE.AmbientLight(0xffedd5, 0.9));
-      const sun = new THREE.DirectionalLight(0xfbbf24, 1.8);
-      sun.position.set(3, 5, 3);
-      scene.add(sun);
-
-      const cupGroup = new THREE.Group();
-      const cup = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.95, 0.72, 1.25, 36),
-        new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.25 })
-      );
-      const crema = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.88, 0.88, 0.08, 32),
-        new THREE.MeshStandardMaterial({ color: 0x6f3b1e, roughness: 0.45 })
-      );
-      crema.position.y = 0.6;
-      const handle = new THREE.Mesh(
-        new THREE.TorusGeometry(0.36, 0.08, 16, 32, Math.PI),
-        new THREE.MeshStandardMaterial({ color: 0xfff7ed, roughness: 0.25 })
-      );
-      handle.position.set(0.92, 0.05, 0);
-      handle.rotation.z = -Math.PI / 2;
-      cupGroup.add(cup, crema, handle);
-      scene.add(cupGroup);
-
-      const beans = [];
-      const beanGeo = new THREE.SphereGeometry(0.11, 14, 14);
-      beanGeo.scale(1.3, 0.7, 0.9);
-      const beanMat = new THREE.MeshStandardMaterial({ color: 0x3b1e10, roughness: 0.5 });
-      for (let i = 0; i < 14; i++) {
-        const b = new THREE.Mesh(beanGeo, beanMat);
-        const angle = (i / 14) * Math.PI * 2;
-        b.position.set(Math.cos(angle) * 1.75, (i % 3 - 1) * 0.35, Math.sin(angle) * 1.75);
-        scene.add(b);
-        beans.push({ mesh: b, angle });
-      }
-
-      let mx = 0, my = 0, scrollFactor = 0;
-      window.addEventListener("mousemove", (e) => {
-        mx = (e.clientX / window.innerWidth - 0.5) * 1.2;
-        my = (e.clientY / window.innerHeight - 0.5) * 0.7;
-      });
-      window.addEventListener("scroll", () => {
-        scrollFactor = Math.min(window.scrollY / 600, 1);
-      });
-
-      function resize() {
-        const w = canvas.clientWidth || 460;
-        renderer.setSize(w, 340, false);
-        camera.aspect = w / 340;
-        camera.updateProjectionMatrix();
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      function tick() {
-        requestAnimationFrame(tick);
-        cupGroup.rotation.y += 0.007 + (mx - cupGroup.rotation.y) * 0.04;
-        cupGroup.rotation.x = 0.18 + my * 0.35 + scrollFactor * 0.25;
-        beans.forEach((item, idx) => {
-          item.angle += 0.008;
-          item.mesh.position.x = Math.cos(item.angle) * 1.75;
-          item.mesh.position.z = Math.sin(item.angle) * 1.75;
-          item.mesh.position.y += Math.sin(Date.now() * 0.003 + idx) * 0.002;
-        });
-        renderer.render(scene, camera);
-      }
-      tick();
-    })();
+    // Safety net: never leave visitors stuck on the preloader if a CDN is slow or blocked.
+    setTimeout(function () {
+      var p = document.getElementById('preloader');
+      if (p && !p.classList.contains('is-done')) { p.classList.add('is-done'); document.body.classList.add('is-loaded'); }
+    }, 5500);
   </script>
 </body>
 </html>
