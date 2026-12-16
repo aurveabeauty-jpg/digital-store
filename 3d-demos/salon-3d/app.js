@@ -4,7 +4,7 @@
 import {
   IST_PHONE, WA, MSG_IST, MSG_GENERAL, $, $$, reduceMotion, escapeHTML, toast,
   ICONS, CATEGORIES, LOOKS, TIME_SLOTS,
-} from './data.js';
+} from './data.js?v=quote2';
 import { lookSVG } from './looks.js';
 import { initSalonScene } from './scene.js';
 

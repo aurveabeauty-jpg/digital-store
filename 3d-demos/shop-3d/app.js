@@ -5,7 +5,7 @@
 import {
   WA, MSG_IST, MSG_GENERAL, $, $$, reduceMotion, escapeHTML, fmtINR, pctOff, toast,
   PROMO, FREE_SHIP_AT, SHIP_FEE, CATEGORIES, LIGHTS, FLASH, PRODUCTS, productById, MODEL_TO_PRODUCT, ICONS,
-} from './data.js';
+} from './data.js?v=quote2';
 
 const reduced = reduceMotion();
 const CAT_LABEL = { wearables: 'Wearables', audio: 'Audio', footwear: 'Footwear', essentials: 'Essentials' };
