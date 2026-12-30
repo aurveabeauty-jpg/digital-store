@@ -4,99 +4,72 @@
 <meta name="description" content="Discover new startups, apps and games. Founders list free, show verified revenue, and get featured to early adopters worldwide.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNX8L1LYF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNX8L1LYF8');</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b1020;color:#eef2ff}
-a{color:#7dd3fc}header{padding:56px 20px 30px;text-align:center;background:radial-gradient(800px 400px at 50% 0,#1e3a8a,transparent)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#030712;color:#f8fafc}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 400px at 20% 0%,#7c3aed33,transparent 60%),radial-gradient(600px 400px at 85% 10%,#ec489933,transparent 60%)}
+a{color:#7dd3fc}header{position:relative;padding:56px 20px 30px;text-align:center;background:#ffffff12;border:1px solid #ffffff22;border-radius:18px;margin:14px}
 h1{font-size:44px;margin:0}h1 span{color:#facc15}.sub{color:#c7d2fe;max-width:640px;margin:14px auto}
-.btn{display:inline-block;background:#facc15;color:#111;padding:13px 24px;border-radius:12px;font-weight:800;text-decoration:none;margin:6px}
-.btn2{background:#1e293b;color:#fff;border:1px solid #334155}
-.wrap{max-width:980px;margin:auto;padding:20px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.stat{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:16px 22px;text-align:center}.stat b{font-size:24px;color:#facc15;display:block}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer}.chip.on{background:#facc15;color:#111;font-weight:700}
-.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:18px;margin:12px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.logo{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#1e3a8a}
-.card h3{margin:0}.card p{margin:4px 0;color:#a5b4fc}.badge{background:#14532d;color:#86efac;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.rev{margin-left:auto;text-align:right}.rev b{font-size:20px;color:#4ade80}.rev small{color:#94a3b8;display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.price{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:22px}.price b{font-size:32px;color:#facc15}
-footer{text-align:center;color:#64748b;padding:30px}
-</style><style id="premium-theme">/* IndiaStoreTech premium theme - agency style on all pages */
-body{background:#030712!important;color:#f8fafc!important}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px 400px at 20% 0%,#7c3aed33,transparent 60%),radial-gradient(600px 400px at 85% 10%,#ec489933,transparent 60%),radial-gradient(500px 350px at 50% 100%,#0ea5e922,transparent 60%)}
-h1,h2{letter-spacing:-.02em}
-.card,.tile,.box,.panel,section,form{border-color:#ffffff22!important}
-.card,.tile,.box,.panel{background:#ffffff0d!important;backdrop-filter:blur(10px);border-radius:20px!important;box-shadow:0 18px 50px #00000055}
-a{color:#7dd3fc}
-button,.btn,input[type=submit]{background:#facc15!important;color:#111!important;border:0!important;border-radius:12px!important;font-weight:800}
-input,select,textarea{background:#0f172a!important;color:#fff!important;border:1px solid #334155!important;border-radius:12px!important}
-nav,header{background:#ffffff12!important;backdrop-filter:blur(14px);border:1px solid #ffffff22;border-radius:18px}
-</style><link rel="canonical" href="https://indiastoretech.com/launch.html">
-<meta property="og:type" content="website">
-<meta property="og:title" content="LaunchBoard — List Your Startup, App or Game Free">
-<meta property="og:description" content="List your startup, app or game free on LaunchBoard by IndiaStoreTech.">
-<meta property="og:url" content="https://indiastoretech.com/launch.html">
-<meta name="twitter:card" content="summary">
+.btn{display:inline-block;background:#facc15;color:#111;padding:13px 24px;border-radius:12px;font-weight:800;text-decoration:none;margin:6px;border:0;cursor:pointer;font-size:16px}.btn2{background:#1e293b;color:#fff;border:1px solid #334155}
+.wrap{position:relative;max-width:980px;margin:auto;padding:20px}.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.stat{background:#ffffff0d;border:1px solid #ffffff22;border-radius:14px;padding:16px 22px;text-align:center}.stat b{font-size:24px;color:#facc15;display:block}
+label{display:block;margin-top:12px;font-weight:700}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0;font:inherit}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}.chip{background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer}.chip.on{background:#facc15;color:#111;font-weight:700}
+.card{background:#ffffff0d;border:1px solid #ffffff22;border-radius:20px;padding:18px;margin:12px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 50px #00000055}
+.logo{position:relative;overflow:hidden;flex:0 0 56px;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;background:#1e3a8a;color:#facc15}.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.card h3{margin:0}.card p{margin:4px 0;color:#a5b4fc}.badge{background:#14532d;color:#86efac;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}.country{background:#1e293b;border:1px solid #334155;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.rev{margin-left:auto;text-align:right}.rev b{font-size:20px;color:#4ade80}.rev small{color:#94a3b8;display:block}.upvote{margin-top:8px;background:#1e293b;color:#fff;border:1px solid #475569;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:800}.upvote[aria-pressed="true"]{background:#facc15;color:#111}
+.grid,.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.price,.panel{background:#ffffff0d;border:1px solid #ffffff22;border-radius:20px;padding:22px}.price b{font-size:32px;color:#facc15}.rank{font-size:34px}.note{color:#94a3b8}.order{width:100%;text-align:center;margin:12px 0 4px}.subscribe{display:flex;gap:10px;flex-wrap:wrap}.subscribe input{flex:1;min-width:220px}.subscribe button{margin:6px 0}footer{text-align:center;color:#64748b;padding:30px;position:relative}
+@media(max-width:600px){h1{font-size:34px}header{margin:8px;padding:36px 14px 22px}.wrap{padding:14px}.card{align-items:flex-start}.rev{margin-left:72px;text-align:left}.btn{display:block;text-align:center}.subscribe .btn{width:100%}}
+</style><link rel="canonical" href="https://indiastoretech.com/launch.html"><meta property="og:type" content="website"><meta property="og:title" content="LaunchBoard — List Your Startup, App or Game Free"><meta property="og:description" content="List your startup, app or game free on LaunchBoard by IndiaStoreTech."><meta property="og:url" content="https://indiastoretech.com/launch.html"><meta name="twitter:card" content="summary">
 </head><body>
-<header><h1>🚀 Launch<span>Board</span></h1>
-<p class="sub">Discover new startups, apps & games before everyone else. Founders: list free, show your <b>verified revenue</b>, and get your first users.</p>
+<header><h1>🚀 Launch<span>Board</span></h1><p class="sub">Discover new startups, apps & games before everyone else. Founders: list free, show your <b>verified revenue</b>, and get your first users.</p>
 <a class="btn" href="#submit">Submit your startup — Free</a><a class="btn btn2" href="#board">Browse launches</a><a class="btn btn2" href="/rank.html">🏆 Rank Board — claim your rank</a>
-<div class="stats" style="margin-top:26px"><div class="stat"><b id="count">9</b>Launches</div><div class="stat"><b>100%</b>Free to list</div><div class="stat"><b>✓</b>Revenue verified</div><div class="stat"><b>🌍</b>Worldwide</div></div>
-</header>
+<div class="stats" style="margin-top:26px"><div class="stat"><b id="count">14</b>Launches</div><div class="stat"><b>100%</b>Free to list</div><div class="stat"><b>✓</b>Revenue verified</div><div class="stat"><b>🌍</b>Worldwide</div></div></header>
 <div class="wrap">
-<input id="q" placeholder="🔍 Search startups, apps, games..." oninput="render()">
-<div class="filters" id="filters"></div>
+<input id="q" type="search" aria-label="Search launches" placeholder="🔍 Search startups, apps, games..." oninput="render()">
+<div class="filters" id="filters" aria-label="Category filter"></div>
+<label for="countryFilter">Country</label><select id="countryFilter" onchange="render()"><option value="All">🌍 All countries</option><option value="India">🇮🇳 India</option><option value="Taiwan">🇹🇼 Taiwan</option><option value="Global / Online">🌐 Global / Online</option></select>
 <div id="board"></div>
-
-
-<h2>🏆 Top launches this week</h2>
-<div class="grid">
-<div class="price"><h3>Popular this week</h3><p>1. 🔮 AstraMind AI<br>2. 🦁 Jungle Grid<br>3. 🪙 Coin Catch<br>4. 📋 WhatsApp Form Builder<br>5. 👵 Grandma Dot Saves</p></div>
-<div class="price"><h3>💸 For Sale</h3><p>Founders can list their startup <b>for sale</b> with verified revenue. Buyers contact by email. No fake numbers.</p></div>
-<div class="price"><h3>♻️ Revive a dead startup</h3><p>Old startups that closed, new chance: form builders, tutor finders, couples money apps. Pick an idea, build it, list it here free.</p></div>
-</div>
-<h2>💰 How founders earn here</h2>
-<div class="grid">
+<h2>🏆 Weekly Top 3</h2><p class="note">Ranked by upvotes saved in your browser. Upvote a launch to move it up.</p><div id="weeklyTop" class="top3"></div>
+<div class="grid" style="margin-top:14px"><div class="price"><h3>💸 For Sale</h3><p>Founders can list their startup <b>for sale</b> with verified revenue. Buyers contact by email. No fake numbers.</p></div><div class="price"><h3>♻️ Revive a dead startup</h3><p>Old startups that closed, new chance: form builders, tutor finders, couples money apps. Pick an idea, build it, list it here free.</p></div></div>
+<h2>💰 How founders earn here</h2><div class="grid">
 <div class="price"><h3>Free Listing</h3><b>$0</b><p>✓ Launch page<br>✓ Category listing<br>✓ Backlink to your site<br>✓ Revenue badge after check</p></div>
-<div class="price"><h3>⭐ Featured</h3><b>$9</b><p>✓ Top of board for 7 days<br>✓ Featured badge<br>✓ Social post by IndiaStoreTech<br>✓ Newsletter mention</p></div>
-<div class="price"><h3>👑 Sponsor</h3><b>$29</b><p>✓ Homepage sponsor slot 7 days<br>✓ Everything in Featured<br>✓ First spot in search</p></div>
-</div>
-<p style="color:#94a3b8">Revenue verification: send a Stripe / Gumroad / Payhip dashboard screenshot or read-only key. We check it by hand and add the ✓ Verified badge. No fake numbers.</p>
-
-<h2 id="submit">📝 Submit your startup</h2>
-<form onsubmit="sendForm(event)">
-<input id="name" required placeholder="Startup / app / game name">
-<input id="url" required placeholder="Website URL (https://...)">
-<select id="cat"><option>App</option><option>Game</option><option>SaaS</option><option>AI Tool</option><option>E-book / Digital Product</option><option>Other</option></select>
-<textarea id="pitch" required rows="3" placeholder="One line pitch: what does it do, for whom?"></textarea>
-<input id="rev" placeholder="Monthly revenue (optional, e.g. $120) — for verified badge">
-<input id="email" type="email" required placeholder="Your email">
-<button class="btn" style="border:0;cursor:pointer;width:100%">Submit free →</button>
-</form>
-<p style="color:#94a3b8">Submitting opens your email app addressed to hello@indiastoretech.com. We review every launch by hand, usually within 48 hours.</p>
-</div>
+<div class="price"><h3>⭐ Featured</h3><b>$9</b><p>✓ Top of board for 7 days<br>✓ Featured badge<br>✓ Social post by IndiaStoreTech<br>✓ Newsletter mention</p><a class="btn order" href="mailto:hello@indiastoretech.com?subject=Featured%20LaunchBoard%20order&body=Hi%2C%20I%20want%20to%20order%20Featured%20(%249)%20on%20LaunchBoard.%0A%0AStartup%20name%3A%0AWebsite%3A%0A">Order Featured — $9</a><p class="note">Payment link will be sent to you by email.</p></div>
+<div class="price"><h3>👑 Sponsor</h3><b>$29</b><p>✓ Homepage sponsor slot 7 days<br>✓ Everything in Featured<br>✓ First spot in search</p><a class="btn order" href="mailto:hello@indiastoretech.com?subject=Sponsor%20LaunchBoard%20order&body=Hi%2C%20I%20want%20to%20order%20Sponsor%20(%2429)%20on%20LaunchBoard.%0A%0AStartup%20name%3A%0AWebsite%3A%0A">Order Sponsor — $29</a><p class="note">Payment link will be sent to you by email.</p></div></div>
+<p class="note">Revenue verification: send a Stripe / Gumroad / Payhip dashboard screenshot or read-only key. We check it by hand and add the ✓ Verified badge. No fake numbers.</p>
+<h2>🏅 Featured on LaunchBoard badge</h2><div class="panel"><p>Add this badge to your website:</p><p><a href="https://indiastoretech.com/launch.html" target="_blank" rel="noopener" style="display:inline-block;background:#facc15;color:#111;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none">🚀 Featured on LaunchBoard</a></p><label for="badgeCode">Badge code</label><textarea id="badgeCode" rows="3" readonly>&lt;a href=&quot;https://indiastoretech.com/launch.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;display:inline-block;background:#facc15;color:#111;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none;font-family:system-ui,Arial,sans-serif&quot;&gt;🚀 Featured on LaunchBoard&lt;/a&gt;</textarea><button class="btn" type="button" onclick="copyBadge()">Copy badge code</button> <span id="copyStatus" role="status"></span></div>
+<h2>📬 Get new launches by email</h2><form class="panel subscribe" onsubmit="subscribe(event)"><input id="subscribeEmail" type="email" required placeholder="Your email" aria-label="Email for LaunchBoard updates"><button class="btn" type="submit">Subscribe</button></form><p class="note">Subscribing opens your email app addressed to hello@indiastoretech.com.</p>
+<h2 id="submit">📝 Submit your startup</h2><form onsubmit="sendForm(event)">
+<label for="name">Name</label><input id="name" required placeholder="Startup / app / game name">
+<label for="url">Website</label><input id="url" type="url" required placeholder="Website URL (https://...)">
+<label for="cat">Category</label><select id="cat"><option>App</option><option>Game</option><option>SaaS</option><option>AI Tool</option><option>E-book / Digital Product</option><option>Community / Productivity</option><option>Other</option></select>
+<label for="country">Country</label><input id="country" required placeholder="Country (e.g. India) or Global / Online">
+<label for="logo">Logo URL</label><input id="logo" type="url" placeholder="Logo URL (https://.../logo.png) — optional">
+<label for="description">Description</label><textarea id="description" required rows="3" placeholder="What does it do, and for whom?"></textarea>
+<label for="rev">Monthly revenue (optional)</label><input id="rev" placeholder="Monthly revenue (optional, e.g. $120) — for verified badge">
+<label for="email">Email</label><input id="email" type="email" required placeholder="Your email">
+<button class="btn" style="width:100%" type="submit">Submit free →</button></form>
+<p class="note">Submitting opens your email app addressed to hello@indiastoretech.com with the form filled in. We review every launch by hand, usually within 48 hours.</p></div>
 <footer>LaunchBoard by <a href="/">IndiaStoreTech</a> · <a href="/games/">Games</a> · <a href="/forms.html">Form Builder</a> · <a href="/contact.html">Contact</a></footer>
 <script>
 const data=[
-{name:"FitNexus",cat:"SaaS",icon:"🏋️",pitch:"Gym management software — members, fees, check-ins, trainers and income reports. Basic ₹499/month, Pro ₹999/month in India. 14-day free trial — poster/demo inside.",url:"/fitnexus-demo.html",rev:"New",verified:false},{name:"YogaDesk",cat:"SaaS",icon:"🧘",pitch:"Yoga studio management software — members, fees, check-ins and renewal reminders. Basic ₹499/month, Pro ₹999/month in India. 14-day free trial — poster/demo inside.",url:"/yogadesk.html",rev:"New",verified:false},
-{name:"SportsDesk",cat:"SaaS",icon:"🏟️",pitch:"Sports academy and club management software — players, fees, check-ins, coaches and income reports. Basic ₹499/month, Pro ₹999/month in India. 14-day free trial — poster/demo inside.",url:"/sportsdesk.html",rev:"New",verified:false},
-{name:"AstraMind AI",cat:"App",icon:"🔮",pitch:"Cosmic guidance & 369 manifestation app with daily forecasts.",url:"https://astramind-ai-cosmic-guidance-369-manifestation.ai.studio/",rev:"New",verified:false},
-{name:"Jungle Grid: Rescue Dash",cat:"Game",icon:"🦁",pitch:"Predator vs Prey jungle puzzle — rescue the prey, block the predator.",url:"https://jungle-grid-rescue-dash.ai.studio/",rev:"New",verified:false},
-{name:"Coin Catch",cat:"Game",icon:"🪙",pitch:"Catch coins, dodge bombs. 60-second arcade fun in your browser.",url:"/games/coin-catch.html",rev:"New",verified:false},
-{name:"WhatsApp Form Builder",cat:"SaaS",icon:"📋",pitch:"Small shops make a free order form and take orders on WhatsApp.",url:"/forms.html",rev:"New",verified:false},
-{name:"Grandma Dot Saves",cat:"AI Tool",icon:"👵",pitch:"72 & rich by saving. Daily money tips from Grandma Dot.",url:"https://www.instagram.com/grandmadot.saves",rev:"New",verified:false},
-{name:"Closed Testing Playbook",cat:"E-book / Digital Product",icon:"📘",pitch:"Pass Google Play 14-day closed testing with 12 testers, step by step.",url:"https://shipguides.gumroad.com/l/google-play-closed-testing-playbook",rev:"$9 / sale",verified:true},{name:"RFM Worldwide",cat:"SaaS",icon:"🌍",pitch:"Live small-business tools — PermitPilot, TapCard, QR Menu + more.",url:"https://worldwide.rfmghostwritersbank.com",rev:"New",verified:false,founder:"RFM Worldwide"},{name:"Prooria",cat:"AI Tool",icon:"🤖",pitch:"AI tools directory with editor reviews, honest free-plan pricing and free in-browser tools.",url:"https://prooria.com",rev:"New",verified:false,founder:"Prooria"},{name:"RegretRadar",cat:"Community / Productivity",icon:"📡",pitch:"Post a life decision you regret, vote on others, and follow up on outcomes months later. Taiwan decision forum with outcome follow-ups.",url:"https://regretradar.org/regret?utm_source=launchboard&utm_medium=email&utm_campaign=yearend20261224",rev:"New",verified:false,founder:"Leon Liu"},{name:"Fortune Daily Tarô",cat:"App",icon:"🔮",pitch:"Free Portuguese tarot website: draw your first card free, meanings for all 78 cards, yes-or-no tarot, plus a daily card on Telegram (@fortune_daily_pt) with optional full 3-card reading. For entertainment and self-reflection only. Freemium, web-based.",url:"https://meiritaluo.com/pt/",rev:"New",verified:false,founder:"Leon Liu"},{name:"Spend Court",cat:"App",icon:"⚖️",pitch:"Free PWA anti-impulse shopping jury: post a buy-or-not purchase, get votes to approve or reject, with fun price conversion (bubble teas, workdays) to cool impulse buying.",url:"https://spend-court.cloud.run",rev:"New",verified:false,founder:"Leon Liu"},];
-let cat="All";
-const cats=["All","App","Game","SaaS","AI Tool","E-book / Digital Product","Community / Productivity"];
-document.getElementById('filters').innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
-function render(){
- document.querySelectorAll('.chip').forEach((el,i)=>el.classList.toggle('on',cats[i]==cat));
- const q=document.getElementById('q').value.toLowerCase();
- const list=data.filter(d=>(cat=="All"||d.cat==cat)&&(d.name+d.pitch).toLowerCase().includes(q));
- document.getElementById('count').textContent=data.length;
- document.getElementById('board').innerHTML=list.length?list.map(d=>`<div class="card"><div class="logo">${d.icon}</div><div style="flex:1;min-width:200px"><h3>${d.name} ${d.verified?'<span class="badge">✓ Revenue verified</span>':''}</h3><p>${d.pitch}</p><small>${d.cat} · Founder: ${d.founder||'IndiaStoreTech'}</small> · <a href="${d.url}" target="_blank" rel="noopener">Visit →</a></div><div class="rev"><b>${d.rev}</b><small>revenue</small></div></div>`).join(''):'<p>No launches found. Be the first to submit!</p>';
-}
-function sendForm(e){e.preventDefault();
- const g=id=>document.getElementById(id).value;const body=encodeURIComponent(`Name: ${g('name')}\nURL: ${g('url')}\nCategory: ${g('cat')}\nPitch: ${g('pitch')}\nRevenue: ${g('rev')}\nEmail: ${g('email')}`);
- location.href=`mailto:hello@indiastoretech.com?subject=${encodeURIComponent('LaunchBoard submission: '+g('name'))}&body=${body}`;}
-function cat2(){return document.getElementById('cat').value}
+{name:"FitNexus",cat:"SaaS",country:"India",flag:"🇮🇳",icon:"🏋️",pitch:"Gym management software — members, fees, check-ins, trainers and income reports. Basic ₹499/month, Pro ₹999/month in India. 14-day free trial — poster/demo inside.",url:"/fitnexus-demo.html",rev:"New",verified:false},{name:"YogaDesk",cat:"SaaS",country:"India",flag:"🇮🇳",icon:"🧘",pitch:"Yoga studio management software — members, fees, check-ins and renewal reminders. Basic ₹499/month, Pro ₹999/month in India. 14-day free trial — poster/demo inside.",url:"/yogadesk.html",rev:"New",verified:false},
+{name:"SportsDesk",cat:"SaaS",country:"India",flag:"🇮🇳",icon:"🏟️",pitch:"Sports academy and club management software — players, fees, check-ins, coaches and income reports. Basic ₹499/month, Pro ₹999/month in India. 14-day free trial — poster/demo inside.",url:"/sportsdesk.html",rev:"New",verified:false},
+{name:"AstraMind AI",cat:"App",country:"Global / Online",flag:"🌐",icon:"🔮",pitch:"Cosmic guidance & 369 manifestation app with daily forecasts.",url:"https://astramind-ai-cosmic-guidance-369-manifestation.ai.studio/",rev:"New",verified:false},
+{name:"Jungle Grid: Rescue Dash",cat:"Game",country:"Global / Online",flag:"🌐",icon:"🦁",pitch:"Predator vs Prey jungle puzzle — rescue the prey, block the predator.",url:"https://jungle-grid-rescue-dash.ai.studio/",rev:"New",verified:false},
+{name:"Coin Catch",cat:"Game",country:"Global / Online",flag:"🌐",icon:"🪙",pitch:"Catch coins, dodge bombs. 60-second arcade fun in your browser.",url:"/games/coin-catch.html",rev:"New",verified:false},
+{name:"WhatsApp Form Builder",cat:"SaaS",country:"Global / Online",flag:"🌐",icon:"📋",pitch:"Small shops make a free order form and take orders on WhatsApp.",url:"/forms.html",rev:"New",verified:false},
+{name:"Grandma Dot Saves",cat:"AI Tool",country:"Global / Online",flag:"🌐",icon:"👵",pitch:"72 & rich by saving. Daily money tips from Grandma Dot.",url:"https://www.instagram.com/grandmadot.saves",rev:"New",verified:false},
+{name:"Closed Testing Playbook",cat:"E-book / Digital Product",country:"Global / Online",flag:"🌐",icon:"📘",pitch:"Pass Google Play 14-day closed testing with 12 testers, step by step.",url:"https://shipguides.gumroad.com/l/google-play-closed-testing-playbook",rev:"$9 / sale",verified:true},{name:"RFM Worldwide",cat:"SaaS",country:"Global / Online",flag:"🌐",icon:"🌍",pitch:"Live small-business tools — PermitPilot, TapCard, QR Menu + more.",url:"https://worldwide.rfmghostwritersbank.com",rev:"New",verified:false,founder:"RFM Worldwide"},{name:"Prooria",cat:"AI Tool",country:"Global / Online",flag:"🌐",icon:"🤖",pitch:"AI tools directory with editor reviews, honest free-plan pricing and free in-browser tools.",url:"https://prooria.com",rev:"New",verified:false,founder:"Prooria"},{name:"RegretRadar",cat:"Community / Productivity",country:"Taiwan",flag:"🇹🇼",icon:"📡",pitch:"Post a life decision you regret, vote on others, and follow up on outcomes months later. Taiwan decision forum with outcome follow-ups.",url:"https://regretradar.org/regret?utm_source=launchboard&utm_medium=email&utm_campaign=yearend20261224",rev:"New",verified:false,founder:"Leon Liu"},{name:"Fortune Daily Tarô",cat:"App",country:"Global / Online",flag:"🌐",icon:"🔮",pitch:"Free Portuguese tarot website: draw your first card free, meanings for all 78 cards, yes-or-no tarot, plus a daily card on Telegram (@fortune_daily_pt) with optional full 3-card reading. For entertainment and self-reflection only. Freemium, web-based.",url:"https://meiritaluo.com/pt/",rev:"New",verified:false,founder:"Leon Liu"},{name:"Spend Court",cat:"App",country:"Global / Online",flag:"🌐",icon:"⚖️",pitch:"Free PWA anti-impulse shopping jury: post a buy-or-not purchase, get votes to approve or reject, with fun price conversion (bubble teas, workdays) to cool impulse buying.",url:"https://spend-court.cloud.run",rev:"New",verified:false,founder:"Leon Liu"}];
+let cat="All";const cats=["All","App","Game","SaaS","AI Tool","E-book / Digital Product","Community / Productivity"];
+const VOTE_KEY="launchboard_upvotes_v1";let votes={counts:{},voted:{}};try{const s=JSON.parse(localStorage.getItem(VOTE_KEY)||"{}");votes={counts:s.counts||{},voted:s.voted||{}};}catch(e){}
+function saveVotes(){try{localStorage.setItem(VOTE_KEY,JSON.stringify(votes));}catch(e){}}function voteCount(d){return votes.counts[d.name]||0;}
+function upvote(name){if(votes.voted[name]){delete votes.voted[name];votes.counts[name]=Math.max(0,(votes.counts[name]||1)-1);}else{votes.voted[name]=true;votes.counts[name]=(votes.counts[name]||0)+1;}saveVotes();render();}
+function favicon(d){try{return new URL(d.url,location.origin).origin+"/favicon.ico";}catch(e){return "";}}
+function logoHtml(d){const src=d.logo||favicon(d);return `<div class="logo" aria-hidden="true"><span>${(d.name||"?").trim().charAt(0).toUpperCase()}</span>${src?`<img src="${src}" alt="" loading="lazy" onerror="this.remove()">`:""}</div>`;}
+document.getElementById('filters').innerHTML=cats.map(c=>`<button type="button" class="chip ${c==cat?'on':''}" data-cat="${c}" onclick="cat='${c}';render()">${c}</button>`).join('');
+function renderWeekly(){const top=data.map((d,i)=>({d,i})).sort((a,b)=>voteCount(b.d)-voteCount(a.d)||a.i-b.i).slice(0,3);const m=["🥇","🥈","🥉"];document.getElementById('weeklyTop').innerHTML=top.map(({d},i)=>`<div class="price"><div class="rank">${m[i]}</div><h3>${i+1}. ${d.icon} ${d.name}</h3><p><span class="country">${d.flag} ${d.country}</span></p><p>${d.cat} · ▲ ${voteCount(d)} upvote${voteCount(d)==1?"":"s"}</p><a href="${d.url}" target="_blank" rel="noopener">Visit →</a></div>`).join('');}
+function render(){document.querySelectorAll('.chip').forEach(el=>el.classList.toggle('on',el.dataset.cat==cat));const q=document.getElementById('q').value.trim().toLowerCase();const country=document.getElementById('countryFilter').value;const list=data.filter(d=>(cat=="All"||d.cat==cat)&&(country=="All"||d.country==country)&&(!q||(d.name+" "+d.pitch+" "+d.cat+" "+d.country+" "+(d.founder||"")).toLowerCase().includes(q)));document.getElementById('count').textContent=data.length;document.getElementById('board').innerHTML=list.length?list.map(d=>`<div class="card">${logoHtml(d)}<div style="flex:1;min-width:200px"><h3>${d.icon} ${d.name} ${d.verified?'<span class="badge">✓ Revenue verified</span>':''}</h3><p>${d.pitch}</p><small>${d.cat} · Founder: ${d.founder||'IndiaStoreTech'}</small> <span class="country">${d.flag} ${d.country}</span> · <a href="${d.url}" target="_blank" rel="noopener">Visit →</a><br><button type="button" class="upvote" aria-pressed="${!!votes.voted[d.name]}" aria-label="Upvote ${d.name}" onclick="upvote('${d.name.replace(/'/g,"\\'")}')">▲ Upvote · <span class="vote-count">${voteCount(d)}</span></button></div><div class="rev"><b>${d.rev}</b><small>revenue</small></div></div>`).join(''):'<p>No launches found. Be the first to submit!</p>';renderWeekly();}
+function sendForm(e){e.preventDefault();const g=id=>document.getElementById(id).value.trim();const body=encodeURIComponent(`Name: ${g('name')}\nWebsite: ${g('url')}\nCategory: ${g('cat')}\nCountry: ${g('country')}\nLogo URL: ${g('logo')}\nDescription: ${g('description')}\nMonthly revenue: ${g('rev')}\nEmail: ${g('email')}`);location.href=`mailto:hello@indiastoretech.com?subject=${encodeURIComponent('LaunchBoard submission: '+g('name'))}&body=${body}`;}
+function subscribe(e){e.preventDefault();const email=document.getElementById('subscribeEmail').value.trim();location.href=`mailto:hello@indiastoretech.com?subject=${encodeURIComponent('Subscribe to LaunchBoard')}&body=${encodeURIComponent('Please subscribe this email to LaunchBoard updates: '+email)}`;}
+async function copyBadge(){const box=document.getElementById('badgeCode');try{await navigator.clipboard.writeText(box.value);}catch(e){box.focus();box.select();document.execCommand('copy');}document.getElementById('copyStatus').textContent='Copied!';}
 render();
 </script><nav id="ist-explore-links" aria-label="Explore IndiaStoreTech" style="background:#0b1220;color:#e5e7eb;text-align:center;padding:22px 16px;font-family:system-ui,Arial,sans-serif;font-size:15px;line-height:2"><strong style="color:#fff">Explore IndiaStoreTech:</strong> <a href="/meal-planner.html" style="color:#7dd3fc">Free Meal Planner</a> &middot; <a href="/launch.html" style="color:#7dd3fc">LaunchBoard</a> &middot; <a href="/rank.html" style="color:#7dd3fc">Rank Board</a> &middot; <a href="/3d-demos/" style="color:#7dd3fc">3D Website Demos</a> &middot; <a href="/romance-book.html" style="color:#7dd3fc">Romance Novel</a> &middot; <a href="/novel-free.html" style="color:#7dd3fc">Free Novel</a> &middot; <a href="/blog/" style="color:#7dd3fc">Blog</a> &middot; <a href="/quote.html" style="color:#7dd3fc">Get a Free Quote</a></nav></body></html>
