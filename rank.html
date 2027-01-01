@@ -61,7 +61,7 @@ footer{text-align:center;color:#64748b;padding:30px;position:relative;z-index:1}
 <div class="stats"><div class="stat"><b>20</b>Rank slots</div><div class="stat"><b>All open</b>Real ranks</div><div class="stat"><b>$0</b>Free to list</div><div class="stat"><b>🌍</b>Worldwide</div></div>
 </header>
 
-<div class="honest"><strong>Honest board:</strong> this rank board is new, so every real rank is open. The first four slots below are <strong>DEMO EXAMPLE</strong> listings using our own IndiaStoreTech products — they are not customers, not bids and not click counts. Your real listing replaces a demo.</div>
+<div class="honest"><strong>Honest board:</strong> this rank board is new, so every real rank is open. The first five slots below are <strong>DEMO EXAMPLE</strong> listings using our own IndiaStoreTech products — they are not customers, not bids and not click counts. Your real listing replaces a demo.</div>
 
 <h2>📋 The board</h2>
 <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
@@ -103,20 +103,20 @@ footer{text-align:center;color:#64748b;padding:30px;position:relative;z-index:1}
 <div class="side"><b>demo</b><small>clicks: demo</small><span class="plan">Plan example: Free listing</span>
 <a class="claim" href="/quote.html">Claim this rank</a></div>
 </article>
-<article class="slot open" data-cat="open">
+<article class="slot demo" data-cat="SaaS">
 <div class="rank">#5</div>
-<div class="logo empty" aria-hidden="true">?</div>
-<div class="info"><span class="open-label">OPEN RANK</span>
-<h3>This rank is open — claim it</h3><p>Top ranks get the most eyes. Featured and Sponsor listings sit here first.</p>
-<small>Startup · App · Game · AI · Website — your product can be here</small></div>
-<div class="side"><b>open</b><small>no listing yet</small><span class="plan">Free to list</span>
-<a class="claim" href="/launch.html#submit">Claim rank #5</a></div>
+<div class="logo" aria-hidden="true">🛒</div>
+<div class="info"><span class="demo-label">DEMO EXAMPLE</span>
+<h3>ShopDesk</h3><p>Kirana and retail shop management for India — stock, billing, GST invoices, udhaar ledger and profit reports. Basic ₹499/month, Pro ₹999/month, India only.</p>
+<small>SaaS · India only · Our own product, shown as an example only · <a href="/shopdesk.html">Open ShopDesk demo →</a></small></div>
+<div class="side"><b>demo</b><small>clicks: demo</small><span class="plan">Plan example: Free listing</span>
+<a class="claim" href="/quote.html">Claim this rank</a></div>
 </article>
 <article class="slot open" data-cat="open">
 <div class="rank">#6</div>
 <div class="logo empty" aria-hidden="true">?</div>
 <div class="info"><span class="open-label">OPEN RANK</span>
-<h3>This rank is open — claim it</h3><p>A strong spot for a new startup, app, game, AI tool or website.</p>
+<h3>This rank is open — claim it</h3><p>Top ranks get the most eyes. Featured and Sponsor listings sit here first.</p>
 <small>Startup · App · Game · AI · Website — your product can be here</small></div>
 <div class="side"><b>open</b><small>no listing yet</small><span class="plan">Free to list</span>
 <a class="claim" href="/launch.html#submit">Claim rank #6</a></div>
@@ -161,7 +161,7 @@ footer{text-align:center;color:#64748b;padding:30px;position:relative;z-index:1}
 <div class="rank">#11</div>
 <div class="logo empty" aria-hidden="true">?</div>
 <div class="info"><span class="open-label">OPEN RANK</span>
-<h3>This rank is open — claim it</h3><p>List free to start here, then move up with Featured or Sponsor.</p>
+<h3>This rank is open — claim it</h3><p>A strong spot for a new startup, app, game, AI tool or website.</p>
 <small>Startup · App · Game · AI · Website — your product can be here</small></div>
 <div class="side"><b>open</b><small>no listing yet</small><span class="plan">Free to list</span>
 <a class="claim" href="/launch.html#submit">Claim rank #11</a></div>
@@ -278,7 +278,7 @@ footer{text-align:center;color:#64748b;padding:30px;position:relative;z-index:1}
 </div>
 <footer>Rank Board by <a href="/">IndiaStoreTech</a> · <a href="/launch.html">LaunchBoard</a> · <a href="/designs.html">Designs</a> · <a href="/blog/">Blog</a> · <a href="/quote.html">Get a Free Quote</a></footer>
 <script>
-const cats=["All","Startup","App","Game","AI","Website"];
+const cats=["All","Startup","SaaS","App","Game","AI","Website"];
 let cat="All";
 const filtersEl=document.getElementById('filters');
 function renderFilters(){filtersEl.innerHTML=cats.map(c=>'<button class="chip '+(c===cat?'on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join('');}
@@ -293,7 +293,7 @@ function render(){
    if(show)shown++;
  });
  document.getElementById('showing').textContent=cat==="All"
-   ?"Showing all 20 rank slots — 4 demo examples and 16 open ranks. Every real rank is open."
+   ?"Showing all 20 rank slots — 5 demo examples and 15 open ranks. Every real rank is open."
    :"Showing "+cat+" demo example (if any) plus all open ranks you can claim for your "+cat.toLowerCase()+".";
 }
 render();
