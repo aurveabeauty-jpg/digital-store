@@ -56,7 +56,34 @@ footer{padding:36px 0;color:#a3a3a3;border-top:1px solid #222}
 <div style="background:rgba(255,255,255,.06);border-radius:22px;padding:22px;margin-bottom:18px"><div style="color:#cbd5e1">Fees collected</div><div style="font-size:38px;font-weight:950;color:#a3e635">On track</div><div style="height:90px;display:flex;align-items:flex-end;gap:10px;margin-top:16px"><span style="flex:1;height:34%;background:#a3e635;border-radius:8px 8px 0 0"></span><span style="flex:1;height:52%;background:#a3e635;border-radius:8px 8px 0 0"></span><span style="flex:1;height:46%;background:#a3e635;border-radius:8px 8px 0 0"></span><span style="flex:1;height:72%;background:#a3e635;border-radius:8px 8px 0 0"></span><span style="flex:1;height:96%;background:#a3e635;border-radius:8px 8px 0 0"></span></div></div>
 <div style="background:rgba(255,255,255,.06);border-radius:22px;padding:8px 22px"><div style="display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)"><span>Member check-in</span><span style="color:#a3e635;font-weight:900">&#10003;</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)"><span>Fees due today</span><span style="color:#a3e635;font-weight:900">&#10003;</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)"><span>WhatsApp reminders</span><span style="color:#a3e635;font-weight:900">&#10003;</span></div><div style="display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)"><span>Trainer plans</span><span style="color:#a3e635;font-weight:900">&#10003;</span></div></div>
 </div>
-</div></section><section id="app" aria-label="FitNexus app login" style="background:#020617;padding:28px 16px 40px"><div style="max-width:1280px;margin:auto"><h2 style="color:#fff;font-family:Inter,system-ui,Arial,sans-serif;font-size:clamp(28px,4vw,44px);margin:0 0 8px">FitNexus Login — yahin indiastoretech.com par</h2><p style="color:#cbd5e1;font-family:Inter,system-ui,Arial,sans-serif;margin:0 0 18px">Neeche app khula hai. Login / Start Free Trial yahin se karo.</p><iframe src="https://fitnexus.ai.studio/" title="FitNexus app" loading="lazy" allow="clipboard-read; clipboard-write" style="width:100%;height:920px;border:2px solid #a3e635;border-radius:24px;background:#fff"></iframe><p style="color:#94a3b8;font-family:Inter,system-ui,Arial,sans-serif">Agar app frame me na khule to <a href="https://fitnexus.ai.studio/" style="color:#a3e635;font-weight:800">yahan click karke FitNexus kholo</a>.</p></div></section><main>
+</div></section><section class="saas-video-section" aria-label="FitNexus video" style="background:#020617;padding:36px 16px;text-align:center;font-family:Inter,system-ui,Arial,sans-serif">
+<h2 style="color:#fff;font-size:clamp(26px,4vw,40px);margin:0 0 8px">Watch FitNexus in action</h2>
+<p style="color:#cbd5e1;font-size:17px;margin:0 auto 20px;max-width:640px">Gym owners: members, fees & attendance in one place. Basic &#8377;499/month, Pro &#8377;999/month, 14-day free trial.</p>
+<div id="fitnexus-video-box" style="max-width:360px;margin:0 auto">
+<button id="fitnexus-video-play" type="button" style="width:100%;aspect-ratio:9/16;border:2px solid #16a34a;border-radius:20px;background:linear-gradient(160deg,#0f172a,#16a34a);color:#fff;font-size:22px;font-weight:700;cursor:pointer;padding:24px">&#9654; Play FitNexus video<br><span style="font-size:15px;font-weight:400">8 seconds &middot; sound on</span></button>
+</div>
+<p style="margin:20px 0 0"><a href="https://indiastoretech.com/fitnexus-demo.html#app" style="display:inline-block;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:14px 28px;border-radius:999px">Start FitNexus free trial</a></p>
+<p style="margin:12px 0 0"><a href="https://indiastoretech.com/fitnexus-demo.html" style="color:#93c5fd;font-size:15px">https://indiastoretech.com/fitnexus-demo.html</a></p>
+<script>
+document.getElementById('fitnexus-video-play').addEventListener('click',function(){
+ var btn=this;btn.textContent='Loading video...';
+ var s=document.createElement('script');s.src='videos/fitnexus-video.js';
+ s.onload=function(){
+  var b64=window.SAAS_VIDEO_FITNEXUS;
+  var bin=atob(b64);var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var v=document.createElement('video');
+  v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+  v.controls=true;v.autoplay=true;v.playsInline=true;
+  v.style.cssText='width:100%;aspect-ratio:9/16;border-radius:20px;background:#000;display:block';
+  var box=document.getElementById('fitnexus-video-box');box.innerHTML='';box.appendChild(v);
+ };
+ s.onerror=function(){btn.textContent='Video load nahi hua, dobara tap karo';};
+ document.head.appendChild(s);
+});
+</script>
+</section>
+<section id="app" aria-label="FitNexus app login" style="background:#020617;padding:28px 16px 40px"><div style="max-width:1280px;margin:auto"><h2 style="color:#fff;font-family:Inter,system-ui,Arial,sans-serif;font-size:clamp(28px,4vw,44px);margin:0 0 8px">FitNexus Login — yahin indiastoretech.com par</h2><p style="color:#cbd5e1;font-family:Inter,system-ui,Arial,sans-serif;margin:0 0 18px">Neeche app khula hai. Login / Start Free Trial yahin se karo.</p><iframe src="https://fitnexus.ai.studio/" title="FitNexus app" loading="lazy" allow="clipboard-read; clipboard-write" style="width:100%;height:920px;border:2px solid #a3e635;border-radius:24px;background:#fff"></iframe><p style="color:#94a3b8;font-family:Inter,system-ui,Arial,sans-serif">Agar app frame me na khule to <a href="https://fitnexus.ai.studio/" style="color:#a3e635;font-weight:800">yahan click karke FitNexus kholo</a>.</p></div></section><main>
 <div class="hero"><div class="wrap">
 <div class="eyebrow">FitNexus · Gym management software</div>
 <h1>Run your gym from one simple app.</h1>
